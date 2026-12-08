@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, waLink } from '../data/site';
+---
+<Base title="Danke für Ihre Anfrage | Sattlerei Stern" description="Ihre Anfrage ist bei uns angekommen." noindex>
+  <section class="section">
+    <div class="wrap stack" style="max-width:760px;align-items:flex-start">
+      <h1>Danke – Ihre Anfrage ist angekommen</h1>
+      <p class="lead">Wir schauen uns Ihre Angaben und Fotos an und melden uns so schnell wie möglich mit einem Festpreis. Haben Sie noch weitere Fotos? Schicken Sie sie einfach per WhatsApp hinterher.</p>
+      <div class="btns">
+        <a class="btn btn-wa" href={waLink('Hallo Sattlerei Stern, ich habe gerade eine Anfrage über die Website geschickt und sende noch Fotos nach.')} rel="noopener" data-event="whatsapp"><Icon name="chat" />Weitere Fotos per WhatsApp</a>
+        <a class="btn btn-outline" href="/">Zur Startseite</a>
+      </div>
+      <p class="muted">{site.hoursShort} · {site.phoneDisplay}</p>
+    </div>
+  </section>
+</Base>

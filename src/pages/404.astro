@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { waLink } from '../data/site';
+---
+<Base title="Seite nicht gefunden | Sattlerei Stern" description="Diese Seite gibt es nicht (mehr)." noindex>
+  <section class="section">
+    <div class="wrap stack" style="align-items:flex-start;max-width:820px">
+      <h1>Diese Seite gibt es nicht (mehr)</h1>
+      <p class="lead">Vielleicht hilft Ihnen einer dieser Links weiter:</p>
+      <div class="btns">
+        <a class="btn btn-accent" href="/">Zur Startseite</a>
+        <a class="btn btn-outline" href="/sitzreparatur">Sitzreparatur</a>
+        <a class="btn btn-outline" href="/dachhimmel-reparieren">Dachhimmel</a>
+        <a class="btn btn-outline" href="/leistungen">Alle Leistungen</a>
+        <a class="btn btn-wa" href={waLink()} rel="noopener" data-event="whatsapp"><Icon name="chat" />WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>

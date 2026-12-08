@@ -1,0 +1,20 @@
+---
+// Karte mit Foto-Platz (oder Symbol, wenn weder Foto noch Platzhalter angezeigt werden).
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import type { IconName } from './icons';
+import type { Slot } from '../data/fotos';
+import { site } from '../data/site';
+interface Props { icon: IconName; title: string; text: string; photo?: Slot; href?: string; foot?: string }
+const { icon, title, text, photo, href, foot } = Astro.props;
+const withPhoto = !!photo && (!!photo.src || site.showPhotoPlaceholders);
+const Tag = href ? 'a' : 'div';
+---
+<Tag class:list={['card', { 'has-photo': withPhoto }]} href={href}>
+  {withPhoto && photo
+    ? <Photo foto={photo} alt={title} ratio="16 / 10" class="card-photo" sizes="(max-width: 760px) 100vw, 400px" />
+    : <span class="card-icon"><Icon name={icon} /></span>}
+  <h3>{title}</h3>
+  <p>{text}</p>
+  {(href || foot) && <span class="card-foot"><span>{foot ?? 'Mehr erfahren'}</span>{href && <Icon name="arrow" />}</span>}
+</Tag>

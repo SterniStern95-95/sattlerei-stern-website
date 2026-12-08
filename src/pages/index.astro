@@ -1,0 +1,222 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ContactCard from '../components/ContactCard.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Blocks from '../components/Blocks.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Photo from '../components/Photo.astro';
+import Refs from '../components/Refs.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import { fotos, type Slot } from '../data/fotos';
+import { site, waLink, priceText } from '../data/site';
+import { svc } from '../data/pages';
+import { faqSchema, type Faq } from '../lib/schema';
+import type { IconName } from '../components/icons';
+
+const cards: { title: string; href: string; icon: IconName; text: string; foot: string; photo: Slot }[] = [
+  { title: 'Sitzreparatur', href: '/sitzreparatur', icon: 'seat', photo: fotos['start-sitzreparatur'], foot: priceText('sitzreparatur'),
+    text: 'Seitenwangen, Risse im Leder, Brandlöcher, durchgesessene Polster – in Leder, Kunstleder, Stoff und Alcantara.' },
+  { title: 'Dachhimmel', href: '/dachhimmel-reparieren', icon: 'roof', photo: fotos['start-dachhimmel'], foot: priceText('dachhimmel'),
+    text: 'Der Himmel hängt durch oder löst sich? Wir beziehen ihn komplett neu – dauerhaft, auch mit Schiebedach.' },
+  { title: 'Sitzheizung nachrüsten', href: '/sitzheizung-nachruesten', icon: 'heat', photo: fotos['start-sitzheizung'], foot: priceText('sitzheizung', ' pro Sitz'),
+    text: 'Heizmatten unsichtbar unter dem Bezug, Schalter dort, wo Sie ihn haben möchten.' },
+  { title: 'Lenkrad neu beziehen', href: svc('lenkrad').href, icon: 'wheel', photo: fotos['start-lenkrad'], foot: priceText('lenkrad'),
+    text: 'Abgegriffenes Lenkrad in Leder oder Alcantara – auf Wunsch mit farbiger Ziernaht.' },
+  { title: 'Sitze & Innenraum neu beziehen', href: svc('neubezug').href, icon: 'needle', photo: fotos['start-neubezug'], foot: 'Preis nach Absprache',
+    text: 'Sitze, Türverkleidungen, Armaturenbrett und Teppich – für Alltagsauto, Camper und Oldtimer.' },
+  { title: 'Motorrad, Boot & Möbel', href: svc('motorrad').href, icon: 'moto', photo: fotos['start-motorrad'], foot: 'Preis nach Absprache',
+    text: 'Motorradsitzbänke beziehen und umbauen, Bootspolster, Sessel und Bänke.' },
+];
+
+const steps = [
+  { t: 'Foto schicken', d: 'Per WhatsApp oder über das Formular: ein Foto vom Schaden und das Fahrzeugmodell genügen.' },
+  { t: 'Festpreis & Termin', d: 'Sie bekommen einen verbindlichen Preis und einen Termin in unserer Werkstatt in Kaltenkirchen.' },
+  { t: 'Repariert abholen', d: 'Sie bringen Ihr Fahrzeug vorbei und holen es repariert wieder ab – ohne Überraschungen auf der Rechnung.' },
+];
+
+const faqs: Faq[] = [
+  { q: 'Was kostet eine Sitzreparatur beim Autosattler?',
+    a: 'Das hängt vom Schaden, vom Material (Stoff, Kunstleder, Leder, Alcantara) und vom Aufbau des Sitzes ab. Schicken Sie uns ein Foto per WhatsApp – Sie bekommen einen Festpreis, bevor wir anfangen.' },
+  { q: 'Lohnt sich die Reparatur einer Seitenwange oder ist ein neuer Bezug nötig?',
+    a: 'Ist nur die Seitenwange durchgescheuert oder eingerissen, ersetzen wir in der Regel nur dieses Teilstück – passend in Material, Farbe und Naht. Das ist deutlich günstiger als ein kompletter Neubezug oder ein neuer Originalbezug vom Hersteller.' },
+  { q: 'Kann man einen hängenden Dachhimmel einfach festkleben?',
+    a: 'Meist hält das nicht lange: Die dünne Schaumstoffschicht zwischen Stoff und Trägerplatte zerfällt mit den Jahren. Dauerhaft hilft nur, alten Stoff und Schaum vollständig zu entfernen und den Himmel neu zu beziehen.' },
+  { q: 'Kann man eine Sitzheizung nachrüsten?',
+    a: 'Bei vielen Fahrzeugen ja – die Heizmatten liegen unsichtbar unter dem Bezug. Nennen Sie uns Ihr Fahrzeugmodell, dann sagen wir Ihnen, ob und wie das bei Ihren Sitzen möglich ist.' },
+  { q: 'Für welche Fahrzeuge arbeiten Sie?',
+    a: 'Für alle Marken – vom Kleinwagen über Transporter und Camper bis zum Oldtimer. Außerdem beziehen wir Motorradsitze, Bootspolster und Möbel.' },
+  { q: 'Wo finde ich die Sattlerei Stern?',
+    a: `In der ${site.street} in ${site.zip} ${site.city}, gut erreichbar über die A7 aus Hamburg und Neumünster. Geöffnet Montag bis Freitag von 8 bis 16 Uhr, samstags nach Absprache.` },
+];
+
+const brands = ['VW', 'Audi', 'BMW', 'Mercedes-Benz', 'Porsche', 'Skoda', 'Seat', 'Opel', 'Ford', 'Toyota'];
+const url = `${site.url}/`;
+const hasRating = site.googleRating !== null && site.googleReviewCount !== null;
+const heroPhoto = (!!fotos['start-hero-vorher'].src && !!fotos['start-hero-nachher'].src) || site.showPhotoPlaceholders;
+const cardPhotos = site.showPhotoPlaceholders || cards.some((c) => !!c.photo.src);
+---
+<Base
+  title="Autosattlerei Kaltenkirchen & Hamburg | Sattlerei Stern"
+  description="Autosattlerei bei Hamburg: Sitzreparatur, Seitenwange, Dachhimmel, Sitzheizung & Lenkrad. Foto per WhatsApp – Festpreis vorab. Seit 2017 in Kaltenkirchen."
+  schema={[faqSchema(faqs, url)]}>
+
+  <section class="hero soft">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <p class="kicker">Reparieren statt neu kaufen</p>
+        <h1>Autosattlerei in Kaltenkirchen bei&nbsp;Hamburg</h1>
+        <p class="lead">Durchgescheuerte Seitenwange, gerissener Ledersitz, hängender Dachhimmel: Wir reparieren Fahrzeuginnenräume in unserer Werkstatt in Kaltenkirchen – und ersetzen nur, was wirklich kaputt ist.</p>
+        <div class="btns">
+          <a class="btn btn-wa" href={waLink()} rel="noopener" data-event="whatsapp"><Icon name="chat" />Foto per WhatsApp senden</a>
+          <a class="btn btn-outline" href={site.phoneLink} data-event="call"><Icon name="phone" />{site.phoneDisplay}</a>
+        </div>
+        <ul class="checks">
+          <li><Icon name="check" />Festpreis vor Auftrag</li>
+          <li><Icon name="check" />Leder, Stoff &amp; Alcantara</li>
+          <li><Icon name="check" />Alle Marken</li>
+        </ul>
+        {heroPhoto && <OpenStatus />}
+      </div>
+      <div class="hero-aside">
+        {heroPhoto
+          ? <BeforeAfter vorher={fotos['start-hero-vorher']} nachher={fotos['start-hero-nachher']} alt="Seitenwange am Fahrersitz" priority />
+          : <ContactCard />}
+      </div>
+    </div>
+  </section>
+
+  <aside class="trust dark" aria-label="Auf einen Blick">
+    <ul class="wrap trust-in">
+      <li><Icon name="clock" />Seit {site.founded} in Kaltenkirchen</li>
+      <li><Icon name="user" />Inhabergeführt von {site.owner}</li>
+      <li>
+        <Icon name="star" />
+        {hasRating
+          ? <a href={site.googleProfile} rel="noopener">{String(site.googleRating).replace('.', ',')} ★ bei {site.googleReviewCount} Google-Bewertungen</a>
+          : <a href={site.googleProfile} rel="noopener">Kundenbewertungen auf Google</a>}
+      </li>
+      <li><Icon name="pin" />An der A7 zwischen Hamburg und Neumünster</li>
+    </ul>
+  </aside>
+
+  <section class="section" aria-labelledby="h-leistungen">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-leistungen">Leistungen unserer Autosattlerei</h2>
+        <p class="lead">Vom durchgesessenen Fahrersitz bis zum hängenden Dachhimmel – wir reparieren, statt teuer zu tauschen.</p>
+      </div>
+      <div class="grid-cards">
+        {cards.map((c) => (
+          <a class:list={['card', { 'has-photo': cardPhotos }]} href={c.href}>
+            {cardPhotos
+              ? <Photo foto={c.photo} alt={c.title} ratio="16 / 10" class="card-photo" sizes="(max-width: 760px) 100vw, 400px" />
+              : <span class="card-icon"><Icon name={c.icon} /></span>}
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+            <span class="card-foot"><span>{c.foot}</span><Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+      <p class="brands"><strong>Wir arbeiten an allen Marken</strong>, zum Beispiel {brands.join(', ')} – auch an Transportern wie VW T6.1 oder Crafter, an Campern und Oldtimern. <a class="more" href="/leistungen">Alle Leistungen</a></p>
+    </div>
+  </section>
+
+  <Blocks kind="steps" title="So einfach geht's" items={steps} soft />
+
+  <Refs title="Vorher / Nachher aus unserer Werkstatt" examples={['Seitenwange Fahrersitz, Leder', 'Dachhimmel neu bezogen', 'Lenkrad neu bezogen']} />
+
+  <section class="section" aria-labelledby="h-ueber">
+    <div class="wrap about">
+      <div class="stack">
+        <h2 id="h-ueber">Ihre Autosattlerei aus Kaltenkirchen</h2>
+        <p class="lead">{site.owner} hat die Sattlerei Stern {site.founded} gegründet. Heute arbeiten wir zu dritt in unserer Werkstatt in der {site.street} – vom Alltagsauto bis zum Oldtimer, vom Camper bis zum Sportwagen.</p>
+        <p class="lead">Bei uns sprechen Sie direkt mit den Leuten, die Ihr Fahrzeug reparieren. Wir sagen Ihnen ehrlich, ob sich eine Reparatur lohnt – und was sie kostet, bevor wir anfangen.</p>
+        <p class="btns"><a class="more" href="/ueber-uns">Mehr über uns <Icon name="arrow" /></a> <a class="more" href={site.googleProfile} rel="noopener">Bewertungen auf Google lesen <Icon name="arrow" /></a></p>
+      </div>
+      <div class="about-side">
+      <Photo foto={fotos['start-team']} alt={`${site.owner} und Team in der Werkstatt`} ratio="3 / 2" />
+      <dl class="facts">
+        <div><dt>Inhaber</dt><dd>{site.owner}</dd></div>
+        <div><dt>Gegründet</dt><dd>{site.founded}</dd></div>
+        <div><dt>Team</dt><dd>{site.teamSize} Personen</dd></div>
+        <div><dt>Werkstatt</dt><dd>{site.street}, {site.zip} {site.city}</dd></div>
+        <div><dt>Geöffnet</dt><dd>{site.hoursShort}</dd></div>
+        <div><dt>Kontakt</dt><dd><a href={site.phoneLink} data-event="call">{site.phoneDisplay}</a> · WhatsApp</dd></div>
+      </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="h-gebiet">
+    <div class="wrap area-sec">
+      <div class="stack">
+        <h2 id="h-gebiet">Autosattler für Hamburg, Norderstedt und Umgebung</h2>
+        <p class="lead">Unsere Werkstatt liegt in Kaltenkirchen, an der A7 zwischen Hamburg und Neumünster. Aus dem Hamburger Norden, aus Norderstedt oder Henstedt-Ulzburg sind Sie schnell bei uns – für eine saubere Sitzreparatur oder einen neuen Dachhimmel lohnt sich der Weg.</p>
+        <p><a class="more" href="/kontakt#anfahrt">Anfahrt &amp; Öffnungszeiten <Icon name="arrow" /></a></p>
+      </div>
+      <ul class="towns" aria-label="Einzugsgebiet">
+        {[site.city, ...site.area].map((t) => <li><Icon name="pin" />{t}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Blocks kind="faq" title="Häufige Fragen an die Autosattlerei" items={faqs} />
+
+  <section class="dark b2b" aria-labelledby="h-b2b">
+    <div class="wrap b2b-in">
+      <div class="stack" style="gap:10px">
+        <h2 id="h-b2b">Für Autohäuser &amp; Werkstätten</h2>
+        <p>Sitz- und Himmelschäden vor dem Verkauf beseitigen – meist günstiger und schneller als ein Neuteil. Direkter Draht zum Inhaber, Rechnung an Ihren Betrieb.</p>
+      </div>
+      <a class="btn btn-accent" href="/fuer-autohaeuser">Angebot für Händler <Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-kontakt">
+    <div class="wrap contact">
+      <div class="stack">
+        <h2 id="h-kontakt">Foto senden – Preis erfahren</h2>
+        <p class="lead">Beschreiben Sie kurz den Schaden und hängen Sie ein paar Fotos an. Wir melden uns mit einem Festpreis.</p>
+        <ContactForm />
+      </div>
+      <ContactCard title="So erreichen Sie uns" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: clamp(40px, 6vw, 80px); }
+  .hero-text { display: flex; flex-direction: column; gap: 22px; }
+  .kicker { font-size: 14px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+  h1 { font-size: clamp(40px, 4.8vw, 60px); }
+  .checks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; color: var(--text); }
+  .checks li { display: flex; align-items: center; gap: 6px; }
+  .checks :global(svg) { width: 18px; height: 18px; color: var(--wa); }
+  .trust-in { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 20px; padding-block: 18px; font-size: 15px; }
+  .trust-in li { display: flex; align-items: center; gap: 10px; }
+  .trust-in a { color: #fff; }
+  .trust :global(svg) { width: 20px; height: 20px; color: #F0A27A; flex: none; }
+  .brands { margin-top: 28px; color: var(--text); max-width: 80ch; }
+  .about-side { display: flex; flex-direction: column; gap: 20px; }
+  .about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .facts { margin: 0; background: var(--bg-soft); border-radius: 12px; padding: 8px 24px; }
+  .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .facts div:last-child { border-bottom: 0; }
+  .facts dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
+  .facts dd { margin: 0; font-weight: 600; }
+  .facts a { text-decoration: none; }
+  .area-sec { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: center; }
+  .towns { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; font-weight: 600; }
+  .towns li { display: flex; align-items: center; gap: 8px; }
+  .towns :global(svg) { width: 18px; height: 18px; color: var(--accent); flex: none; }
+  .b2b-in { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding-block: 56px; }
+  .b2b-in .stack { flex: 1 1 520px; }
+  .b2b p { color: var(--on-dark); font-size: 17px; max-width: 60ch; }
+  .contact { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 56px; align-items: start; }
+  @media (max-width: 900px) {
+    .hero-in, .about, .contact, .area-sec { grid-template-columns: 1fr; gap: 32px; }
+    .hero-aside :global(.ccard-cta) { display: none; }
+  }
+  @media (max-width: 560px) { .btns .btn { width: 100%; } .towns { grid-template-columns: 1fr 1fr; font-size: 15px; } }
+</style>

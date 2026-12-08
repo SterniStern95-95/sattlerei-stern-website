@@ -1,0 +1,51 @@
+# Sattlerei Stern – Website (Astro, statisch)
+
+## Starten
+1. Node.js 20+ installieren
+2. `npm install`
+3. `npm run dev` → http://localhost:4321
+4. `npm run build` → fertige Website in `dist/` (inkl. Sitemap, CSP-Header, llms.txt)
+5. Prüfen: `npx astro check` (TypeScript, muss 0 Fehler zeigen)
+
+## Wo ändere ich was?
+| Was | Datei |
+|---|---|
+| Firmendaten, Öffnungszeiten, Telefon, Einzugsgebiet | `src/data/site.ts` |
+| **Ab-Preise** (dann steht überall „ab … €“ statt „Festpreis nach Foto“) | `src/data/site.ts` → `prices` |
+| **Google-Bewertung** (Note + Anzahl → erscheint in der Vertrauensleiste) | `src/data/site.ts` → `googleRating`, `googleReviewCount` |
+| Leistungen, Menü, Footer (eine Quelle für alles) | `src/data/pages.ts` |
+| **Fotos für alle Bildplätze** (69 Plätze, mit Beschreibung = Foto-Liste) | Fotos nach `src/assets/fotos/`, eintragen in `src/data/fotos.ts` |
+| **Platzhalter an/aus** | `src/data/site.ts` → `showPhotoPlaceholders` |
+| **Vorher/Nachher-Referenzen** (ersetzen die Platzhalter-Paare) | `src/data/referenzen.ts` |
+| Texte einer Seite | `src/pages/<seite>.astro` |
+| Farben, Schriften, Buttons | `src/styles/global.css` |
+
+### Neue Leistungsseite anlegen
+1. Vorhandene Seite kopieren, z. B. `src/pages/ledersitz-reparieren.astro` → `src/pages/lenkrad-neu-beziehen.astro`
+2. Texte, Title, Description, FAQ anpassen (Title ≤ 60, Description ≤ 155 Zeichen)
+3. In `src/data/pages.ts` beim Eintrag `href` auf die neue URL setzen (z. B. `/lenkrad-neu-beziehen`) – Menü, Footer, Karten, Sitemap und strukturierte Daten aktualisieren sich automatisch.
+
+## Online stellen (Netlify)
+- Repository verbinden, Build-Befehl `npm run build`, Ordner `dist`
+- Formular läuft automatisch über Netlify Forms (Fotos werden im Browser auf ca. 1600 px verkleinert, Netlify-Grenze 8 MB)
+- In Netlify unter Forms eine E-Mail-Benachrichtigung einrichten
+- Domain `www.sattlerei-stern.de` verbinden; `_redirects` leitet die Variante ohne www um
+- Sicherheits-Header inkl. strenger CSP kommen aus `public/_headers`; die Skript-Hashes trägt der Build automatisch ein
+
+## Nach dem Livegang
+- Google Search Console: Domain bestätigen, `sitemap-index.xml` einreichen, Indexierung der 11 Seiten prüfen
+- Alte Wix-URLs in der Search Console prüfen und ggf. in `public/_redirects` umleiten (z. B. `/agb`)
+- Rich-Results-Test und PageSpeed Insights laufen lassen
+
+## Fotos und Platzhalter
+- Jeder graue Platzhalter zeigt, welches Foto hingehört (Liste in `src/data/fotos.ts`).
+- Foto eintragen → es ersetzt den Platzhalter automatisch und wird optimiert (AVIF/WebP, mehrere Größen).
+- **Vor dem Livegang:** fehlende Fotos ergänzen ODER `showPhotoPlaceholders: false` setzen – dann verschwinden leere Bildplätze, und im Seitenkopf erscheint stattdessen die Kontaktkarte.
+- Tipp: Vorher und Nachher immer aus demselben Blickwinkel, bei Tageslicht, Querformat für Karten, Hochformat für Vorher/Nachher.
+
+## Vor dem Livegang vom Inhaber zu bestätigen
+- Versprechen: „Festpreis vor Auftrag“, „Alle Marken“, „ohne Überraschungen auf der Rechnung“
+- Fachaussagen: Seitenairbag-Naht, Sitzheizung über Zündung abgesichert, Lenkrad von Hand genäht, Motorradsitz höher/tiefer, Bootspolster-Material
+- Impressum (übernommen aus der alten Seite, ohne den veralteten OS-Plattform-Link)
+- Datenschutzerklärung ist ein **Entwurf** → prüfen lassen, dann `legalReviewed: true` in `site.ts`
+- AGB von der alten Seite übernehmen (falls weiter benötigt) – ohne OS-Plattform-Hinweis

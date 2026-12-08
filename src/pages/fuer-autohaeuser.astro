@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Icon from '../components/Icon.astro';
+import { site, waLink } from '../data/site';
+import { serviceSchema, faqSchema, abs, type Faq } from '../lib/schema';
+
+const path = '/fuer-autohaeuser';
+const url = abs(path);
+const title = 'Sattler für Autohäuser & Werkstätten | Sattlerei Stern';
+const description = 'Sitz- und Himmelschäden vor dem Fahrzeugverkauf beseitigen: Sattlerarbeiten für Autohäuser, Gebrauchtwagenhändler und Werkstätten im Raum Hamburg.';
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Für Autohäuser', path }];
+const waText = 'Hallo Herr Stern, wir sind ein Autohaus/eine Werkstatt und interessieren uns für eine Zusammenarbeit. Firma: ';
+
+const jobs = [
+  { icon: 'seat' as const, t: 'Seitenwangen & Sitzflächen', d: 'Der häufigste Mangel bei Gebrauchtwagen – Teilreparatur statt neuer Originalbezug.' },
+  { icon: 'roof' as const, t: 'Hängende Dachhimmel', d: 'Fällt jedem Interessenten sofort auf. Neu bezogen wirkt der Innenraum wieder gepflegt.' },
+  { icon: 'wheel' as const, t: 'Abgegriffene Lenkräder', d: 'Ein neu bezogenes Lenkrad macht beim ersten Probesitzen den Unterschied.' },
+  { icon: 'needle' as const, t: 'Brandlöcher, Risse, Armlehnen', d: 'Kleine Schäden, die den Verkaufspreis drücken – schnell und sauber behoben.' },
+];
+const steps = [
+  { t: 'Fotos schicken', d: 'Per WhatsApp oder E-Mail, gern mehrere Fahrzeuge auf einmal.' },
+  { t: 'Festpreis pro Fahrzeug', d: 'Sie bekommen für jedes Fahrzeug einen festen Preis – planbar für Ihre Kalkulation.' },
+  { t: 'Termin abstimmen', d: 'Wir planen die Termine so, dass die Fahrzeuge schnell wieder auf den Hof kommen.' },
+  { t: 'Rechnung an den Betrieb', d: 'Ordentliche Rechnung an Ihr Unternehmen, Ansprechpartner ist der Inhaber.' },
+];
+const faqs: Faq[] = [
+  { q: 'Gibt es feste Konditionen für Händler?',
+    a: 'Für regelmäßige Aufträge sprechen wir gern über feste Konditionen. Rufen Sie René Stern direkt an.' },
+  { q: 'Können Sie mehrere Fahrzeuge auf einmal übernehmen?',
+    a: 'Ja. Schicken Sie uns Fotos aller Fahrzeuge, dann planen wir die Termine gemeinsam.' },
+];
+---
+<Base {title} {description} {crumbs} {waText}
+  schema={[serviceSchema(url, 'Sattlerarbeiten für Autohäuser und Werkstätten', description, 'Fahrzeugaufbereitung Innenraum'), faqSchema(faqs, url)]}>
+  <PageHero h1="Sattlerarbeiten für Autohäuser und Werkstätten" {crumbs} {waText} kicker="Für Gewerbekunden">
+    <p>Ein durchgescheuerter Fahrersitz oder ein hängender Dachhimmel drückt den Verkaufspreis – und ist doch oft schnell behoben. Wir übernehmen Sattlerarbeiten für Autohäuser, Gebrauchtwagenhändler, Werkstätten und Fahrzeugaufbereiter im Raum Hamburg und Schleswig-Holstein.</p>
+  </PageHero>
+
+  <section class="section" aria-labelledby="h-jobs">
+    <div class="wrap">
+      <h2 id="h-jobs" class="sec-head">Typische Aufträge von Händlern</h2>
+      <div class="grid-cards">
+        {jobs.map((j) => <div class="card"><span class="card-icon"><Icon name={j.icon} /></span><h3>{j.t}</h3><p>{j.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <Blocks kind="steps" title="So arbeiten wir mit Ihrem Betrieb" items={steps} soft />
+
+  <section class="section" aria-labelledby="h-kontakt-b2b">
+    <div class="wrap b2b-contact">
+      <div class="stack">
+        <h2 id="h-kontakt-b2b">Direkter Draht zum Inhaber</h2>
+        <p class="lead">Bei uns gibt es keine Hotline. Ihr Ansprechpartner ist {site.owner} persönlich – erreichbar per Telefon und WhatsApp.</p>
+        <div class="btns">
+          <a class="btn btn-accent" href={site.phoneLink} data-event="call"><Icon name="phone" />{site.phoneDisplay}</a>
+          <a class="btn btn-wa" href={waLink(waText)} rel="noopener" data-event="whatsapp"><Icon name="chat" />WhatsApp</a>
+          <a class="btn btn-outline" href={`mailto:${site.email}?subject=${encodeURIComponent('Zusammenarbeit Autohaus/Werkstatt')}`} data-event="mail"><Icon name="mail" />E-Mail</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Blocks kind="faq" title="Fragen von Händlern" items={faqs} soft />
+</Base>

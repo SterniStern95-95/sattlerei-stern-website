@@ -1,0 +1,179 @@
+---
+import { site, waLink } from '../data/site';
+import { nav } from '../data/pages';
+import Icon from './Icon.astro';
+interface Props { current: string }
+const { current } = Astro.props;
+const base = (h: string) => h.split('#')[0];
+const isActive = (href: string) => base(href) === current;
+---
+<aside class="topbar" aria-label="Öffnungszeiten und Kontakt">
+  <div class="wrap topbar-in">
+    <span>{site.hoursShort}</span>
+    <span class="topbar-addr">{site.street} · {site.zip} {site.city} · <a href={site.phoneLink} data-event="call">{site.phoneDisplay}</a></span>
+  </div>
+</aside>
+
+<header class="header">
+  <div class="wrap header-in">
+    <a href="/" class="logo">
+      <span class="logo-name">{site.name}</span>
+      <span class="logo-sub">{site.tagline}</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Hauptmenü">
+      <ul class="nav-list">
+        {nav.map((item, i) => {
+          const hasSub = !!(item.children || item.groups);
+          const subHrefs = [...(item.children ?? []), ...(item.groups?.flatMap((g) => g.items) ?? [])].map((c) => base(c.href));
+          const active = isActive(item.href) || subHrefs.includes(current);
+          return (
+            <li class={hasSub ? 'has-sub' : undefined}>
+              <div class="nav-row">
+                <a href={item.href} class:list={['nav-link', { active }]} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+                {hasSub && (
+                  <button class="sub-toggle" type="button" aria-expanded="false" aria-controls={`sub-${i}`}>
+                    <span class="sr-only">Untermenü {item.label} öffnen</span><Icon name="chevron" />
+                  </button>
+                )}
+              </div>
+              {item.children && (
+                <ul class="sub" id={`sub-${i}`}>
+                  {item.children.map((c) => (
+                    <li><a href={c.href} aria-current={isActive(c.href) && !c.href.includes('#') ? 'page' : undefined}><strong>{c.label}</strong>{c.note && <span>{c.note}</span>}</a></li>
+                  ))}
+                  <li class="sub-all"><a href={item.href}>Alle Sitzreparaturen</a></li>
+                </ul>
+              )}
+              {item.groups && (
+                <div class="sub sub-mega" id={`sub-${i}`}>
+                  {item.groups.map((g) => (
+                    <div>
+                      <p class="sub-title">{g.title}</p>
+                      <ul>{g.items.map((c) => <li><a href={c.href} aria-current={isActive(c.href) && !c.href.includes('#') ? 'page' : undefined}>{c.label}</a></li>)}</ul>
+                    </div>
+                  ))}
+                  <p class="sub-all sub-all-mega"><a href={item.href}>Alle Leistungen im Überblick</a></p>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p class="nav-info">{site.hoursShort}<br />{site.street}, {site.city}<br /><a href={site.phoneLink} data-event="call">{site.phoneDisplay}</a></p>
+    </nav>
+
+    <a href={waLink()} class="btn btn-wa head-cta" rel="noopener" data-event="whatsapp"><Icon name="chat" />Foto per WhatsApp</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
+      <span class="sr-only">Menü öffnen</span><span class="i-open"><Icon name="menu" /></span><span class="i-close"><Icon name="close" /></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .topbar { background: var(--ink); color: #E9E7E3; font-size: 13px; }
+  .topbar-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 8px; }
+  .topbar a { color: #fff; font-weight: 600; text-decoration: none; }
+  .header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
+  .header-in { display: flex; align-items: center; gap: 24px; padding-block: 14px; }
+  .logo { display: flex; flex-direction: column; line-height: 1.1; text-decoration: none; flex: none; }
+  .logo-name { font: 700 28px/1 var(--head); }
+  .logo-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .nav { flex: 1; }
+  .nav-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; }
+  .nav-list > li { position: relative; }
+  .nav-row { display: flex; align-items: center; }
+  .nav-link { font-size: 15px; font-weight: 600; text-decoration: none; padding: 12px 0; white-space: nowrap; }
+  .nav-link:hover, .nav-link.active { color: var(--accent); }
+  .sub-toggle { background: none; border: 0; padding: 6px 2px; margin-left: 2px; cursor: pointer; color: inherit; display: flex; border-radius: 4px; }
+  .sub-toggle :global(svg) { width: 16px; height: 16px; transition: transform .15s; }
+  .sub-toggle[aria-expanded="true"] :global(svg) { transform: rotate(180deg); }
+  .sub { list-style: none; margin: 0; padding: 12px; position: absolute; top: 100%; left: -12px; background: #fff; border-radius: 10px; box-shadow: 0 10px 30px rgb(0 0 0 / .14); min-width: 320px; display: none; }
+  .sub a { display: block; padding: 10px 12px; border-radius: 6px; text-decoration: none; font-size: 15px; }
+  .sub a:hover, .sub a[aria-current="page"] { background: var(--bg-soft); color: var(--accent); }
+  .sub a span { display: block; font-size: 13px; color: var(--muted); }
+  .sub-all { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; list-style: none; }
+  .sub-all a { color: var(--accent); font-weight: 600; }
+  .sub-mega { grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 8px 16px; padding: 20px; min-width: 660px; left: -200px; }
+  .sub-mega ul { list-style: none; margin: 0; padding: 0; }
+  .sub-all-mega { grid-column: 1 / -1; }
+  .sub-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 0 12px 6px; }
+  .nav-info, .menu-btn { display: none; }
+  .head-cta { min-height: 46px; padding: 10px 16px; font-size: 15px; flex: none; }
+
+  @media (min-width: 1181px) {
+    .has-sub:hover > .sub, .has-sub.open > .sub { display: block; }
+    .has-sub:hover > .sub-mega, .has-sub.open > .sub-mega { display: grid; }
+  }
+  @media (max-width: 1180px) {
+    .header-in { padding-block: 8px; gap: 12px; }
+    .logo-name { font-size: 24px; }
+    .menu-btn { display: flex; margin-left: auto; width: 48px; height: 48px; align-items: center; justify-content: center; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; cursor: pointer; color: var(--ink); }
+    .menu-btn :global(svg) { width: 24px; height: 24px; }
+    .i-close { display: none; }
+    .menu-btn[aria-expanded="true"] .i-open { display: none; }
+    .menu-btn[aria-expanded="true"] .i-close { display: flex; }
+    .head-cta { display: none; }
+    .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); max-height: calc(100dvh - 130px); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 12px 24px rgb(0 0 0 / .1); }
+    .nav.open { display: block; }
+    .nav-list { flex-direction: column; gap: 0; }
+    .nav-list > li { border-bottom: 1px solid var(--line); }
+    .nav-row { justify-content: space-between; padding-inline: 24px; }
+    .nav-link { font-size: 17px; padding: 14px 0; flex: 1; }
+    .sub-toggle { width: 48px; height: 48px; justify-content: center; align-items: center; }
+    .sub-toggle :global(svg) { width: 20px; height: 20px; }
+    .sub, .sub-mega { position: static; box-shadow: none; border-radius: 0; background: var(--bg-soft); min-width: 0; padding: 6px 24px 12px 36px; }
+    .has-sub.open > .sub { display: block; }
+    .has-sub.open > .sub-mega { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .sub a { padding: 11px 0; font-size: 16px; }
+    .sub a span { display: none; }
+    .sub-title { padding: 8px 0 2px; }
+    .nav-info { display: block; padding: 16px 24px 20px; font-size: 14px; color: var(--muted); line-height: 1.7; }
+    .nav-info a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  }
+  @media (max-width: 760px) { .topbar-addr { display: none; } }
+</style>
+
+<script>
+  const init = () => {
+    const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
+    const nav = document.getElementById('nav');
+    const setMenu = (open: boolean, returnFocus = false) => {
+      if (!menuBtn || !nav) return;
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.querySelector('.sr-only')!.textContent = open ? 'Menü schließen' : 'Menü öffnen';
+      nav.classList.toggle('open', open);
+      if (!open && returnFocus) menuBtn.focus();
+    };
+    menuBtn?.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    nav?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false); });
+  
+    const closeSubs = (except?: Element | null) => {
+      document.querySelectorAll('.has-sub.open').forEach((li) => {
+        if (li === except) return;
+        li.classList.remove('open');
+        li.querySelector('.sub-toggle')?.setAttribute('aria-expanded', 'false');
+      });
+    };
+    document.querySelectorAll<HTMLButtonElement>('.sub-toggle').forEach((t) => {
+      t.addEventListener('click', () => {
+        const li = t.closest('li');
+        const open = t.getAttribute('aria-expanded') !== 'true';
+        closeSubs(li);
+        t.setAttribute('aria-expanded', String(open));
+        t.querySelector('.sr-only')!.textContent = `Untermenü ${t.closest('li')?.querySelector('.nav-link')?.textContent ?? ''} ${open ? 'schließen' : 'öffnen'}`;
+        li?.classList.toggle('open', open);
+      });
+    });
+    document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.has-sub')) closeSubs(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const openSub = document.querySelector('.has-sub.open');
+      if (openSub) { closeSubs(); openSub.querySelector<HTMLButtonElement>('.sub-toggle')?.focus(); return; }
+      if (menuBtn?.getAttribute('aria-expanded') === 'true') setMenu(false, true);
+    });
+  
+  };
+  // Nach dem ersten Bild initialisieren – blockiert den Seitenaufbau nicht.
+  requestAnimationFrame(() => setTimeout(init, 0));
+</script>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.sattlerei-stern.de/sitemap-index.xml

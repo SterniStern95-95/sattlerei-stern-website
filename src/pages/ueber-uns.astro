@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Photo from '../components/Photo.astro';
+import { fotos } from '../data/fotos';
+import { site } from '../data/site';
+
+const path = '/ueber-uns';
+const title = 'Über uns – Autosattlerei in Kaltenkirchen | Sattlerei Stern';
+const description = `Die Sattlerei Stern wurde ${site.founded} von ${site.owner} in Kaltenkirchen gegründet. Ein Team aus ${site.teamSize} Leuten repariert und bezieht Fahrzeuginnenräume.`;
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Über uns', path }];
+---
+<Base {title} {description} {crumbs} pageType="AboutPage">
+  <PageHero h1="Über die Sattlerei Stern" {crumbs}>
+    <p>{site.owner} hat die Sattlerei Stern {site.founded} in Kaltenkirchen gegründet. Heute sind wir ein Team aus {site.teamSize} Leuten – und arbeiten an allem, was im Fahrzeug mit Leder, Stoff und Polster zu tun hat.</p>
+  </PageHero>
+
+  <section class="section" aria-labelledby="h-arbeit">
+    <div class="wrap about-grid">
+      <div class="prose">
+        <h2 id="h-arbeit">Wie wir arbeiten</h2>
+        <p>Am Anfang steht oft ein Schaden, manchmal eine Idee. In beiden Fällen schauen wir uns das Fahrzeug genau an und sagen Ihnen ehrlich, was sinnvoll ist: Reicht eine Teilreparatur, oder lohnt sich ein Neubezug?</p>
+        <p>Wir reparieren lieber, als zu tauschen – das spart Ihnen Geld und erhält, was am Fahrzeug noch gut ist. Wo es um mehr geht, setzen wir auch eigene Ideen um: vom neu bezogenen Lenkrad mit farbiger Naht bis zur kompletten Innenausstattung für Camper und Oldtimer.</p>
+        <h2>Unsere Werkstatt</h2>
+        <p>Sie finden uns in der {site.street} in {site.zip} {site.city} – an der A7 zwischen Hamburg und Neumünster. Geöffnet ist {site.hoursShort.replace(' · ', ', ')}. Damit wir Zeit und Material für Sie bereithalten, vereinbaren Sie am besten vorher einen Termin.</p>
+        <p>Aktuelle Arbeiten aus der Werkstatt zeigen wir auf <a href={site.instagram} rel="noopener">Instagram</a>, Erfahrungen unserer Kunden finden Sie in unseren <a href={site.googleProfile} rel="noopener">Google-Bewertungen</a>.</p>
+      </div>
+      <div class="side">
+      <Photo foto={fotos['ueber-team']} alt={`${site.owner} und Team`} ratio="3 / 2" />
+      <Photo foto={fotos['ueber-werkstatt']} alt="Werkstatt der Sattlerei Stern" ratio="3 / 2" />
+      <dl class="facts">
+        <div><dt>Inhaber</dt><dd>{site.owner}</dd></div>
+        <div><dt>Gegründet</dt><dd>{site.founded}</dd></div>
+        <div><dt>Team</dt><dd>{site.teamSize} Personen</dd></div>
+        <div><dt>Werkstatt</dt><dd>{site.street}<br />{site.zip} {site.city}</dd></div>
+        <div><dt>Geöffnet</dt><dd>{site.hoursShort}</dd></div>
+        <div><dt>Telefon</dt><dd><a href={site.phoneLink} data-event="call">{site.phoneDisplay}</a></dd></div>
+        <div><dt>E-Mail</dt><dd><a href={`mailto:${site.email}`} data-event="mail">{site.email}</a></dd></div>
+      </dl>
+      </div>
+    </div>
+  </section>
+
+  <Blocks kind="related" title="Was wir für Sie tun können" ids={['seitenwange', 'dachhimmel', 'sitzheizung', 'lenkrad']} soft />
+  <Blocks kind="cta" title="Lernen Sie uns kennen" text="Schicken Sie uns ein Foto Ihres Projekts oder rufen Sie an – wir beraten Sie gern." />
+</Base>
+
+<style>
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .side { display: flex; flex-direction: column; gap: 20px; }
+  .facts { margin: 0; background: var(--bg-soft); border-radius: 12px; padding: 8px 24px; }
+  .facts div { display: grid; grid-template-columns: 100px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .facts div:last-child { border-bottom: 0; }
+  .facts dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
+  .facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .facts a { text-decoration: none; }
+  @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+</style>

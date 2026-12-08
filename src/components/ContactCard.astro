@@ -1,0 +1,31 @@
+---
+import { site, waLink, mapsRouteUrl } from '../data/site';
+import Icon from './Icon.astro';
+import OpenStatus from './OpenStatus.astro';
+interface Props { waText?: string; title?: string }
+const { waText, title = 'Preis per Foto anfragen' } = Astro.props;
+---
+<div class="ccard">
+  <p class="ccard-title">{title}</p>
+  <OpenStatus />
+  <p class="ccard-text">Schicken Sie uns ein Foto vom Schaden und Ihr Fahrzeugmodell – Sie bekommen einen Festpreis, bevor wir anfangen.</p>
+  <a class="btn btn-wa ccard-cta" href={waLink(waText)} rel="noopener" data-event="whatsapp"><Icon name="chat" />Foto per WhatsApp senden</a>
+  <ul class="ccard-list">
+    <li><Icon name="phone" /><a href={site.phoneLink} data-event="call">{site.phoneDisplay}</a></li>
+    <li><Icon name="mail" /><a href={`mailto:${site.email}`} data-event="mail">{site.email}</a></li>
+    <li><Icon name="pin" /><span>{site.street}, {site.zip} {site.city} · <a href={mapsRouteUrl} rel="noopener">Route</a></span></li>
+    <li><Icon name="clock" /><span>{site.hoursShort}</span></li>
+  </ul>
+</div>
+
+<style>
+  .ccard { background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 12px 32px rgb(28 31 35 / .08); display: flex; flex-direction: column; gap: 16px; }
+  .ccard-title { font: 700 28px/1.1 var(--head); }
+  .ccard-text { color: var(--text); font-size: 16px; }
+  .ccard-cta { width: 100%; }
+  .ccard-list { list-style: none; margin: 4px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 15px; }
+  .ccard-list li { display: flex; gap: 10px; align-items: flex-start; }
+  .ccard-list :global(svg) { width: 18px; height: 18px; color: var(--muted); flex: none; margin-top: 3px; }
+  .ccard-list a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  .ccard-list a:hover { color: var(--accent); text-decoration: underline; }
+</style>

@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import ContactCard from '../components/ContactCard.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import { fotos } from '../data/fotos';
+import { site, mapsRouteUrl, mapsSearchUrl } from '../data/site';
+
+const path = '/kontakt';
+const title = 'Kontakt & Anfahrt | Sattlerei Stern Kaltenkirchen';
+const description = `Sattlerei Stern, ${site.street}, ${site.zip} ${site.city}. Telefon & WhatsApp 0176 30461264, Mo–Fr 8–16 Uhr. Foto senden, Festpreis erhalten.`;
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Kontakt', path }];
+---
+<Base {title} {description} {crumbs} pageType="ContactPage">
+  <section class="section soft">
+    <div class="wrap kontakt-grid">
+      <div class="stack">
+        <nav aria-label="Brotkrumen" class="crumbs"><a href="/">Start</a> › <span aria-current="page">Kontakt</span></nav>
+        <h1>Kontakt &amp; Anfahrt</h1>
+        <p class="lead">Am schnellsten geht es per WhatsApp: Foto vom Schaden schicken, Fahrzeug nennen, Festpreis bekommen. Sie können uns auch anrufen, eine E-Mail schreiben oder das Formular nutzen.</p>
+        <div class="form-box">
+          <h2 class="form-h">Anfrage mit Fotos</h2>
+          <ContactForm />
+        </div>
+      </div>
+      <div class="side">
+        <ContactCard title="Direkt erreichen" />
+        <section id="anfahrt" class="anfahrt" aria-labelledby="h-anfahrt">
+          <h2 id="h-anfahrt">Anfahrt</h2>
+          <Photo foto={fotos['kontakt-werkstatt-aussen']} alt="Werkstatt der Sattlerei Stern von außen" ratio="16 / 10" sizes="(max-width: 900px) 100vw, 440px" />
+          <p>{site.name}<br />{site.street}<br />{site.zip} {site.city}</p>
+          <p>Kaltenkirchen liegt an der A7 zwischen Hamburg und Neumünster. Aus Hamburg, Norderstedt und Henstedt-Ulzburg sind Sie schnell bei uns.</p>
+          <p class="btns"><a class="btn btn-outline" href={mapsRouteUrl} rel="noopener"><Icon name="pin" />Route planen</a> <a class="more" href={mapsSearchUrl} rel="noopener">In Google Maps öffnen</a></p>
+          <p class="muted small">Wir binden bewusst keine Karte ein – so werden beim Seitenaufruf keine Daten an Google übertragen.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kontakt-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .crumbs { font-size: 14px; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  .form-box { background: #fff; border-radius: 14px; padding: 28px; margin-top: 8px; }
+  .form-h { font-size: 28px; margin-bottom: 16px; }
+  .side { display: flex; flex-direction: column; gap: 24px; }
+  .anfahrt { background: #fff; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .anfahrt h2 { font-size: 28px; }
+  .small { font-size: 14px; }
+  @media (max-width: 900px) { .kontakt-grid { grid-template-columns: 1fr; } }
+</style>

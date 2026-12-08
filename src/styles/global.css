@@ -1,0 +1,95 @@
+/* Sattlerei Stern – globale Styles
+   Farben/Schriften aus dem Design-Entwurf. Nur Inter 400/600 und Barlow Semi Condensed 700. */
+:root {
+  color-scheme: light;
+  --ink: #1C1F23;
+  --text: #3A3834;
+  --muted: #5C5A55;
+  --accent: #C2410C;
+  --accent-dark: #9A3412;
+  --wa: #1F7A45;
+  --wa-dark: #17603A;
+  --bg: #FFFFFF;
+  --bg-soft: #F3F2EF;
+  --line: #E4E2DD;
+  --line-strong: #B9B5AC;
+  --on-dark: #D6D3CE;
+  --radius: 8px;
+  --max: 1240px;
+  --head: 'Barlow Semi Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { min-width: 0; }
+html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font: 400 16px/1.6 var(--body); color: var(--ink); background: var(--bg); overflow-x: clip; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.08; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(36px, 4.6vw, 56px); line-height: 1.04; }
+h2 { font-size: clamp(28px, 3.4vw, 40px); }
+h3 { font-size: clamp(21px, 2vw, 25px); }
+p { margin: 0; }
+strong { font-weight: 600; }
+.wrap { max-width: var(--max); margin-inline: auto; padding-inline: 24px; }
+.section { padding-block: clamp(56px, 7vw, 88px); }
+.soft { background: var(--bg-soft); }
+.dark { background: var(--ink); color: #fff; }
+.lead { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; color: var(--text); }
+.muted { color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.nowrap { white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 8px; top: -100px; z-index: 100; padding: 12px 16px; background: #fff; color: var(--ink); border-radius: 8px; font-weight: 600; }
+.skip:focus { top: 8px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.dark :focus-visible { outline-color: #F0A27A; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 14px 24px; border-radius: var(--radius); font: 600 17px/1.2 var(--body); text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: background-color .15s, color .15s; text-align: center; }
+.btn svg { width: 22px; height: 22px; flex: none; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { background: var(--wa-dark); }
+.btn-accent { background: var(--accent); color: #fff; }
+.btn-accent:hover { background: var(--accent-dark); }
+.btn-outline { background: #fff; color: var(--ink); border-color: var(--ink); }
+.btn-outline:hover { background: var(--ink); color: #fff; }
+.btn-light { background: #fff; color: var(--ink); }
+.btn-light:hover { background: var(--bg-soft); }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.more { color: var(--accent); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.more svg { width: 18px; height: 18px; }
+.more:hover { text-decoration: underline; }
+
+/* Fließtext auf Inhaltsseiten */
+.prose { max-width: 72ch; color: var(--text); font-size: 17px; line-height: 1.7; }
+.prose > * + * { margin-top: 1em; }
+.prose > :first-child { margin-top: 0; }
+.prose h2 { color: var(--ink); margin-top: 1.6em; }
+.prose h3 { color: var(--ink); margin-top: 1.4em; font-size: 23px; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li + li { margin-top: .35em; }
+.prose a { color: var(--accent); font-weight: 600; }
+.prose strong { color: var(--ink); }
+
+/* Sektionskopf, Karten, Raster */
+.sec-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; max-width: 72ch; }
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.card { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 24px; background: #fff; text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
+a.card:hover { border-color: var(--line-strong); box-shadow: 0 8px 24px rgb(0 0 0 / .07); }
+a.card:hover h3 { color: var(--accent); }
+.card p { color: var(--text); font-size: 15px; line-height: 1.55; flex: 1; }
+.card-icon { width: 48px; height: 48px; border-radius: 10px; background: #FBEDE6; color: var(--accent); display: grid; place-items: center; }
+.card-icon svg { width: 26px; height: 26px; }
+.card.has-photo { padding-top: 0; overflow: hidden; }
+.card .photo.card-photo { margin: 0 -24px 8px; border-radius: 0; }
+.card-foot svg { width: 18px; height: 18px; }
+.card-foot { font-weight: 600; color: var(--accent); font-size: 15px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.checklist li { display: flex; gap: 10px; align-items: flex-start; }
+.checklist svg { width: 20px; height: 20px; color: var(--wa); flex: none; margin-top: 3px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media print { .topbar, .mobile-bar, .menu-btn, .head-cta, form { display: none !important; } .header { position: static !important; } }

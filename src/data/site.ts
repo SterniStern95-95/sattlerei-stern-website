@@ -1,0 +1,68 @@
+// ─────────────────────────────────────────────────────────────
+// Zentrale Firmendaten. Hier ändern – dann stimmt es überall
+// (Seiten, Footer, strukturierte Daten für Google, llms.txt).
+// ─────────────────────────────────────────────────────────────
+
+export const site = {
+  name: 'Sattlerei Stern',
+  legalName: 'Sattlerei Stern',
+  tagline: 'Autosattlerei seit 2017',
+  owner: 'René Stern',
+  founded: '2017',
+  teamSize: 3,
+  url: 'https://www.sattlerei-stern.de',
+  street: 'Carl-Zeiss-Straße 9a',
+  zip: '24568',
+  city: 'Kaltenkirchen',
+  region: 'Schleswig-Holstein',
+  /** Anzeige mit geschütztem Leerzeichen, damit die Nummer nie umbricht */
+  phoneDisplay: '0176 30461264',
+  phoneLink: 'tel:+4917630461264',
+  phoneIntl: '+49 176 30461264',
+  whatsappNumber: '4917630461264',
+  email: 'info@sattlerei-stern.de',
+  vatId: 'DE319616594',
+  instagram: 'https://www.instagram.com/sattlerei_stern/',
+  /** Kurzlink zum Google-Unternehmensprofil */
+  googleProfile: 'https://share.google/dlSaJWw5wlltkYL7i',
+  /** TODO: In Google Maps → Profil → „Teilen" den dauerhaften Link (maps.google.com/?cid=…) eintragen */
+  googleMapsUrl: null as string | null,
+  /** TODO: Link „Rezension schreiben" aus dem Google-Unternehmensprofil eintragen */
+  googleReviewUrl: null as string | null,
+  /** TODO: Echte Werte aus dem Google-Profil eintragen, dann erscheinen Sterne auf der Seite */
+  googleRating: null as number | null,
+  googleReviewCount: null as number | null,
+  /** TODO: Koordinaten aus Google Maps (Rechtsklick auf den Standort) */
+  geo: null as { lat: number; lng: number } | null,
+  hoursShort: 'Mo–Fr 8–16 Uhr · Sa nach Absprache',
+  /** Öffnungszeiten für Anzeige „jetzt geöffnet" und strukturierte Daten (0 = Sonntag) */
+  hours: { days: [1, 2, 3, 4, 5], open: '08:00', close: '16:00' },
+  area: ['Hamburg', 'Norderstedt', 'Henstedt-Ulzburg', 'Quickborn', 'Bad Bramstedt', 'Bad Segeberg', 'Neumünster', 'Elmshorn'],
+  /** Graue Platzhalter für noch fehlende Fotos anzeigen (Bildplätze: src/data/fotos.ts).
+   *  Vor dem Livegang: Fotos ergänzen ODER auf false setzen – dann verschwinden leere Bildplätze. */
+  showPhotoPlaceholders: true,
+  /** Rechtstexte anwaltlich bzw. per Generator geprüft? Solange false, zeigt die Datenschutzseite einen Prüfhinweis. */
+  legalReviewed: false,
+};
+
+export const mapsSearchUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${site.name}, ${site.street}, ${site.zip} ${site.city}`);
+export const mapsRouteUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(`${site.street}, ${site.zip} ${site.city}`);
+
+/** WhatsApp-Link mit vorausgefüllter Nachricht */
+export const waLink = (text = 'Hallo Sattlerei Stern, ich möchte Ihnen Fotos von einem Schaden schicken und einen Preis anfragen.') =>
+  `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+/** Ab-Preise in Euro. Solange null, steht auf der Seite „Festpreis nach Foto". */
+export const prices: Record<'seitenwange' | 'ledersitz' | 'sitzreparatur' | 'dachhimmel' | 'sitzheizung' | 'lenkrad', number | null> = {
+  seitenwange: null,
+  ledersitz: null,
+  sitzreparatur: null,
+  dachhimmel: null,
+  sitzheizung: null,
+  lenkrad: null,
+};
+export type PriceKey = keyof typeof prices;
+export const priceText = (key?: PriceKey, suffix = '') => {
+  const v = key ? prices[key] : null;
+  return v ? `ab ${v} €${suffix}` : 'Festpreis nach Foto';
+};

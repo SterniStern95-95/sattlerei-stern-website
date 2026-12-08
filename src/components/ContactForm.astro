@@ -1,0 +1,138 @@
+---
+// Anfrageformular (Netlify Forms) mit automatischer Bildverkleinerung im Browser.
+// Netlify nimmt pro Anfrage max. 8 MB an – Handyfotos haben oft 3–6 MB pro Stück.
+import { site, waLink } from '../data/site';
+interface Props { id?: string }
+const { id = 'formular' } = Astro.props;
+---
+<form id={id} class="form" name="anfrage" method="POST" action="/danke" data-netlify="true" netlify-honeypot="firma" enctype="multipart/form-data">
+  <input type="hidden" name="form-name" value="anfrage" />
+  <div class="hp" aria-hidden="true"><label>Firma<input type="text" name="firma" tabindex="-1" autocomplete="off" /></label></div>
+
+  <div class="field">
+    <label for={`${id}-name`}>Name</label>
+    <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+  </div>
+  <div class="field">
+    <label for={`${id}-tel`}>Telefon <span class="hint">(für Rückfragen)</span></label>
+    <input id={`${id}-tel`} name="telefon" type="tel" autocomplete="tel" inputmode="tel" required />
+  </div>
+  <div class="field full">
+    <label for={`${id}-fz`}>Fahrzeug <span class="hint">(optional – Marke, Modell, Baujahr)</span></label>
+    <input id={`${id}-fz`} name="fahrzeug" type="text" />
+  </div>
+  <div class="field full">
+    <label for={`${id}-msg`}>Was ist kaputt?</label>
+    <textarea id={`${id}-msg`} name="nachricht" rows="4" required placeholder="z. B. Seitenwange am Fahrersitz durchgescheuert, Leder schwarz"></textarea>
+  </div>
+  <div class="field full">
+    <label for={`${id}-fotos`}>Fotos <span class="hint">(optional, bis zu 5 – werden automatisch verkleinert)</span></label>
+    <input id={`${id}-fotos`} name="fotos" type="file" accept="image/*" multiple class="file" aria-describedby={`${id}-files`} />
+    <p id={`${id}-files`} class="files" aria-live="polite"></p>
+  </div>
+  <p class="full privacy">Ihre Angaben verwenden wir nur zur Bearbeitung Ihrer Anfrage. Details in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+  <button class="btn btn-accent full" type="submit" data-event="form">Anfrage senden</button>
+  <p class="full form-msg" role="status" aria-live="polite"></p>
+</form>
+<p class="form-alt">Lieber direkt? <a href={waLink()} rel="noopener" data-event="whatsapp">Fotos per WhatsApp schicken</a> oder <a href={site.phoneLink} data-event="call">{site.phoneDisplay}</a> anrufen.</p>
+
+<style>
+  .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .full { grid-column: 1 / -1; }
+  .field label { font-size: 15px; font-weight: 600; }
+  .hint { font-weight: 400; color: var(--muted); }
+  .form input, .form textarea { font: 400 16px/1.4 var(--body); padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); width: 100%; }
+  .form input:focus-visible, .form textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--ink); }
+  .form [aria-invalid="true"] { border-color: #B42318; background: #FEF3F2; }
+  .form .file { border: 2px dashed var(--line-strong); background: var(--bg-soft); padding: 14px; cursor: pointer; }
+  .files { font-size: 14px; color: var(--muted); min-height: 1.4em; }
+  .privacy { font-size: 14px; color: var(--muted); }
+  .privacy a { color: var(--ink); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-msg { font-weight: 600; min-height: 1.4em; }
+  .form-msg.ok { color: var(--wa); }
+  .form-msg.err { color: #B42318; }
+  .form-alt { margin-top: 16px; font-size: 15px; color: var(--text); }
+  .form-alt a { color: var(--ink); font-weight: 600; }
+  @media (max-width: 560px) { .form { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const init = () => {
+    const MAX_FILES = 5;
+    const MAX_TOTAL = 7.5 * 1024 * 1024; // Puffer unter Netlifys 8-MB-Grenze
+    const MAX_EDGE = 1600;
+  
+    // Foto verkleinern (längste Kante 1600 px, JPEG). Kann der Browser das Format nicht lesen (z. B. HEIC in Chrome), bleibt das Original.
+    async function shrink(file: File): Promise<File> {
+      if (!file.type.startsWith('image/') || file.size < 400 * 1024) return file;
+      try {
+        const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+        const s = Math.min(1, MAX_EDGE / Math.max(bmp.width, bmp.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(bmp.width * s); canvas.height = Math.round(bmp.height * s);
+        canvas.getContext('2d')!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+        bmp.close();
+        const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/jpeg', 0.82));
+        if (!blob || blob.size >= file.size) return file;
+        return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg', lastModified: file.lastModified });
+      } catch { return file; }
+    }
+    const mb = (n: number) => (n / 1048576).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' MB';
+  
+    document.querySelectorAll<HTMLFormElement>('form[name="anfrage"]').forEach((form) => {
+      const msg = form.querySelector<HTMLElement>('.form-msg')!;
+      const fileInput = form.querySelector<HTMLInputElement>('input[type="file"]')!;
+      const fileInfo = form.querySelector<HTMLElement>('.files')!;
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      const say = (text: string, cls = '') => { msg.className = `full form-msg ${cls}`; msg.textContent = text; };
+  
+      fileInput.addEventListener('change', () => {
+        const n = fileInput.files?.length ?? 0;
+        fileInfo.textContent = n === 0 ? '' : n > MAX_FILES ? `${n} Fotos gewählt – bitte höchstens ${MAX_FILES}.` : `${n} Foto${n > 1 ? 's' : ''} ausgewählt.`;
+      });
+  
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        // Pflichtfelder prüfen und erstes fehlendes Feld fokussieren
+        let firstInvalid: HTMLElement | null = null;
+        form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]').forEach((el) => {
+          const bad = !el.value.trim();
+          el.setAttribute('aria-invalid', String(bad));
+          if (bad && !firstInvalid) firstInvalid = el;
+        });
+        if (firstInvalid) { say('Bitte Name, Telefon und eine kurze Beschreibung angeben.', 'err'); (firstInvalid as HTMLElement).focus(); return; }
+        const files = Array.from(fileInput.files ?? []);
+        if (files.length > MAX_FILES) { say(`Bitte höchstens ${MAX_FILES} Fotos auswählen.`, 'err'); fileInput.focus(); return; }
+  
+        btn.disabled = true;
+        say(files.length ? 'Fotos werden vorbereitet …' : 'Wird gesendet …');
+        const data = new FormData(form);
+        data.delete('fotos');
+        let total = 0;
+        for (const f of files) { const s = await shrink(f); total += s.size; data.append('fotos', s, s.name); }
+        if (total > MAX_TOTAL) {
+          btn.disabled = false;
+          say(`Die Fotos sind zusammen zu groß (${mb(total)}). Bitte weniger Fotos wählen – oder einfach per WhatsApp schicken.`, 'err');
+          return;
+        }
+        say('Wird gesendet …');
+        try {
+          const res = await fetch('/', { method: 'POST', body: data });
+          if (!res.ok) throw new Error(String(res.status));
+          form.reset(); fileInfo.textContent = '';
+          form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+          say('Danke! Ihre Anfrage ist angekommen. Wir melden uns so schnell wie möglich.', 'ok');
+        } catch {
+          say('Das hat leider nicht geklappt. Bitte schicken Sie Ihre Fotos per WhatsApp oder rufen Sie uns an: 0176 30461264.', 'err');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  
+  };
+  // Nach dem ersten Bild initialisieren – blockiert den Seitenaufbau nicht.
+  requestAnimationFrame(() => setTimeout(init, 0));
+</script>

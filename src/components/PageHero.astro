@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+import ContactCard from './ContactCard.astro';
+import OpenStatus from './OpenStatus.astro';
+import BeforeAfter from './BeforeAfter.astro';
+import Photo from './Photo.astro';
+import { site, waLink } from '../data/site';
+import type { Slot } from '../data/fotos';
+import type { Crumb } from '../lib/schema';
+
+type HeroPhoto = { vorher: Slot; nachher: Slot; alt: string } | { single: Slot; alt: string };
+interface Props { h1: string; crumbs?: Crumb[]; chips?: string[]; waText?: string; kicker?: string; photo?: HeroPhoto }
+const { h1, crumbs, chips = [], waText, kicker, photo } = Astro.props;
+
+// Bild nur zeigen, wenn ein Foto da ist oder Platzhalter aktiv sind – sonst Kontaktkarte
+const showPhoto = !!photo && (site.showPhotoPlaceholders || ('single' in photo ? !!photo.single.src : !!photo.vorher.src && !!photo.nachher.src));
+---
+<section class="phero soft">
+  <div class="wrap phero-in">
+    <div class="phero-text">
+      {crumbs && crumbs.length > 1 && (
+        <nav aria-label="Brotkrumen" class="crumbs">
+          <ol>
+            {crumbs.map((c, i) => (
+              <li>{i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      {kicker && <p class="kicker">{kicker}</p>}
+      <h1>{h1}</h1>
+      <div class="lead phero-lead"><slot /></div>
+      {chips.length > 0 && <ul class="chips">{chips.map((c) => <li>{c}</li>)}</ul>}
+      <div class="btns">
+        <a class="btn btn-wa" href={waLink(waText)} rel="noopener" data-event="whatsapp"><Icon name="chat" />Foto per WhatsApp senden</a>
+        <a class="btn btn-outline" href={site.phoneLink} data-event="call"><Icon name="phone" />{site.phoneDisplay}</a>
+      </div>
+      {showPhoto && <OpenStatus />}
+    </div>
+    <div class="phero-aside">
+      {showPhoto && photo
+        ? ('single' in photo
+            ? <Photo foto={photo.single} alt={photo.alt} ratio="4 / 3" priority sizes="(max-width: 900px) 100vw, 520px" />
+            : <BeforeAfter vorher={photo.vorher} nachher={photo.nachher} alt={photo.alt} priority />)
+        : <slot name="aside"><ContactCard waText={waText} /></slot>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .phero-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: clamp(28px, 5vw, 64px) clamp(40px, 6vw, 72px); }
+  .phero-text { display: flex; flex-direction: column; gap: 20px; }
+  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 14px; color: var(--muted); }
+  .crumbs li + li::before { content: '›'; margin-right: 8px; }
+  .crumbs a { color: var(--muted); }
+  .crumbs a:hover { color: var(--accent); }
+  .kicker { font-size: 14px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+  .phero-lead :global(p + p) { margin-top: .7em; }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; }
+  @media (max-width: 900px) {
+    .phero-in { grid-template-columns: 1fr; gap: 32px; }
+    .phero-aside :global(.ccard-cta) { display: none; }
+  }
+  @media (max-width: 560px) { .btns .btn { width: 100%; } }
+</style>

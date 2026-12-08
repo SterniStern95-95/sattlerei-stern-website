@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Refs from '../components/Refs.astro';
+import { fotos } from '../data/fotos';
+import { site, priceText } from '../data/site';
+import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
+
+const path = '/dachhimmel-reparieren';
+const url = abs(path);
+const title = 'Dachhimmel reparieren & neu beziehen | Sattlerei Stern';
+const description = 'Dachhimmel hängt durch oder löst sich? Wir beziehen ihn komplett neu – dauerhaft, auch mit Schiebedach. Autosattlerei in Kaltenkirchen bei Hamburg.';
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Dachhimmel', path }];
+const waText = 'Hallo Sattlerei Stern, mein Dachhimmel hängt durch. Ich schicke Ihnen Fotos – Fahrzeug: ';
+
+const steps = [
+  { t: 'Foto & Fahrzeug', d: 'Modell, Baujahr und ob ein Schiebe- oder Panoramadach verbaut ist – dazu ein Foto. Sie bekommen einen Festpreis.' },
+  { t: 'Himmel ausbauen', d: 'Haltegriffe, Sonnenblenden, Innenleuchten und Säulenverkleidungen werden schonend demontiert, der Himmel herausgenommen.' },
+  { t: 'Alt entfernen, neu beziehen', d: 'Alter Stoff und zerfallener Schaum kommen restlos herunter. Neuer, kaschierter Himmelstoff wird faltenfrei aufgebracht.' },
+  { t: 'Einbau', d: 'Alle Teile werden wieder montiert und geprüft – der Himmel sitzt straff und glatt.' },
+];
+const faqs: Faq[] = [
+  { q: 'Warum löst sich der Dachhimmel überhaupt?',
+    a: 'Der Himmelstoff ist mit einer dünnen Schaumstoffschicht auf eine Trägerplatte kaschiert. Dieser Schaum altert durch Wärme und Feuchtigkeit, zerbröselt und verliert seinen Halt – der Stoff hängt dann durch, meist zuerst hinten oder in der Mitte.' },
+  { q: 'Kann ich den Dachhimmel nicht selbst festkleben?',
+    a: 'Kleben auf den alten Schaum hält meist nur kurz, weil der Schaum darunter weiter zerfällt. Sprühkleber kann zudem durch den Stoff schlagen und Flecken hinterlassen. Auch Nadeln oder Pins sind nur eine Notlösung.' },
+  { q: 'Geht das auch mit Schiebedach oder Panoramadach?',
+    a: 'Ja. Der Ausschnitt und die Schiebedachblende werden mit bezogen. Der Aufwand ist etwas höher – das berücksichtigen wir im Festpreis.' },
+  { q: 'Machen Sie auch Dachhimmel in Transportern und Campern?',
+    a: 'Ja, auch in Transportern, Bussen und Wohnmobilen. Schicken Sie uns Fotos vom Innenraum, dann klären wir, welche Teile bezogen werden sollen.' },
+  { q: 'Kann ich eine andere Farbe wählen?',
+    a: 'Ja. Neben originalnahen Tönen wie Grau, Beige und Anthrazit ist zum Beispiel auch ein dunkler Himmel möglich, der den Innenraum sportlicher wirken lässt.' },
+  { q: 'Wie lange brauche ich ohne Auto?',
+    a: 'Das hängt vom Fahrzeug und von der Ausstattung ab. Die Dauer nennen wir Ihnen mit dem Festpreis und planen den Termin so, dass Material und Zeit bereitstehen.' },
+];
+---
+<Base {title} {description} {crumbs} {waText}
+  schema={[serviceSchema(url, 'Dachhimmel reparieren und neu beziehen', description, 'Fahrzeuginnenausstattung'), faqSchema(faqs, url)]}>
+  <PageHero h1="Dachhimmel reparieren: dauerhaft neu bezogen" {crumbs} {waText}
+    photo={{ vorher: fotos['dachhimmel-hero-vorher'], nachher: fotos['dachhimmel-hero-nachher'], alt: 'Dachhimmel' }} chips={['PKW', 'SUV & Kombi', 'Transporter', 'Mit Schiebedach', priceText('dachhimmel')]}>
+    <p>Ein hängender Dachhimmel ist bei Autos ab etwa zehn Jahren ein typisches Altersproblem – unabhängig von Marke und Preisklasse. Der Stoff berührt irgendwann den Kopf und nimmt die Sicht nach hinten.</p>
+    <p>Kleben oder Nadeln halten selten lange. Wir bauen den Himmel aus, entfernen den zerfallenen Schaum vollständig und beziehen ihn komplett neu.</p>
+  </PageHero>
+
+  <section class="section" aria-labelledby="h-ursache">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 id="h-ursache">Warum der Dachhimmel durchhängt</h2>
+        <p>Der Dachhimmel besteht aus einer festen Trägerplatte, auf die der Stoff mit einer <strong>dünnen Schaumstoffschicht</strong> kaschiert ist. Hitze im Sommer, Kälte und Feuchtigkeit lassen diesen Schaum über die Jahre zerfallen. Er wird zu einem bröseligen, klebrigen Pulver – der Stoff hat nichts mehr, woran er halten kann.</p>
+        <p>Darum hält Kleber auf dem alten Untergrund nicht: Er verbindet den Stoff nur mit dem zerfallenden Schaum. Dauerhaft hilft nur, <strong>alles bis auf die Trägerplatte zu entfernen</strong> und neuen, bereits kaschierten Himmelstoff aufzubringen.</p>
+        <h2>Wovon der Preis abhängt</h2>
+        <ul>
+          <li><strong>Größe</strong> des Fahrzeugs: Kleinwagen, Limousine, Kombi, SUV, Transporter</li>
+          <li><strong>Schiebe- oder Panoramadach</strong> und Schiebedachblende</li>
+          <li><strong>Ausstattung</strong> am Himmel: Leuchten, Mikrofone, Bedieneinheiten, Haltegriffe</li>
+          <li><strong>Stoffwahl</strong>: originalnah oder in Wunschfarbe</li>
+        </ul>
+      </div>
+      <div class="side">
+      <Photo foto={fotos['dachhimmel-schaum']} alt="Ausgebauter Dachhimmel mit zerfallenem Schaumstoff" ratio="4 / 3" />
+      <aside class="signs" aria-labelledby="h-zeichen">
+        <h2 id="h-zeichen" class="signs-h">Typische Anzeichen</h2>
+        <ul class="checklist">
+          <li><Icon name="check" />Blasen oder Wellen im Stoff</li>
+          <li><Icon name="check" />Stoff hängt hinten oder in der Mitte durch</li>
+          <li><Icon name="check" />Ränder lösen sich an Leuchten und Griffen</li>
+          <li><Icon name="check" />Bröselige Rückstände auf den Sitzen</li>
+        </ul>
+        <p class="muted">Je früher Sie kommen, desto weniger Rückstände verteilen sich im Innenraum.</p>
+      </aside>
+      </div>
+    </div>
+  </section>
+
+  <Blocks kind="steps" title="So beziehen wir Ihren Dachhimmel neu" items={steps} soft />
+  <Refs title="Referenzen: Dachhimmel" leistung={['dachhimmel']} examples={['Dachhimmel Kombi, Grau', 'Dachhimmel mit Schiebedach', 'Dachhimmel Transporter']} />
+  <Blocks kind="faq" title="Häufige Fragen zum Dachhimmel" items={faqs} soft />
+  <Blocks kind="related" title="Weitere Arbeiten im Innenraum" ids={['seitenwange', 'teppich', 'camper', 'oldtimer']} />
+  <Blocks kind="cta" title="Ihr Dachhimmel hängt?" text={`Foto schicken, Festpreis bekommen. Werkstatt in ${site.city} – ${site.hoursShort}.`} {waText} />
+</Base>
+
+<style>
+  .two-col { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .side { display: flex; flex-direction: column; gap: 20px; }
+  .signs { background: var(--bg-soft); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .signs-h { font-size: 26px; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+</style>

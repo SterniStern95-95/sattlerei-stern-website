@@ -1,0 +1,38 @@
+---
+// Vorher/Nachher-Referenzen. Echte Einträge aus src/data/referenzen.ts (optional nach Leistung gefiltert);
+// solange keine da sind und Platzhalter aktiv sind, erscheinen drei Platzhalter-Paare.
+import BeforeAfter from './BeforeAfter.astro';
+import { referenzen } from '../data/referenzen';
+import { site } from '../data/site';
+interface Props { title: string; leistung?: string[]; examples: string[]; soft?: boolean; id?: string }
+const { title, leistung, examples, soft = false, id = 'referenzen' } = Astro.props;
+const items = referenzen.filter((r) => !leistung || leistung.includes(r.leistung)).slice(0, 6);
+const empty = { src: null, hint: '' };
+---
+{(items.length > 0 || site.showPhotoPlaceholders) && (
+  <section class:list={['section', { soft }]} aria-labelledby={`${id}-h`}>
+    <div class="wrap">
+      <h2 id={`${id}-h`} class="sec-head">{title}</h2>
+      <div class="refs">
+        {items.length > 0
+          ? items.map((r) => (
+              <figure class="ref">
+                <BeforeAfter vorher={{ src: r.vorher, hint: '' }} nachher={{ src: r.nachher, hint: '' }} alt={`${r.fahrzeug}: ${r.titel}`} />
+                <figcaption><strong>{r.fahrzeug}</strong> – {r.titel}</figcaption>
+              </figure>
+            ))
+          : examples.map((e) => (
+              <figure class="ref">
+                <BeforeAfter vorher={{ ...empty, hint: `${e} – vorher` }} nachher={{ ...empty, hint: `${e} – nachher` }} alt={e} />
+                <figcaption><strong>[Fahrzeug]</strong> – {e}</figcaption>
+              </figure>
+            ))}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .refs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 28px; }
+  .ref { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .ref figcaption { font-size: 16px; }
+</style>

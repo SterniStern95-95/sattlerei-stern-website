@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Icon from '../components/Icon.astro';
+import Refs from '../components/Refs.astro';
+import { fotos } from '../data/fotos';
+import { site, priceText } from '../data/site';
+import { services } from '../data/pages';
+import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
+
+const path = '/sitzreparatur';
+const url = abs(path);
+const title = 'Autositz reparieren lassen – Sitzreparatur | Sattlerei Stern';
+const description = 'Sitzreparatur beim Autosattler bei Hamburg: Seitenwange, Ledersitz, Stoff, Alcantara, Polster. Foto senden, Festpreis erhalten – Sattlerei Stern.';
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Sitzreparatur', path }];
+const waText = 'Hallo Sattlerei Stern, ich habe einen Schaden an meinem Autositz und schicke Ihnen Fotos – Fahrzeug: ';
+const sitz = services.filter((s) => s.group === 'sitz');
+
+const steps = [
+  { t: 'Foto schicken', d: 'Foto vom Schaden plus Fahrzeugmodell – per WhatsApp, Formular oder E-Mail.' },
+  { t: 'Festpreis bekommen', d: 'Wir sagen Ihnen, ob Teilreparatur oder Neubezug sinnvoll ist, und nennen einen festen Preis.' },
+  { t: 'Termin & Reparatur', d: 'Sitz ausbauen, beschädigtes Teil ersetzen, Polster richten, wieder einbauen.' },
+  { t: 'Abholen', d: 'Funktionen wie Sitzheizung und Verstellung sind geprüft – Sie fahren repariert nach Hause.' },
+];
+const faqs: Faq[] = [
+  { q: 'Muss für eine Sitzreparatur der ganze Bezug erneuert werden?',
+    a: 'Nein. In den meisten Fällen ersetzen wir nur das beschädigte Teilstück – etwa die Seitenwange oder ein einzelnes Feld der Sitzfläche. Das spart deutlich Kosten gegenüber einem Neubezug.' },
+  { q: 'Welche Materialien reparieren Sie?',
+    a: 'Leder (auch Nappa und perforiert), Kunstleder, Stoff und Alcantara – und den Schaumstoff darunter.' },
+  { q: 'Reparieren Sie auch Sportsitze?',
+    a: 'Ja. Gerade Sportsitze mit hohen Seitenwangen verschleißen an der Einstiegsseite schnell. Wir arbeiten die Wange samt Polster neu auf.' },
+];
+---
+<Base {title} {description} {crumbs} {waText}
+  schema={[serviceSchema(url, 'Sitzreparatur für Autositze', description, 'Autositz-Reparatur'), faqSchema(faqs, url)]}>
+  <PageHero h1="Sitzreparatur beim Autosattler" {crumbs} {waText}
+    photo={{ vorher: fotos['sitzreparatur-hero-vorher'], nachher: fotos['sitzreparatur-hero-nachher'], alt: 'Autositz' }} chips={['Leder', 'Kunstleder', 'Stoff', 'Alcantara', 'Polster', priceText('sitzreparatur')]}>
+    <p>Ein beschädigter Autositz muss nicht komplett neu. Wir reparieren durchgescheuerte Seitenwangen, Risse im Leder, Brandlöcher im Stoff und eingesessene Polster – und ersetzen dabei nur, was wirklich kaputt ist.</p>
+  </PageHero>
+
+  <section class="section" aria-labelledby="h-arten">
+    <div class="wrap">
+      <h2 id="h-arten" class="sec-head">Welcher Schaden ist es?</h2>
+      <div class="grid-cards">
+        {sitz.map((s) => (
+          <a class="card" href={s.href}><span class="card-icon"><Icon name={s.icon} /></span><h3>{s.label}</h3><p>{s.short}</p><span class="card-foot"><span>Mehr erfahren</span><Icon name="arrow" /></span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" id="stoff-alcantara" aria-labelledby="h-stoff">
+    <div class="wrap prose">
+      <h2 id="h-stoff">Stoff- und Alcantarasitze reparieren</h2>
+      <p>Stoffsitze bekommen mit der Zeit <strong>Brandlöcher, Risse und durchgescheuerte Stellen</strong> – oft an der Wange oder der Vorderkante der Sitzfläche. Alcantara wird an stark genutzten Stellen glänzend und dünn, bis es aufreißt.</p>
+      <p>Beides lässt sich nicht unsichtbar „stopfen“. Wir ersetzen deshalb das betroffene Feld durch passenden Stoff oder Alcantara und nähen es so ein, dass Nahtbild und Steppung zum Rest des Sitzes passen. Bei älteren Fahrzeugen, deren Originalstoff nicht mehr erhältlich ist, suchen wir die bestmögliche Entsprechung – oder schlagen eine bewusst abgesetzte Lösung vor, etwa Wangen in Leder oder Alcantara.</p>
+    </div>
+  </section>
+
+  <section class="section" id="sitzpolster" aria-labelledby="h-polster">
+    <div class="wrap prose">
+      <h2 id="h-polster">Sitzpolster erneuern</h2>
+      <p>Wenn Sie im Fahrersitz spürbar tiefer sitzen als früher oder die Wange in Kurven keinen Halt mehr gibt, ist meist der <strong>Schaumstoff darunter gebrochen oder zusammengesessen</strong>. Von außen sieht der Bezug dann oft noch gut aus.</p>
+      <p>Wir nehmen den Bezug ab, ergänzen oder ersetzen den Schaumstoff und formen das Polster neu auf – auf Wunsch etwas fester als vorher. Danach sitzt der Bezug wieder straff und faltenfrei.</p>
+    </div>
+  </section>
+
+  <Blocks kind="steps" title="So läuft eine Sitzreparatur ab" items={steps} soft />
+  <Refs title="Vorher / Nachher: Sitzreparaturen" leistung={['seitenwange', 'ledersitz', 'stoff', 'polster']} examples={['Seitenwange Fahrersitz, Leder', 'Brandloch im Stoffsitz', 'Sitzpolster neu aufgebaut']} />
+  <Blocks kind="faq" title="Häufige Fragen zur Sitzreparatur" items={faqs} soft />
+  <Blocks kind="related" title="Weitere Leistungen rund um den Sitz" ids={['sitzheizung', 'neubezug', 'camper', 'oldtimer']} />
+  <Blocks kind="cta" title="Schaden am Autositz?" text={`Foto schicken, Festpreis bekommen. Werkstatt in ${site.city} an der A7.`} {waText} />
+</Base>

@@ -1,0 +1,83 @@
+---
+// Sammel-Baustein für wiederkehrende Abschnitte: Ablauf, FAQ, Verwandte Leistungen, Abschlussband.
+import Icon from './Icon.astro';
+import { site, waLink } from '../data/site';
+import { svc } from '../data/pages';
+import type { Faq } from '../lib/schema';
+
+type Props =
+  | { kind: 'steps'; title: string; items: { t: string; d: string }[]; soft?: boolean; id?: string }
+  | { kind: 'faq'; title: string; items: Faq[]; soft?: boolean; id?: string }
+  | { kind: 'related'; title: string; ids: string[]; soft?: boolean; id?: string }
+  | { kind: 'cta'; title: string; text: string; waText?: string; id?: string };
+const p = Astro.props;
+---
+{p.kind === 'steps' && (
+  <section class:list={['section', { soft: p.soft }]} aria-labelledby={`${p.id ?? 'ablauf'}-h`} id={p.id}>
+    <div class="wrap">
+      <h2 id={`${p.id ?? 'ablauf'}-h`} class="sec-head">{p.title}</h2>
+      <ol class="steps">
+        {p.items.map((s, i) => (
+          <li class="step"><span class="step-n" aria-hidden="true">{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
+{p.kind === 'faq' && (
+  <section class:list={['section', { soft: p.soft }]} aria-labelledby={`${p.id ?? 'faq'}-h`} id={p.id ?? 'faq'}>
+    <div class="wrap">
+      <h2 id={`${p.id ?? 'faq'}-h`}>{p.title}</h2>
+      <div class="faq-list">
+        {p.items.map((f, i) => (
+          <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+{p.kind === 'related' && (
+  <section class:list={['section', { soft: p.soft }]} aria-labelledby={`${p.id ?? 'verwandt'}-h`}>
+    <div class="wrap">
+      <h2 id={`${p.id ?? 'verwandt'}-h`} class="sec-head">{p.title}</h2>
+      <div class="grid-cards">
+        {p.ids.map((id) => { const s = svc(id); return (
+          <a class="card" href={s.href}><span class="card-icon"><Icon name={s.icon} /></span><h3>{s.label}</h3><p>{s.short}</p><span class="card-foot"><span>Mehr erfahren</span><Icon name="arrow" /></span></a>
+        ); })}
+      </div>
+    </div>
+  </section>
+)}
+{p.kind === 'cta' && (
+  <section class="dark cta" aria-labelledby={`${p.id ?? 'cta'}-h`}>
+    <div class="wrap cta-in">
+      <div class="stack" style="gap:10px">
+        <h2 id={`${p.id ?? 'cta'}-h`}>{p.title}</h2>
+        <p>{p.text}</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-wa" href={waLink(p.waText)} rel="noopener" data-event="whatsapp"><Icon name="chat" />WhatsApp</a>
+        <a class="btn btn-light" href={site.phoneLink} data-event="call"><Icon name="phone" />{site.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }
+  .step { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .soft .step { border-color: transparent; }
+  .step-n { font: 700 40px/1 var(--head); color: var(--accent); }
+  .step p { font-size: 15px; color: var(--text); }
+  .faq-list { margin-top: 24px; border-top: 1px solid var(--line); max-width: 920px; }
+  .faq-list details { border-bottom: 1px solid var(--line); }
+  .faq-list summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; font-weight: 600; font-size: 18px; }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after { content: '+'; font: 700 26px/1 var(--head); color: var(--accent); flex: none; }
+  .faq-list details[open] summary::after { content: '–'; }
+  .faq-list details p { padding: 0 0 20px; color: var(--text); max-width: 72ch; }
+  .card-foot :global(svg) { width: 18px; height: 18px; }
+  .cta-in { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding-block: 56px; }
+  .cta-in .stack { flex: 1 1 480px; }
+  .cta p { color: var(--on-dark); font-size: 17px; max-width: 62ch; }
+</style>

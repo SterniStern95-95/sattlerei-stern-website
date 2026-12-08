@@ -1,0 +1,60 @@
+---
+// Live-Öffnungsstatus („Jetzt geöffnet · bis 16 Uhr“) – ohne JavaScript steht dort einfach die Öffnungszeit.
+import { site } from '../data/site';
+---
+<p class="status" data-days={site.hours.days.join(',')} data-open={site.hours.open} data-close={site.hours.close} aria-live="polite">
+  <span class="dot" aria-hidden="true"></span><span class="status-text">{site.hoursShort}</span>
+</p>
+
+<style>
+  .status { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; min-height: 24px; margin: 0; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); flex: none; }
+  .status.is-open .dot { background: #22A060; box-shadow: 0 0 0 4px rgb(34 160 96 / .18); }
+  .status.is-open { color: var(--wa); }
+  .status.is-closed .dot { background: var(--accent); }
+</style>
+
+<script>
+  // Live-Öffnungsstatus in deutscher Zeit, inkl. gesetzlicher Feiertage in Schleswig-Holstein.
+  const easter = (y: number) => {
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+      g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+      l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    return new Date(Date.UTC(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1));
+  };
+  const key = (d: Date) => d.toISOString().slice(0, 10);
+  const holidays = (y: number) => {
+    const e = easter(y), add = (n: number) => key(new Date(e.getTime() + n * 864e5));
+    return new Set([`${y}-01-01`, `${y}-05-01`, `${y}-10-03`, `${y}-10-31`, `${y}-12-25`, `${y}-12-26`, add(-2), add(1), add(39), add(50)]);
+  };
+  const berlinNow = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return { date: new Date(Date.UTC(+p.year, +p.month - 1, +p.day)), minutes: +p.hour * 60 + +p.minute };
+  };
+  const dayNames = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  // Erst nach dem ersten Bild berechnen – blockiert so den Seitenaufbau nicht.
+  const run = () => document.querySelectorAll<HTMLElement>('.status').forEach((el) => {
+    const days = (el.dataset.days ?? '').split(',').map(Number);
+    const toMin = (s = '0:0') => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+    const open = toMin(el.dataset.open), close = toMin(el.dataset.close);
+    const hh = (m: number) => `${Math.floor(m / 60)}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''} Uhr`;
+    const isWorkday = (d: Date) => days.includes(d.getUTCDay()) && !holidays(d.getUTCFullYear()).has(key(d));
+    const { date, minutes } = berlinNow();
+    const txt = el.querySelector('.status-text')!;
+    if (isWorkday(date) && minutes >= open && minutes < close) {
+      el.classList.add('is-open'); txt.textContent = `Jetzt geöffnet · bis ${hh(close)}`; return;
+    }
+    el.classList.add('is-closed');
+    if (isWorkday(date) && minutes < open) { txt.textContent = `Geschlossen · öffnet heute um ${hh(open)}`; return; }
+    for (let i = 1; i <= 10; i++) {
+      const d = new Date(date.getTime() + i * 864e5);
+      if (isWorkday(d)) {
+        txt.textContent = `Geschlossen · öffnet ${i === 1 ? 'morgen' : dayNames[d.getUTCDay()]} um ${hh(open)}`;
+        if (date.getUTCDay() === 6) txt.textContent += ' (Sa nach Absprache)';
+        return;
+      }
+    }
+  });
+  requestAnimationFrame(() => setTimeout(run, 0));
+</script>

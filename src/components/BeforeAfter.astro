@@ -1,0 +1,20 @@
+---
+// Vorher/Nachher-Paar aus zwei Bildplätzen.
+import Photo from './Photo.astro';
+import type { Slot } from '../data/fotos';
+import { site } from '../data/site';
+interface Props { vorher: Slot; nachher: Slot; alt: string; priority?: boolean; sizes?: string; ratio?: string }
+const { vorher, nachher, alt, priority = false, sizes = '(max-width: 900px) 50vw, 300px', ratio = '3 / 4' } = Astro.props;
+const show = (!!vorher.src && !!nachher.src) || site.showPhotoPlaceholders;
+---
+{show && (
+  <div class="ba">
+    <Photo foto={vorher} alt={`${alt} – vorher`} caption="Vorher" {ratio} {priority} {sizes} class="ba-l" />
+    <Photo foto={nachher} alt={`${alt} – nachher`} caption="Nachher" {ratio} {priority} {sizes} class="ba-r" />
+  </div>
+)}
+<style>
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ba :global(.ba-l) { border-radius: 12px 4px 4px 12px; }
+  .ba :global(.ba-r) { border-radius: 4px 12px 12px 4px; }
+</style>

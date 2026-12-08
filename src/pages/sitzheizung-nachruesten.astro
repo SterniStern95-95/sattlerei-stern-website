@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Icon from '../components/Icon.astro';
+import InfoCard from '../components/InfoCard.astro';
+import { fotos } from '../data/fotos';
+import { site, priceText } from '../data/site';
+import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
+
+const path = '/sitzheizung-nachruesten';
+const url = abs(path);
+const title = 'Sitzheizung nachrüsten lassen | Sattlerei Stern';
+const description = 'Sitzheizung nachträglich einbauen: Heizmatten unsichtbar unter dem Bezug, Schalter nach Wunsch. Für Leder- und Stoffsitze – Autosattlerei bei Hamburg.';
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Leistungen', path: '/leistungen' }, { name: 'Sitzheizung nachrüsten', path }];
+const waText = 'Hallo Sattlerei Stern, ich möchte eine Sitzheizung nachrüsten lassen. Fahrzeug: ';
+
+const steps = [
+  { t: 'Fahrzeug nennen', d: 'Modell, Baujahr, Sitzmaterial und welche Sitze beheizt werden sollen. Wir prüfen, ob und wie der Einbau möglich ist.' },
+  { t: 'Bezug abnehmen', d: 'Sitz ausbauen, Bezug von Sitzfläche und Lehne lösen.' },
+  { t: 'Heizmatten einsetzen', d: 'Flache Heizmatten werden zwischen Polster und Bezug eingelegt – unsichtbar und ohne Druckstellen.' },
+  { t: 'Anschluss & Schalter', d: 'Elektrischer Anschluss mit eigener Absicherung, Schalter an der gewünschten Stelle. Danach Funktionstest.' },
+];
+const faqs: Faq[] = [
+  { q: 'Kann man bei jedem Auto eine Sitzheizung nachrüsten?',
+    a: 'Bei vielen Fahrzeugen ja – entscheidend sind Sitzaufbau und Platz für den Schalter. Nennen Sie uns Ihr Modell, dann sagen wir Ihnen vorher, was möglich ist.' },
+  { q: 'Funktioniert das auch bei Ledersitzen?',
+    a: 'Ja. Die Heizmatten liegen unter dem Bezug – bei Leder genauso wie bei Stoff oder Alcantara. Von außen ist nichts zu sehen.' },
+  { q: 'Was ist mit der Sitzbelegungserkennung auf dem Beifahrersitz?',
+    a: 'Viele Beifahrersitze haben eine Matte, die erkennt, ob jemand sitzt – sie steuert den Airbag. Hier prüfen wir vorher genau, wie die Heizmatte eingebaut werden kann, ohne diese Funktion zu beeinträchtigen.' },
+  { q: 'Wo sitzt der Schalter?',
+    a: 'Dort, wo er für Sie gut erreichbar ist und optisch passt – häufig in der Mittelkonsole oder an der Sitzseite. Wir besprechen das vor dem Einbau mit Ihnen.' },
+  { q: 'Belastet eine nachgerüstete Sitzheizung die Batterie?',
+    a: 'Fachgerecht angeschlossen arbeitet die Sitzheizung nur bei eingeschalteter Zündung und ist eigens abgesichert. So kann sie die Batterie im Stand nicht leeren.' },
+];
+---
+<Base {title} {description} {crumbs} {waText}
+  schema={[serviceSchema(url, 'Sitzheizung nachrüsten', description, 'Fahrzeugausstattung'), faqSchema(faqs, url)]}>
+  <PageHero h1="Sitzheizung nachrüsten" {crumbs} {waText}
+    photo={{ single: fotos['sitzheizung-hero'], alt: 'Heizmatte im geöffneten Autositz' }} chips={['Leder', 'Stoff', 'Alcantara', 'Fahrer & Beifahrer', priceText('sitzheizung', ' pro Sitz')]}>
+    <p>Kalte Sitze im Winter müssen nicht sein. Wir rüsten eine Sitzheizung nach – mit flachen Heizmatten, die unsichtbar unter dem Bezug liegen, und einem Schalter dort, wo Sie ihn haben möchten.</p>
+    <p>Weil wir als Sattlerei den Bezug ohnehin fachgerecht ab- und wieder aufziehen, sitzt danach alles straff und faltenfrei wie vorher.</p>
+  </PageHero>
+
+  <section class="section" aria-labelledby="h-vorteile">
+    <div class="wrap">
+      <h2 id="h-vorteile" class="sec-head">Was Sie bekommen</h2>
+      <div class="grid-cards">
+        <div class="card"><span class="card-icon"><Icon name="heat" /></span><h3>Sitzfläche und Lehne</h3><p>Beheizt wird, wo Sie es spüren: auf Wunsch Sitzfläche und Rückenlehne, für Fahrer- und Beifahrersitz.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="shield" /></span><h3>Sauber abgesichert</h3><p>Eigene Absicherung und Anschluss über die Zündung – so bleibt die Batterie im Stand geschont.</p></div>
+        <InfoCard icon="seat" photo={fotos['sitzheizung-schalter']} title="Unsichtbar eingebaut" text="Keine Kabel unter dem Sitz zu sehen, keine Druckstellen im Bezug. Sichtbar ist nur der Schalter." />
+      </div>
+    </div>
+  </section>
+
+  <Blocks kind="steps" title="So läuft der Einbau ab" items={steps} soft />
+
+  <section class="section" aria-labelledby="h-preis">
+    <div class="wrap prose">
+      <h2 id="h-preis">Was kostet es, eine Sitzheizung nachzurüsten?</h2>
+      <p>Der Preis hängt vor allem davon ab, wie viele Sitze beheizt werden sollen, ob nur die Sitzfläche oder auch die Lehne, wie der Sitz aufgebaut ist und wo der Schalter sitzen soll. Nennen Sie uns Fahrzeug und Wunsch – Sie bekommen einen Festpreis.</p>
+      <p>Tipp: Ist ohnehin eine <a href="/seitenwange-reparieren">Reparatur der Seitenwange</a> oder ein <a href="/leistungen#autositze-neu-beziehen">Neubezug</a> geplant, lässt sich die Sitzheizung gleich mit einbauen – der Bezug ist dann sowieso offen.</p>
+    </div>
+  </section>
+
+  <Blocks kind="faq" title="Häufige Fragen zur Sitzheizung" items={faqs} soft />
+  <Blocks kind="related" title="Passt dazu" ids={['seitenwange', 'neubezug', 'lenkrad', 'camper']} />
+  <Blocks kind="cta" title="Sitzheizung gewünscht?" text={`Nennen Sie uns Ihr Fahrzeug – wir sagen Ihnen, was möglich ist. ${site.hoursShort}.`} {waText} />
+</Base>

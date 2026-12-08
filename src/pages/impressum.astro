@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Impressum', path: '/impressum' }];
+---
+<Base title="Impressum | Sattlerei Stern" description="Impressum der Sattlerei Stern, Inhaber René Stern, Carl-Zeiss-Straße 9a, 24568 Kaltenkirchen." {crumbs}>
+  <section class="section">
+    <div class="wrap prose">
+      <h1>Impressum</h1>
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>{site.legalName}<br />Inhaber: {site.owner}<br />{site.street}<br />{site.zip} {site.city}</p>
+      <h2>Kontakt</h2>
+      <p>Telefon (mobil): <a href={site.phoneLink}>{site.phoneDisplay}</a><br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <h2>Umsatzsteuer-Identifikationsnummer</h2>
+      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: {site.vatId}</p>
+      <h2>Verbraucherstreitbeilegung</h2>
+      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <h2>Verantwortlich für den Inhalt</h2>
+      <p>{site.owner}, Anschrift wie oben.</p>
+    </div>
+  </section>
+</Base>

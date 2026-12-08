@@ -1,0 +1,47 @@
+---
+// ENTWURF – passend zur tatsächlich eingesetzten Technik verfasst, ersetzt aber keine Rechtsberatung.
+// Vor Livegang prüfen lassen (Anwalt oder seriöser Generator) und dann in site.ts legalReviewed = true setzen.
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Datenschutz', path: '/datenschutz' }];
+---
+<Base title="Datenschutzerklärung | Sattlerei Stern" description="Datenschutzerklärung der Sattlerei Stern: welche Daten beim Besuch der Website und bei Anfragen verarbeitet werden." {crumbs} noindex>
+  <section class="section">
+    <div class="wrap prose">
+      {!site.legalReviewed && <p class="review">Entwurf – bitte vor Veröffentlichung rechtlich prüfen lassen.</p>}
+      <h1>Datenschutzerklärung</h1>
+
+      <h2>1. Verantwortlicher</h2>
+      <p>{site.legalName}, Inhaber {site.owner}, {site.street}, {site.zip} {site.city}<br />Telefon: {site.phoneDisplay} · E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+
+      <h2>2. Das Wichtigste in Kürze</h2>
+      <ul>
+        <li>Diese Website setzt <strong>keine Cookies</strong> und verwendet <strong>keine Analyse- oder Tracking-Dienste</strong>.</li>
+        <li>Schriftarten werden von unserem eigenen Server geladen; beim Seitenaufruf werden <strong>keine Daten an Google oder andere Dritte</strong> übertragen.</li>
+        <li>Daten, die Sie uns über das Formular, per WhatsApp, Telefon oder E-Mail schicken, nutzen wir ausschließlich zur Bearbeitung Ihrer Anfrage.</li>
+      </ul>
+
+      <h2>3. Hosting und Server-Logfiles</h2>
+      <p>Die Website wird bei Netlify, Inc., San Francisco, USA, gehostet [vollständige Anschrift laut Auftragsverarbeitungsvertrag ergänzen]. Beim Aufruf der Website verarbeitet der Hoster technisch notwendige Daten (u. a. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp), um die Website auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in einer sicheren und stabilen Bereitstellung der Website. Mit Netlify besteht ein Vertrag über die Auftragsverarbeitung. Für Übermittlungen in die USA stützen wir uns auf [Angemessenheitsbeschluss / EU-Standardvertragsklauseln – bitte prüfen].</p>
+
+      <h2>4. Anfrageformular</h2>
+      <p>Wenn Sie uns über das Formular schreiben, verarbeiten wir Ihren Namen, Ihre Telefonnummer, Angaben zum Fahrzeug, Ihre Nachricht und ggf. hochgeladene Fotos, um Ihre Anfrage zu beantworten und ein Angebot zu erstellen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Vertrags). Die Formulardaten werden über den Dienst „Netlify Forms" des Hosters übermittelt und gespeichert. Wir löschen die Daten, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+
+      <h2>5. Kontakt per WhatsApp, Telefon und E-Mail</h2>
+      <p>Unsere WhatsApp-Links öffnen erst nach Ihrem Klick die WhatsApp-Anwendung. Für die Kommunikation über WhatsApp gelten zusätzlich die Datenschutzbestimmungen der WhatsApp Ireland Ltd. Wenn Sie uns per WhatsApp, Telefon oder E-Mail kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b DSGVO).</p>
+
+      <h2>6. Links zu Google Maps, Google-Bewertungen und Instagram</h2>
+      <p>Wir binden keine Karten oder Social-Media-Inhalte ein. Erst wenn Sie einen entsprechenden Link anklicken, werden Sie auf die Seite des jeweiligen Anbieters weitergeleitet; dort gelten dessen Datenschutzbestimmungen.</p>
+
+      <h2>7. Ihre Rechte</h2>
+      <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21). Wenden Sie sich dazu an die oben genannten Kontaktdaten.</p>
+      <p>Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Unabhängigen Landeszentrum für Datenschutz Schleswig-Holstein (ULD), Kiel.</p>
+
+      <p class="muted">Stand: Dezember 2026</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .review { background: #FEF3F2; color: #912018; border: 1px solid #FDA29B; padding: 12px 16px; border-radius: 8px; font-weight: 600; }
+</style>
