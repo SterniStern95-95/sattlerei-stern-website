@@ -49,3 +49,4 @@
 - Impressum (übernommen aus der alten Seite, ohne den veralteten OS-Plattform-Link)
 - Datenschutzerklärung ist ein **Entwurf** → prüfen lassen, dann `legalReviewed: true` in `site.ts`
 - AGB von der alten Seite übernehmen (falls weiter benötigt) – ohne OS-Plattform-Hinweis
+
