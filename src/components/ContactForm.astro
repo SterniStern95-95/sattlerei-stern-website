@@ -5,9 +5,10 @@ import { site, waLink } from '../data/site';
 interface Props { id?: string }
 const { id = 'formular' } = Astro.props;
 ---
-<form id={id} class="form" name="anfrage" method="POST" action="/danke" data-netlify="true" netlify-honeypot="firma" enctype="multipart/form-data">
+<form id={id} class="form" name="anfrage" method="POST" action="/danke" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
   <input type="hidden" name="form-name" value="anfrage" />
-  <div class="hp" aria-hidden="true"><label>Firma<input type="text" name="firma" tabindex="-1" autocomplete="off" /></label></div>
+  <!-- Spam-Falle: bewusst ein Name, den Browser-Autofill nie befüllt (sonst verwirft Netlify echte Anfragen) -->
+  <div class="hp" aria-hidden="true"><label>Dieses Feld bitte leer lassen<input type="text" name="bot-field" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" /></label></div>
 
   <div class="field">
     <label for={`${id}-name`}>Name</label>
