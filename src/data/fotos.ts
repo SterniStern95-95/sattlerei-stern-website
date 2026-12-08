@@ -11,9 +11,11 @@
 // Vor dem Livegang: fehlende Fotos ergänzen ODER showPhotoPlaceholders auf false setzen.
 // ─────────────────────────────────────────────────────────────
 import type { ImageMetadata } from 'astro';
+import camperInnenraum from '../assets/fotos/camper-innenraum.jpg';
 
-export type Slot = { src: ImageMetadata | null; hint: string };
-const p = (hint: string, src: ImageMetadata | null = null): Slot => ({ src, hint });
+/** hint = was aufs Foto gehört; alt = Bildbeschreibung für Google und Screenreader (sobald ein Foto da ist) */
+export type Slot = { src: ImageMetadata | null; hint: string; alt?: string };
+const p = (hint: string, src: ImageMetadata | null = null, alt?: string): Slot => ({ src, hint, alt });
 
 export const fotos = {
   // Startseite
@@ -60,7 +62,8 @@ export const fotos = {
   'leistungen-lenkrad': p('neu bezogenes Lenkrad mit Ziernaht'),
   'leistungen-tuerverkleidung-armaturenbrett': p('neu bezogene Türverkleidung oder Armaturenbrett'),
   'leistungen-autoteppich': p('neuer Fahrzeugteppich'),
-  'leistungen-camper': p('Camper/Transporter-Innenraum (z. B. T6.1)'),
+  'leistungen-camper': p('Camper/Transporter-Innenraum (z. B. T6.1)', camperInnenraum,
+    'Camper-Innenraum eines VW Crafter mit neu bezogenen beigen Ledersitzen mit Steppmuster und passend bezogenem Lenkrad'),
   'leistungen-oldtimer': p('Oldtimer-Innenraum'),
   'leistungen-motorradsitz': p('neu bezogene Motorradsitzbank'),
   'leistungen-bootspolster': p('Bootspolster an Bord'),
