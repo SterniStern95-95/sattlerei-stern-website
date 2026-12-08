@@ -21,7 +21,7 @@ const show = !!foto.src || site.showPhotoPlaceholders;
 {show && (
   <figure class:list={['photo', cls]} style={`aspect-ratio: ${ratio}`}>
     {foto.src
-      ? <Picture src={foto.src} {alt} formats={['avif', 'webp']} widths={[320, 480, 640, 960, 1280]} {sizes}
+      ? <Picture src={foto.src} alt={foto.alt ?? alt} formats={['avif', 'webp']} widths={[320, 480, 640, 960, 1280]} {sizes}
           loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" />
       : <div class="ph" aria-hidden="true"><Icon name="camera" /><span>Foto: {foto.hint}</span></div>}
     {caption && <figcaption>{caption}</figcaption>}
