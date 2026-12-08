@@ -27,8 +27,12 @@ const { id = 'formular' } = Astro.props;
   </div>
   <div class="field full">
     <label for={`${id}-fotos`}>Fotos <span class="hint">(optional, bis zu 5 – werden automatisch verkleinert)</span></label>
-    <input id={`${id}-fotos`} name="fotos" type="file" accept="image/*" multiple class="file" aria-describedby={`${id}-files`} />
+    <input id={`${id}-fotos`} name="foto1" type="file" accept="image/*" multiple class="file" aria-describedby={`${id}-files`} />
     <p id={`${id}-files`} class="files" aria-live="polite"></p>
+    <!-- Netlify speichert nur EINE Datei pro Feld: weitere Felder registrieren, das Skript verteilt die Fotos darauf -->
+    <div hidden>
+      {[2, 3, 4, 5].map((n) => <input type="file" name={`foto${n}`} accept="image/*" tabindex="-1" aria-label={`Foto ${n}`} />)}
+    </div>
   </div>
   <p class="full privacy">Ihre Angaben verwenden wir nur zur Bearbeitung Ihrer Anfrage. Details in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
   <button class="btn btn-accent full" type="submit" data-event="form">Anfrage senden</button>
@@ -109,9 +113,10 @@ const { id = 'formular' } = Astro.props;
         btn.disabled = true;
         say(files.length ? 'Fotos werden vorbereitet …' : 'Wird gesendet …');
         const data = new FormData(form);
-        data.delete('fotos');
+        for (let n = 1; n <= MAX_FILES; n++) data.delete(`foto${n}`);
         let total = 0;
-        for (const f of files) { const s = await shrink(f); total += s.size; data.append('fotos', s, s.name); }
+        // Jedes Foto in ein eigenes Feld (foto1 … foto5) – Netlify nimmt pro Feld nur eine Datei an
+        for (const [i, f] of files.entries()) { const s = await shrink(f); total += s.size; data.append(`foto${i + 1}`, s, s.name); }
         if (total > MAX_TOTAL) {
           btn.disabled = false;
           say(`Die Fotos sind zusammen zu groß (${mb(total)}). Bitte weniger Fotos wählen – oder einfach per WhatsApp schicken.`, 'err');
