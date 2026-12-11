@@ -76,11 +76,7 @@ Alle Firmendaten stehen in `src/data/site.ts`.
 
 ## Offene Punkte
 
-**Prüfen, ob schon auf GitHub:** Am 8.12. war das Hochladen noch nicht abgeschlossen. Prüfen, ob diese Dateien im GitHub-Projekt aktuell sind, und fehlende ergänzen:
-- `src/assets/fotos/camper-innenraum.jpg`
-- `src/components/Photo.astro`
-- `src/data/fotos.ts`
-- `AGENTS.md`, `CLAUDE.md`, `PROJEKTSTAND.md`, `docs/`
+**GitHub-Abgleich erledigt (11.12.2026):** Foto, `Photo.astro` und `fotos.ts` waren schon aktuell. `AGENTS.md`, `CLAUDE.md`, `PROJEKTSTAND.md` und `docs/` wurden per Pull Request ergänzt.
 
 **Vom Inhaber zu liefern oder zu bestätigen:**
 - Ab-Preise (`prices` in `site.ts`; ohne Preis steht dort „Festpreis nach Foto“)
