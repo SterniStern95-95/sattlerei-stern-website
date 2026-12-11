@@ -18,6 +18,7 @@
 | **Platzhalter an/aus** | `src/data/site.ts` → `showPhotoPlaceholders` |
 | **Vorher/Nachher-Referenzen** (ersetzen die Platzhalter-Paare) | `src/data/referenzen.ts` |
 | Texte einer Seite | `src/pages/<seite>.astro` |
+| **Ratgeber-Artikel** (am einfachsten über die Schreib-Oberfläche `/admin`) | `src/content/ratgeber/<adresse>/index.md` |
 | Farben, Schriften, Buttons | `src/styles/global.css` |
 
 ### Neue Leistungsseite anlegen

@@ -68,6 +68,15 @@ export const serviceSchema = (url: string, name: string, description: string, se
   areaServed: [site.city, ...site.area].map((n) => ({ '@type': 'City', name: n })),
 });
 
+/** Ratgeber-Artikel. Autor und Herausgeber ist der Betrieb. */
+export const articleSchema = (url: string, headline: string, description: string, published: string, modified: string, image?: string) => ({
+  '@type': 'Article', '@id': `${url}#article`, headline, description, url, inLanguage: 'de-DE',
+  datePublished: published, dateModified: modified,
+  image: image ?? `${site.url}/og-image.png`,
+  author: { '@id': id('betrieb') }, publisher: { '@id': id('betrieb') },
+  mainEntityOfPage: { '@id': `${url}#webpage` },
+});
+
 export type Faq = { q: string; a: string };
 export const faqSchema = (faqs: Faq[], url: string) => ({
   '@type': 'FAQPage', '@id': `${url}#faq`,

@@ -34,6 +34,8 @@ Inhalte stehen zentral in `src/data/`. Dort ändern, nicht in vielen Seiten einz
 | Fotos und ihre Bildbeschreibungen | `src/data/fotos.ts` |
 | Vorher-/Nachher-Referenzen | `src/data/referenzen.ts` |
 | Seitentexte | `src/pages/*.astro` |
+| Ratgeber-Artikel (je Ordner eine `index.md`, Bilder daneben) | `src/content/ratgeber/` |
+| Felder der Ratgeber-Artikel (beide Dateien passend halten) | `src/content.config.ts` und `src/lib/cms-config.ts` |
 
 - **Preise**: nur in `src/data/site.ts` im Objekt `prices` eintragen. Ist kein Preis gesetzt, zeigt die Seite automatisch „Festpreis nach Foto“.
 - **Neue Seiten**: zusätzlich in `src/data/pages.ts` eintragen, damit Navigation, Footer und Sitemap stimmen.
