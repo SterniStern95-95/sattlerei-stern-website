@@ -1,0 +1,21 @@
+---
+// Schreib-Oberfläche für den Ratgeber (Sveltia CMS, lokal eingebunden, ohne fremde Server).
+// Einstellungen: src/lib/cms-config.ts · Sicherheits-Header für diese Seite: public/_headers
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Ratgeber bearbeiten – Sattlerei Stern</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <script>
+    import { init } from '@sveltia/cms';
+    import { cmsConfig } from '../lib/cms-config';
+    init({ config: cmsConfig });
+  </script>
+</body>
+</html>
