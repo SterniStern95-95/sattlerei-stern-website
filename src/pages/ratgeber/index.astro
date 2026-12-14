@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Blocks from '../../components/Blocks.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+import { alleArtikel, ratgeberPath, datumLang, datumIso } from '../../lib/ratgeber';
+
+const title = 'Ratgeber: Autositz, Leder, Dachhimmel | Sattlerei Stern';
+const description = 'Antworten aus der Autosattlerei zu Seitenwange, Ledersitz, Dachhimmel und mehr: woher der Schaden kommt, was hilft und wann sich eine Reparatur lohnt.';
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Ratgeber', path: '/ratgeber' }];
+const artikel = await alleArtikel();
+---
+<Base {title} {description} {crumbs} pageType="CollectionPage">
+  <PageHero h1="Ratgeber" {crumbs}>
+    <p>Hier beantworten wir Fragen, die uns Kunden immer wieder stellen: zu kaputten Sitzen, hängenden Dachhimmeln und allem, was wir in der Werkstatt in {site.city} sonst reparieren.</p>
+  </PageHero>
+
+  <section class="section" aria-labelledby="h-artikel">
+    <div class="wrap">
+      <h2 id="h-artikel" class="sec-head">Alle Artikel</h2>
+      {artikel.length > 0 ? (
+        <div class="grid-cards">
+          {artikel.map((a) => (
+            <a class="card" href={ratgeberPath(a)}>
+              <time class="art-date" datetime={datumIso(a.data.pubDate)}>{datumLang(a.data.pubDate)}</time>
+              <h3>{a.data.title}</h3>
+              <p>{a.data.description}</p>
+              <span class="card-foot"><span>Weiterlesen</span><Icon name="arrow" /></span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="lead">Die ersten Artikel sind in Arbeit.</p>
+      )}
+    </div>
+  </section>
+
+  <Blocks kind="cta" title="Ihre Frage ist nicht dabei?" text={`Schicken Sie uns ein Foto vom Schaden, dann sagen wir Ihnen, was geht und was es kostet. ${site.hoursShort}.`} />
+</Base>
+
+<style>
+  .art-date { font-size: 14px; font-weight: 600; color: var(--muted); }
+</style>

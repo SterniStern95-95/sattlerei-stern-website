@@ -7,6 +7,20 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
 
+# Schreib-Oberfläche für den Ratgeber (Sveltia CMS): nur hier gelockert.
+# Erlaubt GitHub (Anmeldung, Speichern), Bilder als blob/data und das Anmelde-Fenster von Netlify.
+/admin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com; frame-src blob:; worker-src 'self' blob:; manifest-src 'self' blob:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+
+/admin.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com; frame-src blob:; worker-src 'self' blob:; manifest-src 'self' blob:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 

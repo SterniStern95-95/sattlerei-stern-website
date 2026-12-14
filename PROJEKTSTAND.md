@@ -40,8 +40,8 @@ Alle Firmendaten stehen in `src/data/site.ts`.
 - **SEO:**
   - zentrales Seitenregister `src/data/pages.ts` (Menü, Footer, Karten, Sitemap, Schema)
   - Schema.org-Graph: AutoRepair, Service, FAQ, Breadcrumbs, ohne selbst ausgestellte Bewertungen
-  - `llms.txt` und Sitemap ohne `/danke`, `/datenschutz` und `/404`
-- **Seiten:** Start, Sitzreparatur, Seitenwange reparieren, Ledersitz reparieren, Dachhimmel reparieren, Sitzheizung nachrüsten, Leistungen, Für Autohäuser, Über uns, Kontakt, Impressum, Datenschutz (Entwurf, noindex), Danke, 404.
+  - `llms.txt` und Sitemap ohne `/danke`, `/datenschutz`, `/404` und `/admin`
+- **Seiten:** Start, Sitzreparatur, Seitenwange reparieren, Ledersitz reparieren, Dachhimmel reparieren, Sitzheizung nachrüsten, Leistungen, Für Autohäuser, Über uns, Kontakt, Ratgeber (Übersicht und Artikel), Impressum, Datenschutz (Entwurf, noindex), Danke, 404, Admin (Schreib-Oberfläche, noindex).
 - **Messwerte nach dem Audit:**
   - 0 tote Links, 0 Fehler in HTML, Barrierefreiheit (axe), TypeScript und Konsole
   - LCP rund 0,5 s bei Slow 4G, CLS 0
@@ -94,15 +94,21 @@ Alle Firmendaten stehen in `src/data/site.ts`.
 
 **Netlify-Tarif:** Im Free-Tarif ist der Hinweis „Powered by Netlify“ nicht abschaltbar, und KI-Aufträge im Netlify-Dashboard (Agent Runners) verbrauchen schnell die Credits. Wenn regelmäßig geändert wird, lohnt sich Personal für 9 $ im Monat mit 1.000 Credits.
 
-## Geplant: Ratgeber (Blog)
+## Ratgeber
 
-Mit dem Auftraggeber besprochen, aber noch nicht gebaut:
-- Bereich „Ratgeber“ statt „Blog“, z. B. unter `/ratgeber/…`. Jeder Artikel beantwortet eine konkrete Suchfrage und verlinkt auf die passende Leistungsseite. Beispiele:
-  - „Seitenwange eingerissen: reparieren oder neu beziehen?“
-  - „Dachhimmel hängt durch: Ursache und Kosten“
-- Artikel als Markdown in einer Astro Content Collection (`src/content/ratgeber/`). Kein Server, keine Datenbank.
-- Schreib-Oberfläche **Sveltia CMS** unter `/admin`:
-  - Anmeldung mit GitHub, über den eingebauten GitHub-Anmeldedienst von Netlify
-  - Für eine Anmeldung ohne GitHub-Konto ginge alternativ Netlify Identity.
-- Die CSP nur für `/admin` lockern. Der Rest der Website bleibt streng.
-- Zum Start einen Beispielartikel anlegen.
+Gebaut am 11.12.2026 (Pull Request „Ratgeber mit Schreib-Oberfläche“).
+- Übersicht unter `/ratgeber`, Artikel unter `/ratgeber/<adresse>`. Jeder Artikel beantwortet eine konkrete Suchfrage und verweist auf eine Leistung aus `src/data/pages.ts`. Link im Footer (Spalte „Sattlerei Stern“), noch nicht im Hauptmenü.
+- Artikel als Markdown: `src/content/ratgeber/<adresse>/index.md`, Bilder im selben Ordner. Regeln für die Felder in `src/content.config.ts` (Überschrift ≤ 90, Kurzbeschreibung 50–155 Zeichen; ist die Überschrift länger als 60 Zeichen, ist ein `seoTitle` Pflicht; Titelbild nur mit Bildbeschreibung).
+- Strukturierte Daten je Artikel: Article, Breadcrumbs, bei Fragen FAQPage.
+- Beispielartikel: „Seitenwange eingerissen: reparieren oder neu beziehen?“. Er enthält nur Aussagen, die schon auf der Seite „Seitenwange reparieren“ stehen.
+- Weitere Themen stehen im Konzept (`docs/seo-konzept.md`, Abschnitt 8), z. B. „Dachhimmel hängt durch: Ursache und Kosten“.
+
+**Schreib-Oberfläche** unter `/admin`: Sveltia CMS 5.7.2, als npm-Paket lokal eingebunden (kein CDN, keine fremden Skripte). Einstellungen in `src/lib/cms-config.ts`.
+- Arbeitsweise „preview“: Speichern legt einen Entwurf als Pull Request an, Netlify baut dafür eine Vorschau (0 Credits). Erst „Veröffentlichen“ übernimmt den Artikel auf die Website (15 Credits).
+- CSP und `Cross-Origin-Opener-Policy` sind nur für `/admin` gelockert (eigene Regel in `public/_headers`). Der Rest der Website bleibt streng.
+- **Anmeldung nur mit Zugriffsschlüssel** („Mit Zugriffstoken anmelden“, `auth_methods: ['token']`). Eingerichtet am 14.12.2026:
+  - Fine-grained Token „Sattlerei Stern Ratgeber“ im GitHub-Konto SterniStern95-95, nur für `sattlerei-stern-website`. Rechte: Contents und Pull requests „Read and write“, Commit statuses „Read-only“, Metadata automatisch.
+  - **Läuft am 14.12.2027 ab.** Dann unter GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens einen neuen Schlüssel mit denselben Einstellungen anlegen (oder den alten mit „Regenerate“ verlängern) und in `/admin` neu anmelden.
+  - Der Schlüssel liegt nur im Browser, in dem er eingegeben wurde. Für einen anderen Browser oder ein anderes Gerät dort erneut eingeben.
+- Die Anmeldung über den OAuth-Dienst von Netlify hat nicht funktioniert: Netlify meldete nach der GitHub-Freigabe immer „We couldn't reach your sign-in provider“, und GitHub zeigte bei beiden Client Secrets „Never used“. Das passierte mit der Vorschau-Adresse und mit der normalen Adresse, auch nach dem Abschalten der Token-Ablaufzeit. Die GitHub-OAuth-App „Sattlerei Stern Ratgeber“ und der Anbieter GitHub in Netlify (Network → Access → OAuth) sind noch eingerichtet. Sie können gelöscht werden oder für einen späteren Versuch bleiben (dann `auth_methods` wieder um `'oauth'` ergänzen).
+- Wer schreiben soll, braucht ein GitHub-Konto mit Schreibrecht auf das Repository.

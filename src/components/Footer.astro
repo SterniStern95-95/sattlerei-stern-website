@@ -1,6 +1,6 @@
 ---
 import { site } from '../data/site';
-import { services } from '../data/pages';
+import { services, ratgeberHref } from '../data/pages';
 import Icon from './Icon.astro';
 interface Props { waHref: string }
 const { waHref } = Astro.props;
@@ -33,6 +33,7 @@ const neu = services.filter((s) => ['neubezug', 'lenkrad', 'verkleidung', 'campe
       <ul>
         <li><a href="/leistungen">Alle Leistungen</a></li>
         <li><a href="/fuer-autohaeuser">Für Autohäuser &amp; Werkstätten</a></li>
+        <li><a href={ratgeberHref}>Ratgeber</a></li>
         <li><a href="/ueber-uns">Über uns</a></li>
         <li><a href="/kontakt">Kontakt &amp; Anfahrt</a></li>
         <li><a href={site.instagram} rel="noopener">Instagram</a></li>

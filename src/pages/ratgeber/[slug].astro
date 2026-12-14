@@ -1,0 +1,60 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Blocks from '../../components/Blocks.astro';
+import Photo from '../../components/Photo.astro';
+import { site } from '../../data/site';
+import { svc } from '../../data/pages';
+import { abs, articleSchema, faqSchema } from '../../lib/schema';
+import { alleArtikel, ratgeberPath, seitentitel, datumLang, datumIso, type Artikel } from '../../lib/ratgeber';
+
+export async function getStaticPaths() {
+  const artikel = await alleArtikel();
+  return artikel.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props { entry: Artikel }
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+
+const path = ratgeberPath(entry);
+const url = abs(path);
+const leistung = svc(d.service);
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Ratgeber', path: '/ratgeber' }, { name: d.title, path }];
+const waText = `Hallo Sattlerei Stern, ich habe Ihren Ratgeber „${d.title}“ gelesen und schicke Ihnen Fotos – Fahrzeug: `;
+const published = datumIso(d.pubDate);
+const modified = datumIso(d.updatedDate ?? d.pubDate);
+const image = d.image ? abs(d.image.src) : undefined;
+---
+<Base title={seitentitel(d)} description={d.description} {crumbs} {waText}
+  schema={[articleSchema(url, d.title, d.description, published, modified, image), ...(d.faq?.length ? [faqSchema(d.faq, url)] : [])]}>
+  <PageHero h1={d.title} {crumbs} {waText} kicker="Ratgeber">
+    <p>{d.description}</p>
+    <p class="art-meta">
+      Veröffentlicht am <time datetime={published}>{datumLang(d.pubDate)}</time>
+      {d.updatedDate && <> · überarbeitet am <time datetime={modified}>{datumLang(d.updatedDate)}</time></>}
+    </p>
+  </PageHero>
+
+  <article class="section">
+    <div class="wrap art">
+      {d.image && d.imageAlt && (
+        <Photo foto={{ src: d.image, hint: '', alt: d.imageAlt }} alt={d.imageAlt} ratio="16 / 9" class="art-photo" sizes="(max-width: 860px) 100vw, 800px" />
+      )}
+      <div class="prose"><Content /></div>
+    </div>
+  </article>
+
+  {d.faq && d.faq.length > 0 && <Blocks kind="faq" title="Häufige Fragen" items={d.faq} soft />}
+  <Blocks kind="related" title="Passende Leistung" ids={[leistung.id]} soft={!d.faq?.length} />
+  <Blocks kind="cta" title="Sie haben einen ähnlichen Schaden?" text={`Foto schicken, Festpreis bekommen. Werkstatt in ${site.city} – ${site.hoursShort}.`} {waText} />
+</Base>
+
+<style>
+  .art-meta { font-size: 15px; color: var(--muted); }
+  .art { display: flex; flex-direction: column; gap: 40px; }
+  .art :global(.art-photo) { max-width: 800px; }
+  .art .prose :global(img) { border-radius: 10px; }
+</style>

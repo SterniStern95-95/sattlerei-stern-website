@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
-const noindex = ['/danke', '/datenschutz', '/404'];
+const noindex = ['/danke', '/datenschutz', '/404', '/admin'];
 
 /**
  * Strikte Content-Security-Policy ohne 'unsafe-inline' für Skripte:
