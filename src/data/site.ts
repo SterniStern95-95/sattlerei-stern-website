@@ -54,12 +54,12 @@ export const waLink = (text = 'Hallo Sattlerei Stern, ich möchte Ihnen Fotos vo
 
 /** Ab-Preise in Euro. Solange null, steht auf der Seite „Festpreis nach Foto". */
 export const prices: Record<'seitenwange' | 'ledersitz' | 'sitzreparatur' | 'dachhimmel' | 'sitzheizung' | 'lenkrad', number | null> = {
-  seitenwange: null,
-  ledersitz: null,
-  sitzreparatur: null,
-  dachhimmel: null,
-  sitzheizung: null,
-  lenkrad: null,
+  seitenwange: 189,
+  ledersitz: 239,
+  sitzreparatur: 189,
+  dachhimmel: 389,
+  sitzheizung: 399,
+  lenkrad: 389,
 };
 export type PriceKey = keyof typeof prices;
 export const priceText = (key?: PriceKey, suffix = '') => {

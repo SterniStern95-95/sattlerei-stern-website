@@ -18,6 +18,7 @@ Hintergrund: Die Website wurde Anfang Dezember 2026 zusammen mit Claude in einem
 | Name | Sattlerei Stern, Autosattlerei in Kaltenkirchen bei Hamburg |
 | Inhaber | René Stern, gegründet 2017, Team aus 3 Personen |
 | Öffnungszeiten | Mo–Fr 8–16 Uhr, Sa nach Absprache |
+| Ab-Preise (seit 15.12.2026) | Seitenwange ab 189 €, Ledersitz ab 239 €, Sitzreparatur ab 189 €, Dachhimmel ab 389 €, Sitzheizung ab 399 € pro Sitz, Lenkrad ab 389 € |
 | Telefon | nur Mobil: 0176 30461264 (auch WhatsApp) |
 | E-Mail | info@sattlerei-stern.de |
 | Google-Profil | https://share.google/dlSaJWw5wlltkYL7i |
@@ -64,7 +65,11 @@ Alle Firmendaten stehen in `src/data/site.ts`.
 - Es gibt 69 Bildplätze. Ein Bildplatz ohne Foto zeigt einen grauen Platzhalter mit dem Hinweis, was dorthin gehört (`showPhotoPlaceholders: true` in `site.ts`).
 - Ein Foto kommt nach `src/assets/fotos/` und wird in `src/data/fotos.ts` mit seinem Bildplatz und einem deutschen Alt-Text verbunden.
 - Vorher/Nachher-Referenzen kommen nach `src/data/referenzen.ts`. Sie ersetzen die drei Platzhalter-Paare.
-- Bisher eingebaut ist nur `camper-innenraum.jpg`: VW Crafter mit beigen, gesteppten Ledersitzen und passend bezogenem Lenkrad, für den Bildplatz `leistungen-camper`.
+- Fotoliste zum Abhaken (Bildplatz, Motiv, Format, Mindestgröße, welche Fotos doppelt verwendet werden können): https://claude.ai/artifact/UFDZFFxBznBwS6LScFE6Jy
+- Eingebaut:
+  - `camper-innenraum.jpg`: VW Crafter mit beigen, gesteppten Ledersitzen und passend bezogenem Lenkrad, für den Bildplatz `leistungen-camper`.
+  - `dachhimmel-vorher.jpg`, `dachhimmel-nachher.jpg` (Stativ, gleicher Blickwinkel) und `dachhimmel-schaum.jpg` für die Dachhimmel-Seite (15.12.2026). Das Fahrzeug ist noch nicht genannt; sobald bekannt, in die Alt-Texte in `fotos.ts` aufnehmen.
+- Der Inhaber bringt Fotos vorher in Adobe auf das passende Format. Die Dateien tragen deshalb Adobe-Herkunftsangaben (Content Credentials).
 
 | Bildplatz | Format | Mindestgröße |
 |---|---|---|
@@ -79,7 +84,6 @@ Alle Firmendaten stehen in `src/data/site.ts`.
 **GitHub-Abgleich erledigt (11.12.2026):** Foto, `Photo.astro` und `fotos.ts` waren schon aktuell. `AGENTS.md`, `CLAUDE.md`, `PROJEKTSTAND.md` und `docs/` wurden per Pull Request ergänzt.
 
 **Vom Inhaber zu liefern oder zu bestätigen:**
-- Ab-Preise (`prices` in `site.ts`; ohne Preis steht dort „Festpreis nach Foto“)
 - weitere Fotos, am besten paarweise vorher/nachher, jeweils mit Fahrzeug und Arbeit
 - Google-Bewertung (Note und Anzahl), Link zum Bewertungen-Schreiben, Maps-Link, Koordinaten
 - die Versprechen und Fachaussagen aus der Liste in `README.md` bestätigen
@@ -87,6 +91,7 @@ Alle Firmendaten stehen in `src/data/site.ts`.
 - AGB der alten Seite übernehmen, falls sie weiter gebraucht werden
 
 **Vor dem Livegang:**
+- **Die Netlify-Seite ist privat** (Netlify-Schutz „Team protection“): Besucher ohne Netlify-Anmeldung sehen nur eine Anmeldeseite. Vor dem Domain-Umzug in Netlify unter Network → Protection auf öffentlich stellen.
 - Fotos ergänzen oder `showPhotoPlaceholders: false` setzen
 - den Link zur EU-OS-Plattform auch im Impressum der alten Wix-Seite entfernen (die Plattform ist seit 20.07.2025 abgeschaltet)
 - GitHub-Projekt auf privat stellen (empfohlen)
