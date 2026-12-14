@@ -16,6 +16,9 @@ export const cmsConfig: CmsConfig = {
     name: 'github',
     repo: 'SterniStern95-95/sattlerei-stern-website',
     branch: 'main',
+    // Anmeldung nur mit Zugriffsschlüssel (fine-grained Token, nur für dieses Repository).
+    // Die Anmeldung über den OAuth-Dienst von Netlify hat am 14.12.2026 nicht funktioniert, siehe PROJEKTSTAND.md.
+    auth_methods: ['token'],
     commit_messages: {
       create: 'Ratgeber: Artikel „{{slug}}“ angelegt',
       update: 'Ratgeber: Artikel „{{slug}}“ geändert',
