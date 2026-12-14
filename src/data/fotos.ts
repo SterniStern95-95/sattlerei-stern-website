@@ -12,6 +12,9 @@
 // ─────────────────────────────────────────────────────────────
 import type { ImageMetadata } from 'astro';
 import camperInnenraum from '../assets/fotos/camper-innenraum.jpg';
+import dachhimmelVorher from '../assets/fotos/dachhimmel-vorher.jpg';
+import dachhimmelNachher from '../assets/fotos/dachhimmel-nachher.jpg';
+import dachhimmelSchaum from '../assets/fotos/dachhimmel-schaum.jpg';
 
 /** hint = was aufs Foto gehört; alt = Bildbeschreibung für Google und Screenreader (sobald ein Foto da ist) */
 export type Slot = { src: ImageMetadata | null; hint: string; alt?: string };
@@ -49,9 +52,12 @@ export const fotos = {
   'ledersitz-naht': p('offene Naht am Ledersitz'),
 
   // Dachhimmel
-  'dachhimmel-hero-vorher': p('hängender Dachhimmel vorher'),
-  'dachhimmel-hero-nachher': p('neu bezogener Dachhimmel nachher'),
-  'dachhimmel-schaum': p('ausgebauter Himmel mit zerfallenem Schaumstoff'),
+  'dachhimmel-hero-vorher': p('hängender Dachhimmel vorher', dachhimmelVorher,
+    'Hängender Dachhimmel in einem Auto mit Schiebedach: Der graue Stoff hat sich gelöst, darunter ist der Schaumstoff gelb verfärbt und zerbröselt'),
+  'dachhimmel-hero-nachher': p('neu bezogener Dachhimmel nachher', dachhimmelNachher,
+    'Derselbe Dachhimmel neu bezogen: glatter anthrazitfarbener Stoff rund um das Schiebedach, Sonnenblenden und Innenleuchte wieder montiert'),
+  'dachhimmel-schaum': p('ausgebauter Himmel mit zerfallenem Schaumstoff', dachhimmelSchaum,
+    'Ausgebauter Dachhimmel mit Ausschnitt für das Schiebedach: Der alte beige Stoff ist teilweise abgezogen, die Schaumschicht darunter ist orange verfärbt und zerfallen'),
 
   // Sitzheizung
   'sitzheizung-hero': p('Heizmatte im geöffneten Sitz'),
