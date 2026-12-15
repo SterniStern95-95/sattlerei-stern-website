@@ -12,6 +12,26 @@
 // ─────────────────────────────────────────────────────────────
 import type { ImageMetadata } from 'astro';
 import camperInnenraum from '../assets/fotos/camper-innenraum.jpg';
+import startSeitenwangeVorher from '../assets/fotos/start-seitenwange-vorher.jpg';
+import startSeitenwangeNachher from '../assets/fotos/start-seitenwange-nachher.jpg';
+import seitenwangeVorher from '../assets/fotos/seitenwange-vorher.jpg';
+import seitenwangeNachher from '../assets/fotos/seitenwange-nachher.jpg';
+import seitenwangeGescheuert from '../assets/fotos/seitenwange-gescheuert.jpg';
+import seitenwangeRiss from '../assets/fotos/seitenwange-riss.jpg';
+import seitenwangePolster from '../assets/fotos/seitenwange-polster.jpg';
+import ledersitzVorher from '../assets/fotos/ledersitz-vorher.jpg';
+import ledersitzNachher from '../assets/fotos/ledersitz-nachher.jpg';
+import ledersitzRiss from '../assets/fotos/ledersitz-riss.jpg';
+import ledersitzAbrieb from '../assets/fotos/ledersitz-abrieb.jpg';
+import ledersitzBrandloch from '../assets/fotos/ledersitz-brandloch.jpg';
+import ledersitzNaht from '../assets/fotos/ledersitz-naht.jpg';
+import sitzheizungHeizmatte from '../assets/fotos/sitzheizung-heizmatte.jpg';
+import sitzheizungSchalter from '../assets/fotos/sitzheizung-schalter.jpg';
+import autositzeNeuBezogen from '../assets/fotos/autositze-neu-bezogen.jpg';
+import lenkradNeuBezogen from '../assets/fotos/lenkrad-neu-bezogen.jpg';
+import cockpitVerkleidung from '../assets/fotos/cockpit-verkleidung.jpg';
+import autoteppich from '../assets/fotos/autoteppich.jpg';
+import oldtimerInnenraum from '../assets/fotos/oldtimer-innenraum.jpg';
 import dachhimmelVorher from '../assets/fotos/dachhimmel-vorher.jpg';
 import dachhimmelNachher from '../assets/fotos/dachhimmel-nachher.jpg';
 import dachhimmelSchaum from '../assets/fotos/dachhimmel-schaum.jpg';
@@ -22,34 +42,52 @@ const p = (hint: string, src: ImageMetadata | null = null, alt?: string): Slot =
 
 export const fotos = {
   // Startseite
-  'start-hero-vorher': p('Seitenwange vorher – Nahaufnahme, Tageslicht'),
-  'start-hero-nachher': p('dieselbe Seitenwange nachher – gleicher Blickwinkel'),
+  'start-hero-vorher': p('Seitenwange vorher – Nahaufnahme, Tageslicht', startSeitenwangeVorher,
+    'Seitenwange am Fahrersitz, schwarzes Leder mit heller Ziernaht: mehrere Risse quer über die Wange'),
+  'start-hero-nachher': p('dieselbe Seitenwange nachher – gleicher Blickwinkel', startSeitenwangeNachher,
+    'Dieselbe Seitenwange nach der Reparatur: neues schwarzes Leder, die helle Ziernaht läuft wieder durch'),
   'start-sitzreparatur': p('reparierte Sitzwange'),
   'start-dachhimmel': p('neu bezogener Dachhimmel'),
-  'start-sitzheizung': p('Sitzheizung beim Einbau'),
-  'start-lenkrad': p('neu bezogenes Lenkrad'),
-  'start-neubezug': p('neu bezogene Sitze / Innenraum'),
+  'start-sitzheizung': p('Sitzheizung beim Einbau', sitzheizungHeizmatte,
+    'Geöffnetes Sitzpolster mit eingelegter Heizmatte, der schwarze Bezug ist zurückgeschlagen'),
+  'start-lenkrad': p('neu bezogenes Lenkrad', lenkradNeuBezogen,
+    'Neu bezogenes VW-Lenkrad in Alcantara mit blauer Ziernaht und blauer Markierung oben'),
+  'start-neubezug': p('neu bezogene Sitze / Innenraum', autositzeNeuBezogen,
+    'Neu bezogene Vordersitze in Blau und Schwarz in einem blauen Sportwagen'),
   'start-motorrad': p('Motorradsitzbank'),
   'start-team': p('René Stern und Team in der Werkstatt'),
 
   // Sitzreparatur
-  'sitzreparatur-hero-vorher': p('beschädigter Sitz vorher'),
-  'sitzreparatur-hero-nachher': p('derselbe Sitz nachher'),
+  'sitzreparatur-hero-vorher': p('beschädigter Sitz vorher', ledersitzVorher,
+    'Riss in der Seitenwange eines hellen Ledersitzes mit perforierter Mittelbahn'),
+  'sitzreparatur-hero-nachher': p('derselbe Sitz nachher', ledersitzNachher,
+    'Derselbe helle Ledersitz nach der Reparatur: Seitenwange ohne Riss, Farbe passend zum Rest des Sitzes'),
 
   // Seitenwange
-  'seitenwange-hero-vorher': p('durchgescheuerte Seitenwange vorher'),
-  'seitenwange-hero-nachher': p('neue Seitenwange nachher'),
-  'seitenwange-gescheuert': p('durchgescheuerte Wange (Leder oder Stoff)'),
-  'seitenwange-riss': p('eingerissene Wange / offene Naht'),
-  'seitenwange-polster': p('eingedrückter Wulst, Schaum zerbröselt'),
+  'seitenwange-hero-vorher': p('durchgescheuerte Seitenwange vorher', seitenwangeVorher,
+    'Durchgescheuerte Seitenwange an einem schwarzen Ledersitz: Oberfläche abgerieben, gelber Schaumstoff schaut durch'),
+  'seitenwange-hero-nachher': p('neue Seitenwange nachher', seitenwangeNachher,
+    'Dieselbe Seitenwange mit neuem Lederteil: glatte schwarze Oberfläche, perforierte Mittelbahn unverändert'),
+  'seitenwange-gescheuert': p('durchgescheuerte Wange (Leder oder Stoff)', seitenwangeGescheuert,
+    'Lehnenwange aus grauem Leder, an der Kante durchgescheuert und aufgerissen, daneben Sitzbezug aus Stoff'),
+  'seitenwange-riss': p('eingerissene Wange / offene Naht', seitenwangeRiss,
+    'Eingerissene schwarze Seitenwange mit roter Doppelnaht, daneben Mittelbahn aus Stoff'),
+  'seitenwange-polster': p('eingedrückter Wulst, Schaum zerbröselt', seitenwangePolster,
+    'Aufgeplatzte Seitenwange aus Stoff: Bezug durchgescheuert, der gelbe Schaumstoff darunter ist zerbröselt'),
 
   // Ledersitz
-  'ledersitz-hero-vorher': p('Riss im Ledersitz vorher'),
-  'ledersitz-hero-nachher': p('derselbe Ledersitz nachher'),
-  'ledersitz-riss': p('Riss an Knickfalte oder Naht'),
-  'ledersitz-abrieb': p('abgeriebenes Leder, Farbe weg'),
-  'ledersitz-loch': p('Schnitt oder Brandloch im Leder'),
-  'ledersitz-naht': p('offene Naht am Ledersitz'),
+  'ledersitz-hero-vorher': p('Riss im Ledersitz vorher', ledersitzVorher,
+    'Riss in der Seitenwange eines hellen Ledersitzes mit perforierter Mittelbahn'),
+  'ledersitz-hero-nachher': p('derselbe Ledersitz nachher', ledersitzNachher,
+    'Derselbe helle Ledersitz nach der Reparatur: Seitenwange ohne Riss, Farbe passend zum Rest des Sitzes'),
+  'ledersitz-riss': p('Riss an Knickfalte oder Naht', ledersitzRiss,
+    'Riss im schwarzen Leder an der Knickfalte zwischen Sitzfläche und Wange'),
+  'ledersitz-abrieb': p('abgeriebenes Leder, Farbe weg', ledersitzAbrieb,
+    'Abgeriebene Wange eines schwarzen Ledersitzes: Farbschicht rissig und abgeplatzt, helles Leder kommt durch'),
+  'ledersitz-loch': p('Schnitt oder Brandloch im Leder', ledersitzBrandloch,
+    'Brandloch in grauem, perforiertem Leder neben einer Naht'),
+  'ledersitz-naht': p('offene Naht am Ledersitz', ledersitzNaht,
+    'Offene Naht an einer grauen Ledersitzlehne, darunter ist gelber Schaumstoff zu sehen'),
 
   // Dachhimmel
   'dachhimmel-hero-vorher': p('hängender Dachhimmel vorher', dachhimmelVorher,
@@ -60,17 +98,24 @@ export const fotos = {
     'Ausgebauter Dachhimmel mit Ausschnitt für das Schiebedach: Der alte beige Stoff ist teilweise abgezogen, die Schaumschicht darunter ist orange verfärbt und zerfallen'),
 
   // Sitzheizung
-  'sitzheizung-hero': p('Heizmatte im geöffneten Sitz'),
-  'sitzheizung-schalter': p('eingebauter Schalter in der Mittelkonsole'),
+  'sitzheizung-hero': p('Heizmatte im geöffneten Sitz', sitzheizungHeizmatte,
+    'Geöffnetes Sitzpolster mit eingelegter Heizmatte, der schwarze Bezug ist zurückgeschlagen'),
+  'sitzheizung-schalter': p('eingebauter Schalter in der Mittelkonsole', sitzheizungSchalter,
+    'Runder Schalter für die nachgerüstete Sitzheizung in der Mittelkonsole, mit Anzeige für links und rechts'),
 
   // Alle Leistungen (je Abschnitt)
-  'leistungen-autositze-neu-beziehen': p('komplett neu bezogene Autositze'),
-  'leistungen-lenkrad': p('neu bezogenes Lenkrad mit Ziernaht'),
-  'leistungen-tuerverkleidung-armaturenbrett': p('neu bezogene Türverkleidung oder Armaturenbrett'),
-  'leistungen-autoteppich': p('neuer Fahrzeugteppich'),
+  'leistungen-autositze-neu-beziehen': p('komplett neu bezogene Autositze', autositzeNeuBezogen,
+    'Neu bezogene Vordersitze in Blau und Schwarz in einem blauen Sportwagen'),
+  'leistungen-lenkrad': p('neu bezogenes Lenkrad mit Ziernaht', lenkradNeuBezogen,
+    'Neu bezogenes VW-Lenkrad in Alcantara mit blauer Ziernaht und blauer Markierung oben'),
+  'leistungen-tuerverkleidung-armaturenbrett': p('neu bezogene Türverkleidung oder Armaturenbrett', cockpitVerkleidung,
+    'Cockpit eines VW-Transporters: Armaturenbrett, Verkleidungen und Lenkrad in hellem Leder neu bezogen'),
+  'leistungen-autoteppich': p('neuer Fahrzeugteppich', autoteppich,
+    'Neuer schwarzer Fahrzeugteppich im Fahrerfußraum eines teilweise zerlegten Innenraums'),
   'leistungen-camper': p('Camper/Transporter-Innenraum (z. B. T6.1)', camperInnenraum,
     'Camper-Innenraum eines VW Crafter mit neu bezogenen beigen Ledersitzen mit Steppmuster und passend bezogenem Lenkrad'),
-  'leistungen-oldtimer': p('Oldtimer-Innenraum'),
+  'leistungen-oldtimer': p('Oldtimer-Innenraum', oldtimerInnenraum,
+    'Innenraum eines Mercedes-Benz-Oldtimers mit rotem Leder an Sitzen, Armaturenbrett und Türen'),
   'leistungen-motorradsitz': p('neu bezogene Motorradsitzbank'),
   'leistungen-bootspolster': p('Bootspolster an Bord'),
   'leistungen-moebel': p('neu gepolsterter Sessel oder Stuhl'),
