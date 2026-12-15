@@ -32,6 +32,8 @@ import lenkradNeuBezogen from '../assets/fotos/lenkrad-neu-bezogen.jpg';
 import cockpitVerkleidung from '../assets/fotos/cockpit-verkleidung.jpg';
 import autoteppich from '../assets/fotos/autoteppich.jpg';
 import oldtimerInnenraum from '../assets/fotos/oldtimer-innenraum.jpg';
+import sitzVorher from '../assets/fotos/sitz-vorher.jpg';
+import sitzNachher from '../assets/fotos/sitz-nachher.jpg';
 import dachhimmelVorher from '../assets/fotos/dachhimmel-vorher.jpg';
 import dachhimmelNachher from '../assets/fotos/dachhimmel-nachher.jpg';
 import dachhimmelSchaum from '../assets/fotos/dachhimmel-schaum.jpg';
@@ -43,31 +45,31 @@ const p = (hint: string, src: ImageMetadata | null = null, alt?: string): Slot =
 export const fotos = {
   // Startseite
   'start-hero-vorher': p('Seitenwange vorher – Nahaufnahme, Tageslicht', startSeitenwangeVorher,
-    'Seitenwange am Fahrersitz, schwarzes Leder mit heller Ziernaht: mehrere Risse quer über die Wange'),
+    'Seitenwange am Fahrersitz einer Mercedes E-Klasse, schwarzes Leder mit heller Ziernaht: mehrere Risse quer über die Wange'),
   'start-hero-nachher': p('dieselbe Seitenwange nachher – gleicher Blickwinkel', startSeitenwangeNachher,
-    'Dieselbe Seitenwange nach der Reparatur: neues schwarzes Leder, die helle Ziernaht läuft wieder durch'),
+    'Dieselbe Seitenwange der Mercedes E-Klasse nach der Reparatur: neues schwarzes Leder, die helle Ziernaht läuft wieder durch'),
   'start-sitzreparatur': p('reparierte Sitzwange'),
   'start-dachhimmel': p('neu bezogener Dachhimmel'),
   'start-sitzheizung': p('Sitzheizung beim Einbau', sitzheizungHeizmatte,
     'Geöffnetes Sitzpolster mit eingelegter Heizmatte, der schwarze Bezug ist zurückgeschlagen'),
   'start-lenkrad': p('neu bezogenes Lenkrad', lenkradNeuBezogen,
-    'Neu bezogenes VW-Lenkrad in Alcantara mit blauer Ziernaht und blauer Markierung oben'),
+    'Neu bezogenes Lenkrad eines VW Arteon in Alcantara mit blauer Ziernaht und blauer Markierung oben'),
   'start-neubezug': p('neu bezogene Sitze / Innenraum', autositzeNeuBezogen,
-    'Neu bezogene Vordersitze in Blau und Schwarz in einem blauen Sportwagen'),
+    'Neu bezogene Vordersitze in Blau und Schwarz in einem Ford Mustang'),
   'start-motorrad': p('Motorradsitzbank'),
   'start-team': p('René Stern und Team in der Werkstatt'),
 
   // Sitzreparatur
-  'sitzreparatur-hero-vorher': p('beschädigter Sitz vorher', ledersitzVorher,
-    'Riss in der Seitenwange eines hellen Ledersitzes mit perforierter Mittelbahn'),
-  'sitzreparatur-hero-nachher': p('derselbe Sitz nachher', ledersitzNachher,
-    'Derselbe helle Ledersitz nach der Reparatur: Seitenwange ohne Riss, Farbe passend zum Rest des Sitzes'),
+  'sitzreparatur-hero-vorher': p('beschädigter Sitz vorher', sitzVorher,
+    'Schwarzer Ledersitz mit großem Schaden in der Sitzfläche: Das Leder ist aufgebrochen, ein Stück hat sich gelöst'),
+  'sitzreparatur-hero-nachher': p('derselbe Sitz nachher', sitzNachher,
+    'Derselbe schwarze Ledersitz nach der Reparatur: Sitzfläche mit neuem Leder, Steppung wie im Original'),
 
   // Seitenwange
   'seitenwange-hero-vorher': p('durchgescheuerte Seitenwange vorher', seitenwangeVorher,
-    'Durchgescheuerte Seitenwange an einem schwarzen Ledersitz: Oberfläche abgerieben, gelber Schaumstoff schaut durch'),
+    'Durchgescheuerte Seitenwange am schwarzen Ledersitz eines VW Golf 4: Oberfläche abgerieben, gelber Schaumstoff schaut durch'),
   'seitenwange-hero-nachher': p('neue Seitenwange nachher', seitenwangeNachher,
-    'Dieselbe Seitenwange mit neuem Lederteil: glatte schwarze Oberfläche, perforierte Mittelbahn unverändert'),
+    'Dieselbe Seitenwange des VW Golf 4 mit neuem Lederteil: glatte schwarze Oberfläche, perforierte Mittelbahn unverändert'),
   'seitenwange-gescheuert': p('durchgescheuerte Wange (Leder oder Stoff)', seitenwangeGescheuert,
     'Lehnenwange aus grauem Leder, an der Kante durchgescheuert und aufgerissen, daneben Sitzbezug aus Stoff'),
   'seitenwange-riss': p('eingerissene Wange / offene Naht', seitenwangeRiss,
@@ -77,9 +79,9 @@ export const fotos = {
 
   // Ledersitz
   'ledersitz-hero-vorher': p('Riss im Ledersitz vorher', ledersitzVorher,
-    'Riss in der Seitenwange eines hellen Ledersitzes mit perforierter Mittelbahn'),
+    'Riss in der Seitenwange eines hellen Ledersitzes mit perforierter Mittelbahn, Mercedes E-Klasse'),
   'ledersitz-hero-nachher': p('derselbe Ledersitz nachher', ledersitzNachher,
-    'Derselbe helle Ledersitz nach der Reparatur: Seitenwange ohne Riss, Farbe passend zum Rest des Sitzes'),
+    'Derselbe helle Ledersitz der Mercedes E-Klasse nach der Reparatur: Seitenwange ohne Riss, Farbe passend zum Rest des Sitzes'),
   'ledersitz-riss': p('Riss an Knickfalte oder Naht', ledersitzRiss,
     'Riss im schwarzen Leder an der Knickfalte zwischen Sitzfläche und Wange'),
   'ledersitz-abrieb': p('abgeriebenes Leder, Farbe weg', ledersitzAbrieb,
@@ -91,9 +93,9 @@ export const fotos = {
 
   // Dachhimmel
   'dachhimmel-hero-vorher': p('hängender Dachhimmel vorher', dachhimmelVorher,
-    'Hängender Dachhimmel in einem Auto mit Schiebedach: Der graue Stoff hat sich gelöst, darunter ist der Schaumstoff gelb verfärbt und zerbröselt'),
+    'Hängender Dachhimmel in einem Youngtimer mit Schiebedach: Der graue Stoff hat sich gelöst, darunter ist der Schaumstoff gelb verfärbt und zerbröselt'),
   'dachhimmel-hero-nachher': p('neu bezogener Dachhimmel nachher', dachhimmelNachher,
-    'Derselbe Dachhimmel neu bezogen: glatter anthrazitfarbener Stoff rund um das Schiebedach, Sonnenblenden und Innenleuchte wieder montiert'),
+    'Derselbe Dachhimmel des Youngtimers neu bezogen: glatter anthrazitfarbener Stoff rund um das Schiebedach, Sonnenblenden und Innenleuchte wieder montiert'),
   'dachhimmel-schaum': p('ausgebauter Himmel mit zerfallenem Schaumstoff', dachhimmelSchaum,
     'Ausgebauter Dachhimmel mit Ausschnitt für das Schiebedach: Der alte beige Stoff ist teilweise abgezogen, die Schaumschicht darunter ist orange verfärbt und zerfallen'),
 
@@ -105,17 +107,17 @@ export const fotos = {
 
   // Alle Leistungen (je Abschnitt)
   'leistungen-autositze-neu-beziehen': p('komplett neu bezogene Autositze', autositzeNeuBezogen,
-    'Neu bezogene Vordersitze in Blau und Schwarz in einem blauen Sportwagen'),
+    'Neu bezogene Vordersitze in Blau und Schwarz in einem Ford Mustang'),
   'leistungen-lenkrad': p('neu bezogenes Lenkrad mit Ziernaht', lenkradNeuBezogen,
-    'Neu bezogenes VW-Lenkrad in Alcantara mit blauer Ziernaht und blauer Markierung oben'),
+    'Neu bezogenes Lenkrad eines VW Arteon in Alcantara mit blauer Ziernaht und blauer Markierung oben'),
   'leistungen-tuerverkleidung-armaturenbrett': p('neu bezogene Türverkleidung oder Armaturenbrett', cockpitVerkleidung,
-    'Cockpit eines VW-Transporters: Armaturenbrett, Verkleidungen und Lenkrad in hellem Leder neu bezogen'),
+    'Cockpit eines VW Crafter: Armaturenbrett, Verkleidungen und Lenkrad in hellem Leder neu bezogen'),
   'leistungen-autoteppich': p('neuer Fahrzeugteppich', autoteppich,
-    'Neuer schwarzer Fahrzeugteppich im Fahrerfußraum eines teilweise zerlegten Innenraums'),
+    'Neuer schwarzer Fahrzeugteppich im Fahrerfußraum eines Honda-Youngtimers, der Innenraum ist teilweise zerlegt'),
   'leistungen-camper': p('Camper/Transporter-Innenraum (z. B. T6.1)', camperInnenraum,
     'Camper-Innenraum eines VW Crafter mit neu bezogenen beigen Ledersitzen mit Steppmuster und passend bezogenem Lenkrad'),
   'leistungen-oldtimer': p('Oldtimer-Innenraum', oldtimerInnenraum,
-    'Innenraum eines Mercedes-Benz-Oldtimers mit rotem Leder an Sitzen, Armaturenbrett und Türen'),
+    'Innenraum eines Mercedes-Benz SL „Pagode“ mit rotem Leder an Sitzen, Armaturenbrett und Türen'),
   'leistungen-motorradsitz': p('neu bezogene Motorradsitzbank'),
   'leistungen-bootspolster': p('Bootspolster an Bord'),
   'leistungen-moebel': p('neu gepolsterter Sessel oder Stuhl'),
