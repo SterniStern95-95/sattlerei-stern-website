@@ -69,6 +69,8 @@ Alle Firmendaten stehen in `src/data/site.ts`.
 - Eingebaut:
   - `camper-innenraum.jpg`: VW Crafter mit beigen, gesteppten Ledersitzen und passend bezogenem Lenkrad, für den Bildplatz `leistungen-camper`.
   - `dachhimmel-vorher.jpg`, `dachhimmel-nachher.jpg` (Stativ, gleicher Blickwinkel) und `dachhimmel-schaum.jpg` für die Dachhimmel-Seite (15.12.2026). Das Fahrzeug ist noch nicht genannt; sobald bekannt, in die Alt-Texte in `fotos.ts` aufnehmen.
+  - Zweite Runde (15.12.2026), 20 Fotos: Startseite (Vorher/Nachher oben, Karten Sitzheizung, Lenkrad, Sitze neu beziehen), Seitenwange (Vorher/Nachher und alle drei Schadensbilder), Ledersitz (Vorher/Nachher und alle vier Schadensbilder), Sitzheizung (Heizmatte, Schalter), Leistungen (Autositze, Lenkrad, Cockpit/Verkleidung, Autoteppich, Oldtimer). Die Seite „Sitzreparatur“ zeigt oben vorerst das Ledersitz-Paar. Das gelieferte Paar „beschädigter Sitz vorher/nachher“ ist nicht eingebaut, weil das Rissbild im Leder unecht wirkt; Rückfrage beim Inhaber.
+  - Fahrzeuge zu den Fotos fehlen noch für die Alt-Texte (siehe Pull Request #4).
 - Der Inhaber bringt Fotos vorher in Adobe auf das passende Format. Die Dateien tragen deshalb Adobe-Herkunftsangaben (Content Credentials).
 
 | Bildplatz | Format | Mindestgröße |
