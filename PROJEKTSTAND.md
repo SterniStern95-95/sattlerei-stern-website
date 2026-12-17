@@ -95,7 +95,7 @@ Alle Firmendaten stehen in `src/data/site.ts`.
 **Vor dem Livegang:**
 - **Die Netlify-Seite ist privat** (Netlify-Schutz „Team protection“): Besucher ohne Netlify-Anmeldung sehen nur eine Anmeldeseite. Vor dem Domain-Umzug in Netlify unter Network → Protection auf öffentlich stellen.
 - Fotos ergänzen oder `showPhotoPlaceholders: false` setzen
-- **Symbolbilder durch echte Fotos ersetzen** (seit 17.12.2026 eingebaut, auf der Seite als „Symbolbild“ gekennzeichnet): Motorradsitzbank, Bootspolster, Sessel, auf der Startseite außerdem die Karten Sitzreparatur und Neubezug (`sym(…)` in `src/data/fotos.ts`) und die Vorher/Nachher-Paare Lenkrad und Seitenwange Stoffsitz (`symbolbild: true` in `src/data/referenzen.ts`). Am besten Originaldateien vom Handy, nicht die Adobe-Exporte.
+- **Symbolbilder durch echte Fotos ersetzen** (seit 17.12.2026 eingebaut, auf der Seite als „Symbolbild“ gekennzeichnet): Motorradsitzbank, Bootspolster, Sessel (`sym(…)` in `src/data/fotos.ts`) und die Vorher/Nachher-Paare Lenkrad und Seitenwange Stoffsitz (`symbolbild: true` in `src/data/referenzen.ts`). Am besten Originaldateien vom Handy, nicht die Adobe-Exporte.
 - Fahrzeuge für die Vorher/Nachher-Paare Dachhimmel und Loch im Stoffsitz eintragen (dort steht noch „Fahrzeug folgt“)
 - den Link zur EU-OS-Plattform auch im Impressum der alten Wix-Seite entfernen (die Plattform ist seit 20.07.2025 abgeschaltet)
 - GitHub-Projekt auf privat stellen (empfohlen)

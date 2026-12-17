@@ -43,8 +43,7 @@ import symbolSessel from '../assets/fotos/symbol-sessel.jpg';
 import startDachhimmelBmw from '../assets/fotos/start-dachhimmel-bmw.jpg';
 import startLenkradBmw from '../assets/fotos/start-lenkrad-bmw.jpg';
 import symbolMotorradQuer from '../assets/fotos/symbol-motorradsitzbank-quer.jpg';
-import symbolInnenraum from '../assets/fotos/symbol-innenraum-leder.jpg';
-import symbolSitz from '../assets/fotos/symbol-sitz-stoff-leder.jpg';
+import startSitzreparatur from '../assets/fotos/start-sitzreparatur-audi.jpg';
 import dachhimmelVorher from '../assets/fotos/dachhimmel-vorher.jpg';
 import dachhimmelNachher from '../assets/fotos/dachhimmel-nachher.jpg';
 import dachhimmelSchaum from '../assets/fotos/dachhimmel-schaum.jpg';
@@ -61,16 +60,16 @@ export const fotos = {
     'Seitenwange am Fahrersitz einer Mercedes E-Klasse, schwarzes Leder mit heller Ziernaht: mehrere Risse quer über die Wange'),
   'start-hero-nachher': p('dieselbe Seitenwange nachher – gleicher Blickwinkel', startSeitenwangeNachher,
     'Dieselbe Seitenwange der Mercedes E-Klasse nach der Reparatur: neues schwarzes Leder, die helle Ziernaht läuft wieder durch'),
-  'start-sitzreparatur': sym('reparierte Sitzwange', symbolSitz,
-    'Fahrersitz mit dunklen Stoffbahnen und Seitenwangen in Leder'),
+  'start-sitzreparatur': p('reparierte Sitzwange', startSitzreparatur,
+    'Reparierter Fahrersitz eines Audi mit Stoffmittelbahnen und glatten Seitenwangen'),
   'start-dachhimmel': p('neu bezogener Dachhimmel', startDachhimmelBmw,
     'Neu bezogener Dachhimmel mit Sonnenblenden in grauem Alcantara in einem BMW'),
   'start-sitzheizung': p('Sitzheizung beim Einbau', sitzheizungHeizmatte,
     'Geöffnetes Sitzpolster mit eingelegter Heizmatte, der schwarze Bezug ist zurückgeschlagen'),
   'start-lenkrad': p('neu bezogenes Lenkrad', startLenkradBmw,
     'Neu bezogenes Lenkrad in Alcantara mit blauer Markierung oben in einem BMW'),
-  'start-neubezug': sym('neu bezogene Sitze / Innenraum', symbolInnenraum,
-    'Autositz in cognacfarbenem Leder mit Ziernaht vor einer schwarzen Türverkleidung'),
+  'start-neubezug': p('neu bezogene Sitze / Innenraum', autositzeNeuBezogen,
+    'Neu bezogene Vordersitze in Blau und Schwarz in einem Ford Mustang'),
   'start-motorrad': sym('Motorradsitzbank', symbolMotorradQuer,
     'Motorradsitzbank in Schwarz mit Wabensteppung und heller Ziernaht'),
   'start-team': p('René Stern und Team in der Werkstatt', team,
