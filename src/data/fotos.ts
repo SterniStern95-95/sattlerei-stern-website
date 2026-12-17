@@ -34,13 +34,21 @@ import autoteppich from '../assets/fotos/autoteppich.jpg';
 import oldtimerInnenraum from '../assets/fotos/oldtimer-innenraum.jpg';
 import sitzVorher from '../assets/fotos/sitz-vorher.jpg';
 import sitzNachher from '../assets/fotos/sitz-nachher.jpg';
+import team from '../assets/fotos/team.jpg';
+import werkstattInnen from '../assets/fotos/werkstatt-innen.jpg';
+import werkstattAussen from '../assets/fotos/werkstatt-aussen.jpg';
+import symbolBoot from '../assets/fotos/symbol-bootspolster.jpg';
+import symbolMotorrad from '../assets/fotos/symbol-motorradsitzbank.jpg';
+import symbolSessel from '../assets/fotos/symbol-sessel.jpg';
 import dachhimmelVorher from '../assets/fotos/dachhimmel-vorher.jpg';
 import dachhimmelNachher from '../assets/fotos/dachhimmel-nachher.jpg';
 import dachhimmelSchaum from '../assets/fotos/dachhimmel-schaum.jpg';
 
 /** hint = was aufs Foto gehört; alt = Bildbeschreibung für Google und Screenreader (sobald ein Foto da ist) */
-export type Slot = { src: ImageMetadata | null; hint: string; alt?: string };
+export type Slot = { src: ImageMetadata | null; hint: string; alt?: string; symbolbild?: boolean };
 const p = (hint: string, src: ImageMetadata | null = null, alt?: string): Slot => ({ src, hint, alt });
+/** Symbolbild: kein Foto einer eigenen Arbeit. Wird auf dem Bild als „Symbolbild“ gekennzeichnet. Vor dem Livegang durch echte Fotos ersetzen. */
+const sym = (hint: string, src: ImageMetadata, alt: string): Slot => ({ src, hint, alt: `Symbolbild: ${alt}`, symbolbild: true });
 
 export const fotos = {
   // Startseite
@@ -56,8 +64,10 @@ export const fotos = {
     'Neu bezogenes Lenkrad eines VW Arteon in Alcantara mit blauer Ziernaht und blauer Markierung oben'),
   'start-neubezug': p('neu bezogene Sitze / Innenraum', autositzeNeuBezogen,
     'Neu bezogene Vordersitze in Blau und Schwarz in einem Ford Mustang'),
-  'start-motorrad': p('Motorradsitzbank'),
-  'start-team': p('René Stern und Team in der Werkstatt'),
+  'start-motorrad': sym('Motorradsitzbank', symbolMotorrad,
+    'Motorradsitzbank in Schwarz mit Wabensteppung und heller Ziernaht'),
+  'start-team': p('René Stern und Team in der Werkstatt', team,
+    'Das Team der Sattlerei Stern an der Werkbank in der Werkstatt in Kaltenkirchen'),
 
   // Sitzreparatur
   'sitzreparatur-hero-vorher': p('beschädigter Sitz vorher', sitzVorher,
@@ -118,14 +128,20 @@ export const fotos = {
     'Camper-Innenraum eines VW Crafter mit neu bezogenen beigen Ledersitzen mit Steppmuster und passend bezogenem Lenkrad'),
   'leistungen-oldtimer': p('Oldtimer-Innenraum', oldtimerInnenraum,
     'Innenraum eines Mercedes-Benz SL „Pagode“ mit rotem Leder an Sitzen, Armaturenbrett und Türen'),
-  'leistungen-motorradsitz': p('neu bezogene Motorradsitzbank'),
-  'leistungen-bootspolster': p('Bootspolster an Bord'),
-  'leistungen-moebel': p('neu gepolsterter Sessel oder Stuhl'),
+  'leistungen-motorradsitz': sym('neu bezogene Motorradsitzbank', symbolMotorrad,
+    'Motorradsitzbank in Schwarz mit Wabensteppung und heller Ziernaht'),
+  'leistungen-bootspolster': sym('Bootspolster an Bord', symbolBoot,
+    'Bootspolster in Weiß und Blau mit Rautensteppung an Deck eines Motorboots'),
+  'leistungen-moebel': sym('neu gepolsterter Sessel oder Stuhl', symbolSessel,
+    'zwei Sessel mit Holzarmlehnen, gepolstert mit gemustertem Stoff'),
 
   // Über uns, Kontakt
-  'ueber-team': p('René Stern und Team'),
-  'ueber-werkstatt': p('Werkstatt innen – Arbeitsplatz, Nähmaschine'),
-  'kontakt-werkstatt-aussen': p('Werkstatt von außen mit Einfahrt (hilft beim Finden)'),
+  'ueber-team': p('René Stern und Team', team,
+    'Das Team der Sattlerei Stern an der Werkbank in der Werkstatt in Kaltenkirchen'),
+  'ueber-werkstatt': p('Werkstatt innen – Arbeitsplatz, Nähmaschine', werkstattInnen,
+    'Werkstatt der Sattlerei Stern: Industrienähmaschinen, Zuschnitttisch und Regale mit Garnrollen und Lenkrädern'),
+  'kontakt-werkstatt-aussen': p('Werkstatt von außen mit Einfahrt (hilft beim Finden)', werkstattAussen,
+    'Werkstattgebäude der Sattlerei Stern von der Straße aus, mit gepflastertem Hof und Parkplätzen'),
 } satisfies Record<string, Slot>;
 
 export type SlotId = keyof typeof fotos;
