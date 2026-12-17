@@ -13,6 +13,16 @@
 // ];
 // ─────────────────────────────────────────────────────────────
 import type { ImageMetadata } from 'astro';
+import eKlasseWangeVorher from '../assets/fotos/start-seitenwange-vorher.jpg';
+import eKlasseWangeNachher from '../assets/fotos/start-seitenwange-nachher.jpg';
+import golfWangeVorher from '../assets/fotos/seitenwange-vorher.jpg';
+import golfWangeNachher from '../assets/fotos/seitenwange-nachher.jpg';
+import eKlasseHellVorher from '../assets/fotos/ledersitz-vorher.jpg';
+import eKlasseHellNachher from '../assets/fotos/ledersitz-nachher.jpg';
+import sitzflaecheVorher from '../assets/fotos/sitz-vorher.jpg';
+import sitzflaecheNachher from '../assets/fotos/sitz-nachher.jpg';
+import youngtimerHimmelVorher from '../assets/fotos/dachhimmel-vorher.jpg';
+import youngtimerHimmelNachher from '../assets/fotos/dachhimmel-nachher.jpg';
 import refDachhimmelVorher from '../assets/fotos/ref-dachhimmel-vorher.jpg';
 import refDachhimmelNachher from '../assets/fotos/ref-dachhimmel-nachher.jpg';
 import refStoffsitzVorher from '../assets/fotos/ref-stoffsitz-loch-vorher.jpg';
@@ -31,8 +41,19 @@ export type Referenz = {
   nachher: ImageMetadata;
 };
 
+// Reihenfolge = Reihenfolge auf der Seite. Ein Paar, das oben auf einer Seite schon groß steht, blendet Refs dort aus.
 // FAHRZEUG FOLGT: Fahrzeuge beim Inhaber erfragt, vor dem Veröffentlichen eintragen.
 export const referenzen: Referenz[] = [
+  { fahrzeug: 'Mercedes E-Klasse', leistung: 'seitenwange', titel: 'Risse in der Seitenwange, schwarzes Leder mit Ziernaht',
+    vorher: eKlasseWangeVorher, nachher: eKlasseWangeNachher },
+  { fahrzeug: 'VW Golf 4', leistung: 'seitenwange', titel: 'Durchgescheuerte Seitenwange, schwarzes Leder',
+    vorher: golfWangeVorher, nachher: golfWangeNachher },
+  { fahrzeug: 'Mercedes E-Klasse', leistung: 'seitenwange', titel: 'Riss in der Seitenwange, helles Leder',
+    vorher: eKlasseHellVorher, nachher: eKlasseHellNachher },
+  { fahrzeug: 'Fahrzeug folgt', leistung: 'ledersitz', titel: 'Aufgebrochene Sitzfläche, schwarzes Leder',
+    vorher: sitzflaecheVorher, nachher: sitzflaecheNachher },
+  { fahrzeug: 'Youngtimer', leistung: 'dachhimmel', titel: 'Dachhimmel mit Schiebedach neu bezogen',
+    vorher: youngtimerHimmelVorher, nachher: youngtimerHimmelNachher },
   { fahrzeug: 'Fahrzeug folgt', leistung: 'dachhimmel', titel: 'Dachhimmel neu bezogen',
     vorher: refDachhimmelVorher, nachher: refDachhimmelNachher },
   { fahrzeug: 'Fahrzeug folgt', leistung: 'stoff', titel: 'Loch im Stoffsitz repariert',

@@ -4,9 +4,14 @@
 import BeforeAfter from './BeforeAfter.astro';
 import { referenzen } from '../data/referenzen';
 import { site } from '../data/site';
-interface Props { title: string; leistung?: string[]; examples: string[]; soft?: boolean; id?: string }
-const { title, leistung, examples, soft = false, id = 'referenzen' } = Astro.props;
-const items = referenzen.filter((r) => !leistung || leistung.includes(r.leistung)).slice(0, 6);
+import type { ImageMetadata } from 'astro';
+// ohne: das Vorher-Foto, das oben auf der Seite schon groß zu sehen ist – dieses Paar wird hier nicht wiederholt
+interface Props { title: string; leistung?: string[]; examples: string[]; soft?: boolean; id?: string; ohne?: ImageMetadata | null }
+const { title, leistung, examples, soft = false, id = 'referenzen', ohne } = Astro.props;
+const items = referenzen
+  .filter((r) => !leistung || leistung.includes(r.leistung))
+  .filter((r) => !ohne || r.vorher.src !== ohne.src)
+  .slice(0, 6);
 const empty = { src: null, hint: '' };
 ---
 {(items.length > 0 || site.showPhotoPlaceholders) && (
