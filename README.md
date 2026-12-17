@@ -45,9 +45,11 @@
 - Tipp: Vorher und Nachher immer aus demselben Blickwinkel, bei Tageslicht, Querformat für Karten, Hochformat für Vorher/Nachher.
 
 ## Vor dem Livegang vom Inhaber zu bestätigen
-- Versprechen: „Festpreis vor Auftrag“, „Alle Marken“, „ohne Überraschungen auf der Rechnung“
-- Fachaussagen: Seitenairbag-Naht, Sitzheizung über Zündung abgesichert, Lenkrad von Hand genäht, Motorradsitz höher/tiefer, Bootspolster-Material
-- Impressum (übernommen aus der alten Seite, ohne den veralteten OS-Plattform-Link)
-- Datenschutzerklärung ist ein **Entwurf** → prüfen lassen, dann `legalReviewed: true` in `site.ts`
-- AGB von der alten Seite übernehmen (falls weiter benötigt) – ohne OS-Plattform-Hinweis
+Am 17.12.2026 vom Inhaber bestätigt bzw. entschieden:
+- Versprechen „Festpreis vor Auftrag“, „Alle Marken“, „ohne Überraschungen auf der Rechnung“: bestätigt
+- Sitzheizung über Zündung abgesichert, Lenkrad von Hand genäht, Motorradsitz höher/tiefer: bestätigt; Bootspolster: salzwasser- und UV-beständiges Material
+- Aussagen zum Airbag (Seitenairbag-Naht, Airbag-Lenkrad, Sitzbelegungserkennung): auf Wunsch entfernt, nicht wieder aufnehmen
+- Dauer: Sitzreparatur und Sitzheizung reparieren rund 2 Stunden (Warteraum), Dachhimmel und Lenkrad rund 1 Tag, Sitzheizung nachrüsten rund 2 Tage
+- Hol- und Bringservice ja, Ersatzwagen nein; keine Garantie über die gesetzliche Gewährleistung hinaus; kein Meistertitel (nicht erwähnen); Kunden aus rund 50 km Umkreis
+- Impressum überarbeitet, Datenschutzerklärung vom Inhaber freigegeben (`legalReviewed: true`), AGB neu unter `/agb` (alle ohne anwaltliche Prüfung)
 

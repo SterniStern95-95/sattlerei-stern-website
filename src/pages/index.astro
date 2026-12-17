@@ -32,7 +32,7 @@ const cards: { title: string; href: string; icon: IconName; text: string; foot: 
 const steps = [
   { t: 'Foto schicken', d: 'Per WhatsApp oder über das Formular: ein Foto vom Schaden und das Fahrzeugmodell genügen.' },
   { t: 'Festpreis & Termin', d: 'Sie bekommen einen verbindlichen Preis und einen Termin in unserer Werkstatt in Kaltenkirchen.' },
-  { t: 'Repariert abholen', d: 'Sie bringen Ihr Fahrzeug vorbei und holen es repariert wieder ab – ohne Überraschungen auf der Rechnung.' },
+  { t: 'Repariert abholen', d: 'Sie bringen Ihr Fahrzeug vorbei und holen es repariert wieder ab – ohne Überraschungen auf der Rechnung. Auf Wunsch holen wir es auch bei Ihnen ab.' },
 ];
 
 const faqs: Faq[] = [
@@ -44,6 +44,10 @@ const faqs: Faq[] = [
     a: 'Meist hält das nicht lange: Die dünne Schaumstoffschicht zwischen Stoff und Trägerplatte zerfällt mit den Jahren. Dauerhaft hilft nur, alten Stoff und Schaum vollständig zu entfernen und den Himmel neu zu beziehen.' },
   { q: 'Kann man eine Sitzheizung nachrüsten?',
     a: 'Bei vielen Fahrzeugen ja – die Heizmatten liegen unsichtbar unter dem Bezug. Nennen Sie uns Ihr Fahrzeugmodell, dann sagen wir Ihnen, ob und wie das bei Ihren Sitzen möglich ist.' },
+  { q: 'Wie lange dauert eine Reparatur?',
+    a: 'Eine Sitzreparatur dauert in der Regel rund zwei Stunden – in der Zeit können Sie bei uns im Warteraum warten. Für einen Dachhimmel oder ein Lenkrad rechnen Sie mit etwa einem Tag, für eine nachgerüstete Sitzheizung mit rund zwei Tagen.' },
+  { q: 'Holen Sie mein Fahrzeug auch ab?',
+    a: 'Ja, auf Wunsch holen wir Ihr Fahrzeug ab und bringen es repariert zurück. Einen Ersatzwagen bieten wir nicht an.' },
   { q: 'Für welche Fahrzeuge arbeiten Sie?',
     a: 'Für alle Marken – vom Kleinwagen über Transporter und Camper bis zum Oldtimer. Außerdem beziehen wir Motorradsitze, Bootspolster und Möbel.' },
   { q: 'Wo finde ich die Sattlerei Stern?',
@@ -152,7 +156,7 @@ const cardPhotos = site.showPhotoPlaceholders || cards.some((c) => !!c.photo.src
     <div class="wrap area-sec">
       <div class="stack">
         <h2 id="h-gebiet">Autosattler für Hamburg, Norderstedt und Umgebung</h2>
-        <p class="lead">Unsere Werkstatt liegt in Kaltenkirchen, an der A7 zwischen Hamburg und Neumünster. Aus dem Hamburger Norden, aus Norderstedt oder Henstedt-Ulzburg sind Sie schnell bei uns – für eine saubere Sitzreparatur oder einen neuen Dachhimmel lohnt sich der Weg.</p>
+        <p class="lead">Unsere Werkstatt liegt in Kaltenkirchen, an der A7 zwischen Hamburg und Neumünster. Aus dem Hamburger Norden, aus Norderstedt oder Henstedt-Ulzburg sind Sie schnell bei uns – für eine saubere Sitzreparatur oder einen neuen Dachhimmel lohnt sich der Weg. Unsere Kunden kommen aus einem Umkreis von rund 50 Kilometern, und auf Wunsch holen wir Ihr Fahrzeug ab.</p>
         <p><a class="more" href="/kontakt#anfahrt">Anfahrt &amp; Öffnungszeiten <Icon name="arrow" /></a></p>
       </div>
       <ul class="towns" aria-label="Einzugsgebiet">

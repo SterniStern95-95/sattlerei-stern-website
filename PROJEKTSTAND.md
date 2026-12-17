@@ -90,14 +90,16 @@ Alle Firmendaten stehen in `src/data/site.ts`.
 **Vom Inhaber zu liefern oder zu bestätigen:**
 - weitere Fotos, am besten paarweise vorher/nachher, jeweils mit Fahrzeug und Arbeit
 - Google-Bewertung (Note und Anzahl), Link zum Bewertungen-Schreiben, Maps-Link, Koordinaten
-- die Versprechen und Fachaussagen aus der Liste in `README.md` bestätigen
-- die Datenschutzerklärung rechtlich prüfen lassen, danach `legalReviewed: true` setzen
-- AGB der alten Seite übernehmen, falls sie weiter gebraucht werden
+- Fahrzeuge für drei Vorher/Nachher-Paare (Sitzfläche Leder, Dachhimmel, Loch im Stoffsitz)
+- Sind die Ab-Preise Bruttopreise (inkl. MwSt.)? Gegenüber Verbrauchern Pflicht, die AGB gehen davon aus.
+- Erledigt am 17.12.2026: Versprechen und Fachaussagen bestätigt (Details in `README.md`), Airbag-Aussagen entfernt, Datenschutzerklärung vom Inhaber freigegeben, Impressum überarbeitet, AGB neu unter `/agb`. Alle Rechtstexte ohne anwaltliche Prüfung.
+- Widerrufsrecht: Kommt ein Auftrag mit einem Privatkunden nur per Telefon, WhatsApp oder E-Mail zustande oder bei der Abholung des Fahrzeugs, muss der Kunde die Widerrufsbelehrung vorher in Textform bekommen (z. B. Link zu `/agb` per WhatsApp) und dem Arbeitsbeginn vor Ablauf der 14 Tage ausdrücklich zustimmen.
+- Datenschutz: Die Übermittlung an Netlify stützt sich auf das EU-U.S. Data Privacy Framework. Fällt dieses weg, muss der Abschnitt Hosting angepasst werden.
 
 **Vor dem Livegang:**
 - **Die Netlify-Seite ist privat** (Netlify-Schutz „Team protection“): Besucher ohne Netlify-Anmeldung sehen nur eine Anmeldeseite. Vor dem Domain-Umzug in Netlify unter Network → Protection auf öffentlich stellen.
 - Fotos ergänzen oder `showPhotoPlaceholders: false` setzen
-- **Symbolbilder durch echte Fotos ersetzen** (seit 17.12.2026 eingebaut, auf der Seite als „Symbolbild“ gekennzeichnet): Motorradsitzbank, Bootspolster, Sessel (`sym(…)` in `src/data/fotos.ts`) und die Vorher/Nachher-Paare Lenkrad und Seitenwange Stoffsitz (`symbolbild: true` in `src/data/referenzen.ts`). Am besten Originaldateien vom Handy, nicht die Adobe-Exporte.
+- **Symbolbilder:** Die Vorher/Nachher-Paare Lenkrad und Seitenwange Stoffsitz bleiben als „Symbolbild“ gekennzeichnet (`symbolbild: true` in `src/data/referenzen.ts`), weil jeweils ein Bild aus dem anderen erzeugt wurde. Bei Motorradsitzbank, Bootspolster und Sessel hat der Inhaber am 17.12.2026 entschieden, die Kennzeichnung auf eigene Verantwortung zu entfernen. Echte Fotos bleiben erwünscht, am besten Originaldateien vom Handy.
 - Fahrzeuge für die Vorher/Nachher-Paare Dachhimmel und Loch im Stoffsitz eintragen (dort steht noch „Fahrzeug folgt“)
 - den Link zur EU-OS-Plattform auch im Impressum der alten Wix-Seite entfernen (die Plattform ist seit 20.07.2025 abgeschaltet)
 - GitHub-Projekt auf privat stellen (empfohlen)

@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import Refs from '../components/Refs.astro';
 import { fotos } from '../data/fotos';
-import { site, priceText } from '../data/site';
+import { site, priceText, preisSatz } from '../data/site';
 import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
 
 const path = '/dachhimmel-reparieren';
@@ -34,7 +34,9 @@ const faqs: Faq[] = [
   { q: 'Kann ich eine andere Farbe wählen?',
     a: 'Ja. Neben originalnahen Tönen wie Grau, Beige und Anthrazit ist zum Beispiel auch ein dunkler Himmel möglich, der den Innenraum sportlicher wirken lässt.' },
   { q: 'Wie lange brauche ich ohne Auto?',
-    a: 'Das hängt vom Fahrzeug und von der Ausstattung ab. Die Dauer nennen wir Ihnen mit dem Festpreis und planen den Termin so, dass Material und Zeit bereitstehen.' },
+    a: 'In der Regel einen Tag. Auf Wunsch holen wir Ihr Fahrzeug ab und bringen es wieder zurück. Einen Ersatzwagen können wir nicht stellen.' },
+  { q: 'Was kostet es, den Dachhimmel neu zu beziehen?',
+    a: `${preisSatz('dachhimmel', 'Ein neu bezogener Dachhimmel')}Der genaue Preis hängt von der Größe des Fahrzeugs, vom Stoff und davon ab, ob ein Schiebedach dazukommt. Schicken Sie uns Fotos vom Innenraum – Sie bekommen einen Festpreis, bevor wir anfangen.` },
 ];
 ---
 <Base {title} {description} {crumbs} {waText}

@@ -42,7 +42,7 @@ export const site = {
    *  Vor dem Livegang: Fotos ergänzen ODER auf false setzen – dann verschwinden leere Bildplätze. */
   showPhotoPlaceholders: true,
   /** Rechtstexte anwaltlich bzw. per Generator geprüft? Solange false, zeigt die Datenschutzseite einen Prüfhinweis. */
-  legalReviewed: false,
+  legalReviewed: true, // Datenschutz vom Inhaber am 17.12.2026 freigegeben
 };
 
 export const mapsSearchUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${site.name}, ${site.street}, ${site.zip} ${site.city}`);
@@ -62,6 +62,8 @@ export const prices: Record<'seitenwange' | 'ledersitz' | 'sitzreparatur' | 'dac
   lenkrad: 389,
 };
 export type PriceKey = keyof typeof prices;
+/** Ganzer Satz mit Ab-Preis für Fließtext, z. B. „Eine Sitzreparatur kostet ab 189 €. “ – leer, solange kein Preis gesetzt ist */
+export const preisSatz = (key: PriceKey, subjekt: string, suffix = '') => (prices[key] ? `${subjekt} kostet ab ${prices[key]} €${suffix}. ` : '');
 export const priceText = (key?: PriceKey, suffix = '') => {
   const v = key ? prices[key] : null;
   return v ? `ab ${v} €${suffix}` : 'Festpreis nach Foto';

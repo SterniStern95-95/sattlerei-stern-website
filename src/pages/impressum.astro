@@ -7,16 +7,26 @@ const crumbs = [{ name: 'Start', path: '/' }, { name: 'Impressum', path: '/impre
   <section class="section">
     <div class="wrap prose">
       <h1>Impressum</h1>
+
       <h2>Angaben gemäß § 5 DDG</h2>
-      <p>{site.legalName}<br />Inhaber: {site.owner}<br />{site.street}<br />{site.zip} {site.city}</p>
+      <p>{site.legalName}<br />Inhaber: {site.owner}<br />{site.street}<br />{site.zip} {site.city}<br />Deutschland</p>
+
       <h2>Kontakt</h2>
-      <p>Telefon (mobil): <a href={site.phoneLink}>{site.phoneDisplay}</a><br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
-      <h2>Umsatzsteuer-Identifikationsnummer</h2>
+      <p>Telefon und WhatsApp: <a href={site.phoneLink}>{site.phoneDisplay}</a><br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+
+      <h2>Umsatzsteuer</h2>
       <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: {site.vatId}</p>
+
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p>{site.owner}<br />{site.street}<br />{site.zip} {site.city}</p>
+
       <h2>Verbraucherstreitbeilegung</h2>
-      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
-      <h2>Verantwortlich für den Inhalt</h2>
-      <p>{site.owner}, Anschrift wie oben.</p>
+      <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+      <h2>Nutzung der Inhalte</h2>
+      <p>Texte, Fotos und Gestaltung dieser Website dürfen ohne unsere vorherige Zustimmung nicht vervielfältigt oder an anderer Stelle verwendet werden.</p>
+
+      <p class="muted">Unsere <a href="/agb">Allgemeinen Geschäftsbedingungen</a> und die <a href="/datenschutz">Datenschutzerklärung</a> finden Sie auf eigenen Seiten.</p>
     </div>
   </section>
 </Base>
