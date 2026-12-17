@@ -1,2 +1,12 @@
 # Ohne www -> mit www (einheitliche Adresse für Google)
 https://sattlerei-stern.de/* https://www.sattlerei-stern.de/:splat 301!
+
+# Alte Adressen der Wix-Seite (Stand 12/2026) -> neue Seiten
+/seitenwange              /seitenwange-reparieren         301
+/dachhimmel               /dachhimmel-reparieren          301
+/stoff-alcantara          /sitzreparatur#stoff-alcantara  301
+/sitzpolster-erneuern     /sitzreparatur#sitzpolster      301
+/weitere-leistungen       /leistungen                     301
+/referenzen               /#referenzen-h                  301
+/für-autohäuser           /fuer-autohaeuser               301
+/f%C3%BCr-autoh%C3%A4user /fuer-autohaeuser               301

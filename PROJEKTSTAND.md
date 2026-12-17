@@ -58,7 +58,8 @@ Alle Firmendaten stehen in `src/data/site.ts`.
   - `www`: CNAME auf sattlerei-stern-website.netlify.app
   - In Netlify `www.sattlerei-stern.de` als Hauptdomain eintragen.
 - **Die MX- und TXT-Einträge für E-Mail (mail.lima-city.de) dürfen nicht verändert werden.**
-- Nach dem Umzug: Google Search Console einrichten, die Sitemap einreichen, alte Wix-URLs prüfen und bei Bedarf in `public/_redirects` umleiten.
+- Weiterleitungen für die alten Wix-Adressen stehen seit 17.12.2026 in `public/_redirects` (/seitenwange, /dachhimmel, /stoff-alcantara, /sitzpolster-erneuern, /weitere-leistungen, /referenzen, /für-autohäuser). Für /agb gibt es noch kein Ziel, weil die neue Seite keine AGB hat.
+- Nach dem Umzug: Google Search Console einrichten, die Sitemap einreichen und prüfen, ob Google noch weitere alte Wix-Adressen kennt.
 
 ## Fotos
 
@@ -72,6 +73,7 @@ Alle Firmendaten stehen in `src/data/site.ts`.
   - Zweite Runde (15.12.2026), 20 Fotos: Startseite (Vorher/Nachher oben, Karten Sitzheizung, Lenkrad, Sitze neu beziehen), Seitenwange (Vorher/Nachher und alle drei Schadensbilder), Ledersitz (Vorher/Nachher und alle vier Schadensbilder), Sitzheizung (Heizmatte, Schalter), Leistungen (Autositze, Lenkrad, Cockpit/Verkleidung, Autoteppich, Oldtimer). Die Seite „Sitzreparatur“ zeigt oben das Paar „beschädigter Sitz vorher/nachher“ (`sitz-vorher.jpg`, `sitz-nachher.jpg`). Der Inhaber hat bestätigt, dass der Schaden so aussah.
   - Fahrzeuge laut Inhaber: Startseite Vorher/Nachher und Ledersitz Vorher/Nachher Mercedes E-Klasse, Seitenwange Vorher/Nachher VW Golf 4, blaue Sitze Ford Mustang, Lenkrad VW Arteon, Cockpit VW Crafter, Teppich Honda-Youngtimer, Oldtimer Mercedes SL „Pagode“. Für das Sitz-Paar der Sitzreparatur-Seite ist kein Fahrzeug genannt.
 - Der Inhaber bringt Fotos vorher in Adobe auf das passende Format. Die Dateien tragen deshalb Adobe-Herkunftsangaben (Content Credentials).
+- Manche Fotos hat der Inhaber mit KI nachbearbeitet (Angabe vom 17.12.2026). Vereinbarte Linie: Licht, Farbe und Hintergrund dürfen verbessert werden, die reparierte Stelle nicht. Bei Vorher/Nachher muss das Nachher-Foto das echte Ergebnis zeigen.
 
 | Bildplatz | Format | Mindestgröße |
 |---|---|---|
