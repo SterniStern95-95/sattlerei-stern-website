@@ -34,6 +34,9 @@ import autoteppich from '../assets/fotos/autoteppich.jpg';
 import oldtimerInnenraum from '../assets/fotos/oldtimer-innenraum.jpg';
 import sitzVorher from '../assets/fotos/sitz-vorher.jpg';
 import sitzNachher from '../assets/fotos/sitz-nachher.jpg';
+import team from '../assets/fotos/team.jpg';
+import werkstattInnen from '../assets/fotos/werkstatt-innen.jpg';
+import werkstattAussen from '../assets/fotos/werkstatt-aussen.jpg';
 import dachhimmelVorher from '../assets/fotos/dachhimmel-vorher.jpg';
 import dachhimmelNachher from '../assets/fotos/dachhimmel-nachher.jpg';
 import dachhimmelSchaum from '../assets/fotos/dachhimmel-schaum.jpg';
@@ -57,7 +60,8 @@ export const fotos = {
   'start-neubezug': p('neu bezogene Sitze / Innenraum', autositzeNeuBezogen,
     'Neu bezogene Vordersitze in Blau und Schwarz in einem Ford Mustang'),
   'start-motorrad': p('Motorradsitzbank'),
-  'start-team': p('René Stern und Team in der Werkstatt'),
+  'start-team': p('René Stern und Team in der Werkstatt', team,
+    'Das Team der Sattlerei Stern an der Werkbank in der Werkstatt in Kaltenkirchen'),
 
   // Sitzreparatur
   'sitzreparatur-hero-vorher': p('beschädigter Sitz vorher', sitzVorher,
@@ -123,9 +127,12 @@ export const fotos = {
   'leistungen-moebel': p('neu gepolsterter Sessel oder Stuhl'),
 
   // Über uns, Kontakt
-  'ueber-team': p('René Stern und Team'),
-  'ueber-werkstatt': p('Werkstatt innen – Arbeitsplatz, Nähmaschine'),
-  'kontakt-werkstatt-aussen': p('Werkstatt von außen mit Einfahrt (hilft beim Finden)'),
+  'ueber-team': p('René Stern und Team', team,
+    'Das Team der Sattlerei Stern an der Werkbank in der Werkstatt in Kaltenkirchen'),
+  'ueber-werkstatt': p('Werkstatt innen – Arbeitsplatz, Nähmaschine', werkstattInnen,
+    'Werkstatt der Sattlerei Stern: Industrienähmaschinen, Zuschnitttisch und Regale mit Garnrollen und Lenkrädern'),
+  'kontakt-werkstatt-aussen': p('Werkstatt von außen mit Einfahrt (hilft beim Finden)', werkstattAussen,
+    'Werkstattgebäude der Sattlerei Stern von der Straße aus, mit gepflastertem Hof und Parkplätzen'),
 } satisfies Record<string, Slot>;
 
 export type SlotId = keyof typeof fotos;
