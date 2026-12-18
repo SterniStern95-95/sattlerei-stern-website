@@ -33,7 +33,7 @@ import symbolWangeVorher from '../assets/fotos/symbol-stoffsitz-wange-vorher.jpg
 import symbolWangeNachher from '../assets/fotos/symbol-stoffsitz-wange-nachher.jpg';
 
 export type Referenz = {
-  fahrzeug: string; // bei Symbolbildern leer lassen
+  fahrzeug: string; // leer lassen, wenn unbekannt oder bei Symbolbildern
   symbolbild?: boolean; // true = keine eigene Arbeit; wird als „Symbolbild“ gekennzeichnet, vor dem Livegang ersetzen
   leistung: string; // id aus src/data/pages.ts, z. B. 'seitenwange'
   titel: string;
@@ -42,7 +42,7 @@ export type Referenz = {
 };
 
 // Reihenfolge = Reihenfolge auf der Seite. Ein Paar, das oben auf einer Seite schon groß steht, blendet Refs dort aus.
-// FAHRZEUG FOLGT: Fahrzeuge beim Inhaber erfragt, vor dem Veröffentlichen eintragen.
+// fahrzeug: '' = Fahrzeug unbekannt (Inhaber weiß es nicht mehr); dann zeigt die Bildunterschrift nur den Titel.
 export const referenzen: Referenz[] = [
   { fahrzeug: 'Mercedes E-Klasse', leistung: 'seitenwange', titel: 'Risse in der Seitenwange, schwarzes Leder mit Ziernaht',
     vorher: eKlasseWangeVorher, nachher: eKlasseWangeNachher },
@@ -50,13 +50,13 @@ export const referenzen: Referenz[] = [
     vorher: golfWangeVorher, nachher: golfWangeNachher },
   { fahrzeug: 'Mercedes E-Klasse', leistung: 'seitenwange', titel: 'Riss in der Seitenwange, helles Leder',
     vorher: eKlasseHellVorher, nachher: eKlasseHellNachher },
-  { fahrzeug: 'Fahrzeug folgt', leistung: 'ledersitz', titel: 'Aufgebrochene Sitzfläche, schwarzes Leder',
+  { fahrzeug: '', leistung: 'ledersitz', titel: 'Aufgebrochene Sitzfläche, schwarzes Leder',
     vorher: sitzflaecheVorher, nachher: sitzflaecheNachher },
   { fahrzeug: 'Youngtimer', leistung: 'dachhimmel', titel: 'Dachhimmel mit Schiebedach neu bezogen',
     vorher: youngtimerHimmelVorher, nachher: youngtimerHimmelNachher },
-  { fahrzeug: 'Fahrzeug folgt', leistung: 'dachhimmel', titel: 'Dachhimmel neu bezogen',
+  { fahrzeug: '', leistung: 'dachhimmel', titel: 'Dachhimmel neu bezogen',
     vorher: refDachhimmelVorher, nachher: refDachhimmelNachher },
-  { fahrzeug: 'Fahrzeug folgt', leistung: 'stoff', titel: 'Loch im Stoffsitz repariert',
+  { fahrzeug: '', leistung: 'stoff', titel: 'Loch im Stoffsitz repariert',
     vorher: refStoffsitzVorher, nachher: refStoffsitzNachher },
   // Symbolbilder: werden zeitnah durch echte Fotos ersetzt.
   { fahrzeug: '', symbolbild: true, leistung: 'lenkrad', titel: 'Lenkrad neu bezogen',

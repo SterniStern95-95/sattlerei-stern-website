@@ -23,8 +23,8 @@ const empty = { src: null, hint: '' };
           ? items.map((r) => (
               <figure class="ref">
                 <BeforeAfter vorher={{ src: r.vorher, hint: '', symbolbild: r.symbolbild }} nachher={{ src: r.nachher, hint: '', symbolbild: r.symbolbild }}
-                  alt={`${r.symbolbild ? 'Symbolbild' : r.fahrzeug}: ${r.titel}`} />
-                <figcaption><strong>{r.symbolbild ? 'Symbolbild' : r.fahrzeug}</strong> – {r.titel}</figcaption>
+                  alt={[r.symbolbild ? 'Symbolbild' : r.fahrzeug, r.titel].filter(Boolean).join(': ')} />
+                <figcaption>{(r.symbolbild || r.fahrzeug) && <><strong>{r.symbolbild ? 'Symbolbild' : r.fahrzeug}</strong> – </>}{r.titel}</figcaption>
               </figure>
             ))
           : examples.map((e) => (

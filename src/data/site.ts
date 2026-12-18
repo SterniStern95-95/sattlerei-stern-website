@@ -40,7 +40,7 @@ export const site = {
   area: ['Hamburg', 'Norderstedt', 'Henstedt-Ulzburg', 'Quickborn', 'Bad Bramstedt', 'Bad Segeberg', 'Neumünster', 'Elmshorn'],
   /** Graue Platzhalter für noch fehlende Fotos anzeigen (Bildplätze: src/data/fotos.ts).
    *  Vor dem Livegang: Fotos ergänzen ODER auf false setzen – dann verschwinden leere Bildplätze. */
-  showPhotoPlaceholders: true,
+  showPhotoPlaceholders: false, // Livegang 18.12.2026: leere Bildplätze ausblenden
   /** Rechtstexte anwaltlich bzw. per Generator geprüft? Solange false, zeigt die Datenschutzseite einen Prüfhinweis. */
   legalReviewed: true, // Datenschutz vom Inhaber am 17.12.2026 freigegeben
 };

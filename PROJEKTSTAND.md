@@ -90,8 +90,8 @@ Alle Firmendaten stehen in `src/data/site.ts`.
 **Vom Inhaber zu liefern oder zu bestätigen:**
 - weitere Fotos, am besten paarweise vorher/nachher, jeweils mit Fahrzeug und Arbeit
 - Google-Bewertung (Note und Anzahl), Link zum Bewertungen-Schreiben, Maps-Link, Koordinaten
-- Fahrzeuge für drei Vorher/Nachher-Paare (Sitzfläche Leder, Dachhimmel, Loch im Stoffsitz)
-- Sind die Ab-Preise Bruttopreise (inkl. MwSt.)? Gegenüber Verbrauchern Pflicht, die AGB gehen davon aus.
+- Fahrzeuge für drei Vorher/Nachher-Paare (Sitzfläche Leder, Dachhimmel, Loch im Stoffsitz) sind unbekannt; die Bildunterschrift zeigt dort nur den Titel.
+- Ab-Preise sind Bruttopreise (inkl. MwSt.), bestätigt am 18.12.2026.
 - Erledigt am 17.12.2026: Versprechen und Fachaussagen bestätigt (Details in `README.md`), Airbag-Aussagen entfernt, Datenschutzerklärung vom Inhaber freigegeben, Impressum überarbeitet, AGB neu unter `/agb`. Alle Rechtstexte ohne anwaltliche Prüfung.
 - Widerrufsrecht: Kommt ein Auftrag mit einem Privatkunden nur per Telefon, WhatsApp oder E-Mail zustande oder bei der Abholung des Fahrzeugs, muss der Kunde die Widerrufsbelehrung vorher in Textform bekommen (z. B. Link zu `/agb` per WhatsApp) und dem Arbeitsbeginn vor Ablauf der 14 Tage ausdrücklich zustimmen.
 - Datenschutz: Die Übermittlung an Netlify stützt sich auf das EU-U.S. Data Privacy Framework. Fällt dieses weg, muss der Abschnitt Hosting angepasst werden.
