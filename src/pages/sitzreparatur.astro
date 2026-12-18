@@ -5,7 +5,7 @@ import Blocks from '../components/Blocks.astro';
 import Icon from '../components/Icon.astro';
 import Refs from '../components/Refs.astro';
 import { fotos } from '../data/fotos';
-import { site, priceText } from '../data/site';
+import { site, priceText, preisSatz } from '../data/site';
 import { services } from '../data/pages';
 import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
 
@@ -30,6 +30,14 @@ const faqs: Faq[] = [
     a: 'Leder (auch Nappa und perforiert), Kunstleder, Stoff und Alcantara – und den Schaumstoff darunter.' },
   { q: 'Reparieren Sie auch Sportsitze?',
     a: 'Ja. Gerade Sportsitze mit hohen Seitenwangen verschleißen an der Einstiegsseite schnell. Wir arbeiten die Wange samt Polster neu auf.' },
+  { q: 'Wie lange dauert eine Sitzreparatur?',
+    a: 'In der Regel rund zwei Stunden. In der Zeit können Sie bei uns im Warteraum warten.' },
+  { q: 'Was kostet eine Sitzreparatur?',
+    a: `${preisSatz('sitzreparatur', 'Eine Sitzreparatur')}Der genaue Preis hängt vom Schaden, vom Material und vom Aufbau des Sitzes ab. Schicken Sie uns ein Foto – Sie bekommen einen Festpreis, bevor wir anfangen.` },
+  { q: 'Sieht man hinterher, dass repariert wurde?',
+    a: 'Bei Stoff, Alcantara und neuerem Leder ist das neue Teil meist kaum vom Rest zu unterscheiden. Bei älterem Leder, das nachgedunkelt oder verblichen ist, kann ein Farbunterschied bleiben – das sagen wir Ihnen vorher ehrlich.' },
+  { q: 'Mein Auto ist geleast – lohnt sich die Reparatur vor der Rückgabe?',
+    a: 'Häufig ja: Schäden am Sitz werden bei der Rückgabe in Rechnung gestellt, und eine fachgerechte Teilreparatur ist in vielen Fällen günstiger. Ob die Stelle später auffällt, hängt vor allem vom Zustand des übrigen Bezugs ab – das sagen wir Ihnen vorher ehrlich.' },
 ];
 ---
 <Base {title} {description} {crumbs} {waText}
@@ -67,7 +75,7 @@ const faqs: Faq[] = [
   </section>
 
   <Blocks kind="steps" title="So läuft eine Sitzreparatur ab" items={steps} soft />
-  <Refs title="Vorher / Nachher: Sitzreparaturen" leistung={['seitenwange', 'ledersitz', 'stoff', 'polster']} examples={['Seitenwange Fahrersitz, Leder', 'Brandloch im Stoffsitz', 'Sitzpolster neu aufgebaut']} />
+  <Refs title="Vorher / Nachher: Sitzreparaturen" leistung={['seitenwange', 'ledersitz', 'stoff', 'polster']} ohne={fotos['sitzreparatur-hero-vorher'].src} examples={['Seitenwange Fahrersitz, Leder', 'Brandloch im Stoffsitz', 'Sitzpolster neu aufgebaut']} />
   <Blocks kind="faq" title="Häufige Fragen zur Sitzreparatur" items={faqs} soft />
   <Blocks kind="related" title="Weitere Leistungen rund um den Sitz" ids={['sitzheizung', 'neubezug', 'camper', 'oldtimer']} />
   <Blocks kind="cta" title="Schaden am Autositz?" text={`Foto schicken, Festpreis bekommen. Werkstatt in ${site.city} an der A7.`} {waText} />

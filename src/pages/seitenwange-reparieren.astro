@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import InfoCard from '../components/InfoCard.astro';
 import Refs from '../components/Refs.astro';
 import { fotos } from '../data/fotos';
-import { site, priceText } from '../data/site';
+import { site, priceText, preisSatz } from '../data/site';
 import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
 
 const path = '/seitenwange-reparieren';
@@ -25,13 +25,15 @@ const steps = [
 
 const faqs: Faq[] = [
   { q: 'Wie lange dauert die Reparatur einer Seitenwange?',
-    a: 'Das hängt vom Sitz und vom Material ab. Die genaue Dauer nennen wir Ihnen zusammen mit dem Festpreis. Damit Material und Zeit bereitstehen, vereinbaren wir vorher einen Termin.' },
+    a: 'In der Regel rund zwei Stunden. In der Zeit können Sie bei uns im Warteraum warten. Damit Material und Zeit bereitstehen, vereinbaren wir vorher einen Termin.' },
   { q: 'Sieht man hinterher, dass repariert wurde?',
     a: 'Bei Stoff, Alcantara und neuerem Leder ist das neue Teil meist kaum vom Rest zu unterscheiden. Bei älterem Leder, das nachgedunkelt oder verblichen ist, kann ein Farbunterschied bleiben – das sagen wir Ihnen vorher ehrlich und zeigen Ihnen die Materialprobe.' },
-  { q: 'Mein Sitz hat Seitenairbag und Sitzheizung – geht das trotzdem?',
-    a: 'Ja. Heizmatten und Sensoren bleiben erhalten. Beim Seitenairbag in der Rückenlehne ist entscheidend, dass die vorgesehene Aufreißnaht unverändert bleibt; daran arbeiten wir nicht mit eigenen Nahtbildern.' },
+  { q: 'Mein Sitz hat eine Sitzheizung – geht das trotzdem?',
+    a: 'Ja. Heizmatten und Sensoren bleiben erhalten.' },
   { q: 'Lohnt sich die Reparatur vor der Leasingrückgabe?',
-    a: 'Häufig ja: Schäden am Sitz werden bei der Rückgabe in Rechnung gestellt. Eine fachgerechte Teilreparatur ist in vielen Fällen günstiger. Schicken Sie uns ein Foto, dann können Sie vergleichen.' },
+    a: 'Häufig ja: Schäden am Sitz werden bei der Rückgabe in Rechnung gestellt. Eine fachgerechte Teilreparatur ist in vielen Fällen günstiger. Ob die Stelle später auffällt, hängt vor allem vom Zustand des übrigen Bezugs ab – das sagen wir Ihnen vorher ehrlich. Schicken Sie uns ein Foto, dann können Sie vergleichen.' },
+  { q: 'Was kostet die Reparatur einer Seitenwange?',
+    a: `${preisSatz('seitenwange', 'Die Reparatur einer Seitenwange')}Der genaue Preis hängt vom Material, von der Größe des Schadens und vom Polster darunter ab. Schicken Sie uns ein Foto – Sie bekommen einen Festpreis, bevor wir anfangen.` },
   { q: 'Wie beuge ich neuen Schäden an der Wange vor?',
     a: 'Beim Einsteigen möglichst nicht über die Wange rutschen, Leder regelmäßig reinigen und pflegen, damit es nicht austrocknet, und Nieten oder Werkzeug in Gesäßtaschen vermeiden – sie scheuern die Wange besonders schnell durch.' },
 ];
@@ -100,7 +102,7 @@ const faqs: Faq[] = [
     </div>
   </section>
 
-  <Refs title="Referenzen: Seitenwangen" leistung={['seitenwange']} examples={['Seitenwange Fahrersitz, Leder', 'Seitenwange Sportsitz, Stoff/Alcantara', 'Seitenwange Fahrersitz, Kunstleder']} soft />
+  <Refs title="Referenzen: Seitenwangen" leistung={['seitenwange']} ohne={fotos['seitenwange-hero-vorher'].src} examples={['Seitenwange Fahrersitz, Leder', 'Seitenwange Sportsitz, Stoff/Alcantara', 'Seitenwange Fahrersitz, Kunstleder']} soft />
   <Blocks kind="faq" title="Häufige Fragen zur Seitenwange" items={faqs} />
   <Blocks kind="related" title="Weitere Sitzreparaturen" ids={['ledersitz', 'polster', 'stoff', 'sitzheizung']} soft />
   <Blocks kind="cta" title="Ihre Seitenwange ist kaputt?" text={`Foto schicken, Festpreis bekommen. Werkstatt in ${site.city} an der A7 – ${site.hoursShort}.`} {waText} />

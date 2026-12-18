@@ -51,7 +51,7 @@ import dachhimmelSchaum from '../assets/fotos/dachhimmel-schaum.jpg';
 /** hint = was aufs Foto gehört; alt = Bildbeschreibung für Google und Screenreader (sobald ein Foto da ist) */
 export type Slot = { src: ImageMetadata | null; hint: string; alt?: string; symbolbild?: boolean };
 const p = (hint: string, src: ImageMetadata | null = null, alt?: string): Slot => ({ src, hint, alt });
-/** Symbolbild: kein Foto einer eigenen Arbeit. Wird auf dem Bild als „Symbolbild“ gekennzeichnet. Vor dem Livegang durch echte Fotos ersetzen. */
+/** Symbolbild: kein Foto einer eigenen Arbeit. Wird auf dem Bild als „Symbolbild“ gekennzeichnet. Derzeit ungenutzt (Stand 17.12.2026). */
 const sym = (hint: string, src: ImageMetadata, alt: string): Slot => ({ src, hint, alt: `Symbolbild: ${alt}`, symbolbild: true });
 
 export const fotos = {
@@ -70,7 +70,7 @@ export const fotos = {
     'Neu bezogenes Lenkrad in Alcantara mit blauer Markierung oben in einem BMW'),
   'start-neubezug': p('neu bezogene Sitze / Innenraum', autositzeNeuBezogen,
     'Neu bezogene Vordersitze in Blau und Schwarz in einem Ford Mustang'),
-  'start-motorrad': sym('Motorradsitzbank', symbolMotorradQuer,
+  'start-motorrad': p('Motorradsitzbank', symbolMotorradQuer,
     'Motorradsitzbank in Schwarz mit Wabensteppung und heller Ziernaht'),
   'start-team': p('René Stern und Team in der Werkstatt', team,
     'Das Team der Sattlerei Stern an der Werkbank in der Werkstatt in Kaltenkirchen'),
@@ -134,11 +134,11 @@ export const fotos = {
     'Camper-Innenraum eines VW Crafter mit neu bezogenen beigen Ledersitzen mit Steppmuster und passend bezogenem Lenkrad'),
   'leistungen-oldtimer': p('Oldtimer-Innenraum', oldtimerInnenraum,
     'Innenraum eines Mercedes-Benz SL „Pagode“ mit rotem Leder an Sitzen, Armaturenbrett und Türen'),
-  'leistungen-motorradsitz': sym('neu bezogene Motorradsitzbank', symbolMotorrad,
+  'leistungen-motorradsitz': p('neu bezogene Motorradsitzbank', symbolMotorrad,
     'Motorradsitzbank in Schwarz mit Wabensteppung und heller Ziernaht'),
-  'leistungen-bootspolster': sym('Bootspolster an Bord', symbolBoot,
+  'leistungen-bootspolster': p('Bootspolster an Bord', symbolBoot,
     'Bootspolster in Weiß und Blau mit Rautensteppung an Deck eines Motorboots'),
-  'leistungen-moebel': sym('neu gepolsterter Sessel oder Stuhl', symbolSessel,
+  'leistungen-moebel': p('neu gepolsterter Sessel oder Stuhl', symbolSessel,
     'zwei Sessel mit Holzarmlehnen, gepolstert mit gemustertem Stoff'),
 
   // Über uns, Kontakt
