@@ -95,8 +95,13 @@ Reihenfolge nach Wirkung. Jeder Step wird einzeln umgesetzt, als Pull Request vo
    - Technik: Dauer und Hol-/Bringservice zentral in `src/data/site.ts` (`dauer`, `holBring`); Ab-Preis inkl. MwSt. im strukturierten Datenformat (`serviceSchema`); `llms.txt` mit Preisen und Dauer; neue Bausteine `Facts.astro` und `FotoCheck.astro`.
    - Geprüft: `astro check` und Build fehlerfrei, Links und Anker, eine H1, Titel ≤ 60 und Beschreibung ≤ 155 Zeichen, axe (WCAG 2 AA) ohne Verstöße, Desktop und Handy ohne Überlauf, keine Konsolenfehler.
    - Bei Kunden-Aussagen nur Bestätigtes: Dauer, Warteraum, Hol- und Bringservice ohne Ersatzwagen, Kunden aus rund 50 km, alle Marken. Orte werden nur als Erreichbarkeit genannt, nicht als Herkunft von Kunden.
-3. **Nächster Step – Eigene Leistungsseiten:** zuerst Lenkrad (Pull Request #10 liegt fertig vor), dann Autositze neu beziehen, Oldtimer, Camper. Motorrad, Boot und Möbel erst mit echten Fotos.
-4. **FAQ ausbauen:** Ziel 6–8 echte Kundenfragen pro Hauptseite. Für Startseite und Kernseiten erledigt, für die übrigen Seiten zusammen mit Step 3.
+3. **Umgesetzt, wartet auf Freigabe – Eigene Leistungsseiten** (19.12.2026, Pull Request #13, baut auf #12 auf und enthält #10):
+   - Neue Seiten `/autositze-neu-beziehen`, `/camper-sitze`, `/oldtimer-innenausstattung`; `/lenkrad-neu-beziehen` aus PR #10 auf den Stand der Kernseiten gebracht. Je 1.050–1.170 Wörter, „Auf einen Blick“, Festpreis-Kasten, Region, 7 FAQ, Service-Schema.
+   - `src/data/pages.ts`: Neubezug, Lenkrad, Camper und Oldtimer zeigen auf die neuen Seiten (Menü, Footer, Karten, Sitemap, llms.txt). Die Abschnitte auf `/leistungen` sind kurze Teaser mit Link; ihre Anker bleiben erreichbar.
+   - Ratgeber-Artikel verlinkt jetzt direkt auf `/autositze-neu-beziehen`.
+   - Vom Inhaber zu bestätigen: Bei größeren Oldtimer-Arbeiten wird eine Besichtigung angeboten (so auf der Seite formuliert).
+   - Motorrad, Boot und Möbel bekommen erst mit echten Fotos eigene Seiten.
+4. **Nächster Step – FAQ und Inhalte der übrigen Seiten:** Ziel 6–8 echte Kundenfragen pro Hauptseite. Erledigt für Startseite, Kernseiten und die neuen Leistungsseiten. Offen: Für Autohäuser (4 Fragen, 341 Wörter), Leistungen-Übersicht, Über uns und Kontakt (keine Fragen).
 5. **Ratgeber:** 1–2 Artikel im Monat aus eigener Erfahrung, z. B. „Dachhimmel hängt durch: warum Kleben selten hält“, „Leasingrückgabe: Sitzschäden vorher reparieren“, „Lenkrad abgegriffen: neu beziehen statt tauschen“, Fallbeispiele je Fahrzeug. Ab drei Artikeln den Ratgeber ins Hauptmenü holen.
 6. **Außerhalb der Website:** Google-Bewertungen (Note, Anzahl und Bewertungslink in `site.ts` eintragen), Einträge in Branchenverzeichnissen mit identischen Firmendaten. Öffnungszeiten im Google-Profil prüfen: Laut Google-Ads-Bericht vom 19.12.2026 steht dort Mo–Fr 10–18 Uhr, auf der Website Mo–Fr 8–16 Uhr.
 

@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Facts from '../components/Facts.astro';
+import FotoCheck from '../components/FotoCheck.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import { fotos } from '../data/fotos';
+import { site } from '../data/site';
+import { svc } from '../data/pages';
+import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
+
+// Eigene Leistungsseite (SEO-Step 3). Fakten: Leistungen-Seite (Sitze, Himmel, Teppich, Verkleidungen;
+// originalgetreu oder mit dezenten modernen Akzenten; Beratung zu Material und Nahtbild), Fotos des Inhabers
+// (Mercedes-Benz SL „Pagode“, Honda-Youngtimer, Youngtimer-Dachhimmel). Kein Ab-Preis hinterlegt.
+const path = '/oldtimer-innenausstattung';
+const url = abs(path);
+const title = 'Oldtimer-Innenausstattung erneuern | Sattlerei Stern';
+const description = 'Sitze, Himmel, Teppich und Verkleidungen für Oldtimer und Youngtimer – originalgetreu oder mit eigenen Akzenten. Sattlerei in Kaltenkirchen bei Hamburg.';
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Leistungen', path: '/leistungen' }, { name: 'Oldtimer', path }];
+const waText = 'Hallo Sattlerei Stern, es geht um die Innenausstattung meines Oldtimers. Fahrzeug und Baujahr: ';
+
+const facts = [
+  { k: 'Umfang', v: 'Sitze, Dachhimmel, Teppich und Verkleidungen' },
+  { k: 'Stil', v: 'Originalgetreu oder mit dezenten modernen Akzenten' },
+  { k: 'Beratung', v: 'Zu Material, Farbe und Nahtbild, bevor wir anfangen' },
+  { k: 'Fahrzeuge', v: 'Oldtimer und Youngtimer aller Marken' },
+  { k: 'Preis', v: 'Festpreis nach Fotos, bei größeren Arbeiten nach Besichtigung' },
+  { k: 'Termin', v: `Nach Absprache, ${site.hoursShort}` },
+];
+
+const steps = [
+  { t: 'Fotos & Fahrzeug', d: 'Schicken Sie Fotos vom Innenraum und nennen Sie Modell und Baujahr. Bei größeren Arbeiten sprechen wir mit Ihnen ab, ob wir uns das Fahrzeug vorher bei uns ansehen.' },
+  { t: 'Beratung & Festpreis', d: 'Wir klären, was erneuert werden soll und welches Material und Nahtbild passt. Sie bekommen einen Festpreis und einen Zeitplan.' },
+  { t: 'Ausbau & Fertigung', d: 'Die Teile werden behutsam ausgebaut. Die alten Bezüge dienen als Vorlage für die neuen, das Polster wird geprüft.' },
+  { t: 'Einbau & Übergabe', d: 'Alles wird wieder eingebaut und geprüft. Sie bekommen Ihr Fahrzeug mit stimmigem Innenraum zurück.' },
+];
+
+const faqs: Faq[] = [
+  { q: 'Bekommen Sie Material, das zum Original passt?',
+    a: 'Wir suchen Material, das in Art, Farbe und Struktur möglichst nah am Original liegt. Manche Originalstoffe gibt es nicht mehr. Dann zeigen wir Ihnen die bestmögliche Entsprechung, bevor wir anfangen.' },
+  { q: 'Muss es originalgetreu sein?',
+    a: 'Nein. Manche Besitzer möchten den Originalzustand, andere setzen bewusst eigene Akzente, etwa eine andere Nahtfarbe oder ein moderneres Material. Beides ist möglich – wir beraten Sie zu Material und Nahtbild.' },
+  { q: 'Was kostet eine neue Innenausstattung für einen Oldtimer?',
+    a: 'Das hängt stark vom Umfang ab – vom einzelnen Sitz bis zum kompletten Innenraum – und vom Material. Nach Fotos oder einer Besichtigung bekommen Sie einen Festpreis, bevor wir anfangen.' },
+  { q: 'Wie lange dauert das?',
+    a: 'Das hängt vom Umfang ab und davon, wie schnell das passende Material verfügbar ist. Einen Zeitplan nennen wir Ihnen zusammen mit dem Festpreis.' },
+  { q: 'Kann ich auch nur einzelne Teile erneuern lassen?',
+    a: 'Ja, zum Beispiel nur die Vordersitze, den Himmel oder den Teppich. Wir achten dann darauf, dass das Neue zum Rest des Innenraums passt.' },
+  { q: 'Machen Sie auch Youngtimer?',
+    a: 'Ja. Bei Fahrzeugen aus den 80er- und 90er-Jahren sind ein hängender Dachhimmel, durchgescheuerte Sitzwangen und verschlissene Teppiche typische Arbeiten.' },
+  { q: 'Mein Oldtimer hat ein H-Kennzeichen – was muss ich beachten?',
+    a: 'Für das H-Kennzeichen muss das Fahrzeug weitgehend dem Originalzustand entsprechen, Änderungen müssen zeitgenössisch sein. Wenn Sie vom Original abweichen möchten, klären Sie das am besten vorher mit Ihrem Prüfer. Wir sagen Ihnen gern, welche Materialien dem Original nahekommen.' },
+];
+---
+<Base {title} {description} {crumbs} {waText}
+  schema={[serviceSchema(url, 'Oldtimer-Innenausstattung', description, 'Fahrzeuginnenausstattung'), faqSchema(faqs, url)]}>
+  <PageHero h1="Oldtimer-Innenausstattung: Sitze, Himmel, Teppich" {crumbs} {waText}
+    photo={{ single: fotos['leistungen-oldtimer'], alt: 'Oldtimer-Innenraum mit rotem Leder' }}
+    chips={['Oldtimer', 'Youngtimer', 'Originalgetreu', 'Individuell']}>
+    <p>Bei einem Oldtimer zählt das stimmige Gesamtbild. Ein eingerissener Sitz, ein fleckiger Himmel oder ein verblichener Teppich stören genau dieses Bild.</p>
+    <p>Wir erneuern Sitze, Dachhimmel, Teppiche und Verkleidungen – möglichst originalgetreu oder, wenn Sie möchten, mit dezenten modernen Akzenten.</p>
+  </PageHero>
+
+  <Facts title="Oldtimer-Innenausstattung auf einen Blick" items={facts} />
+
+  <section class="section soft" aria-labelledby="h-stil">
+    <div class="wrap prose">
+      <h2 id="h-stil">Originalgetreu oder mit eigener Handschrift</h2>
+      <p>Die erste Frage bei jedem Oldtimer ist, wohin die Reise gehen soll. Manche Besitzer möchten den Innenraum so, wie er das Werk verlassen hat: gleiches Material, gleiche Farbe, gleiches Nahtbild. Andere wollen den Charakter des Fahrzeugs erhalten, aber eigene Akzente setzen, zum Beispiel mit einer anderen Nahtfarbe oder einem strapazierfähigeren Material für ein Auto, das regelmäßig gefahren wird.</p>
+      <p>Beides hat seine Berechtigung. Wir beraten Sie zu Material und Nahtbild und zeigen Ihnen vorher, wie das Ergebnis aussehen wird. Das Foto oben zeigt den Innenraum eines Mercedes-Benz SL „Pagode“ mit rotem Leder an Sitzen, Armaturenbrett und Türen aus unserer Werkstatt.</p>
+      <h3>Worauf es bei der Arbeit an Oldtimern ankommt</h3>
+      <ul>
+        <li><strong>Material der Zeit:</strong> Leder, Kunstleder oder Stoffe mit typischen Mustern – je nach Baujahr und Modell sah das Original sehr unterschiedlich aus.</li>
+        <li><strong>Nahtbild:</strong> Längssteppung, Keder und Ziernähte prägen das Gesicht eines alten Sitzes. Wir übernehmen sie vom Original.</li>
+        <li><strong>Sorgfalt beim Ausbau:</strong> Alte Teile sind oft empfindlich, und Ersatz ist schwer zu bekommen. Deshalb gehen wir beim Ausbau behutsam vor und nutzen die alten Bezüge als Vorlage.</li>
+        <li><strong>Das Ganze im Blick:</strong> Sitze, Himmel, Teppich und Verkleidungen sollen am Ende zusammenpassen, auch wenn nicht alles neu gemacht wird.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-umfang">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-umfang">Was wir im Oldtimer erneuern</h2>
+        <p class="lead">Vom einzelnen Teil bis zum kompletten Innenraum.</p>
+      </div>
+      <div class="grid-cards">
+        <a class="card" href={svc('neubezug').href}><span class="card-icon"><Icon name="seat" /></span><h3>Sitze</h3><p>Neue Bezüge nach dem Vorbild des Originals, das Polster wird geprüft und bei Bedarf neu aufgebaut.</p><span class="card-foot"><span>Sitze neu beziehen</span><Icon name="arrow" /></span></a>
+        <a class="card" href={svc('dachhimmel').href}><span class="card-icon"><Icon name="roof" /></span><h3>Dachhimmel</h3><p>Ein hängender oder fleckiger Himmel wird neu bezogen, auch mit Schiebedach.</p><span class="card-foot"><span>Zum Dachhimmel</span><Icon name="arrow" /></span></a>
+        <a class="card" href={svc('teppich').href}><span class="card-icon"><Icon name="needle" /></span><h3>Teppich</h3><p>Neuer Fahrzeugteppich nach der Form des alten, mit sauber eingefassten Kanten.</p><span class="card-foot"><span>Zum Autoteppich</span><Icon name="arrow" /></span></a>
+        <a class="card" href={svc('verkleidung').href}><span class="card-icon"><Icon name="car" /></span><h3>Verkleidungen</h3><p>Türverkleidungen, Armlehnen und Armaturenbrett, passend zu den Sitzen.</p><span class="card-foot"><span>Zu den Verkleidungen</span><Icon name="arrow" /></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="h-youngtimer">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 id="h-youngtimer">Auch für Youngtimer</h2>
+        <p>Fahrzeuge aus den 80er- und 90er-Jahren haben ihre eigenen Schwachstellen. Der Schaumstoff hinter dem Dachhimmel zerfällt, sodass der Stoff durchhängt. Die Seitenwangen der Fahrersitze sind nach Jahrzehnten Ein- und Aussteigen durchgescheuert, und der Teppich im Fahrerfußraum ist durchgetreten.</p>
+        <p>Das Foto zeigt einen neuen Teppich im Fahrerfußraum eines Honda-Youngtimers. Auch einen Dachhimmel mit Schiebedach haben wir in einem Youngtimer neu bezogen; das Vorher-Nachher-Foto finden Sie auf der Seite <a href={svc('dachhimmel').href}>Dachhimmel reparieren</a>.</p>
+        <h3>H-Kennzeichen</h3>
+        <p>Ein Fahrzeug mit H-Kennzeichen soll weitgehend so aussehen wie zu seiner Bauzeit; Umbauten sind nur erlaubt, wenn sie damals üblich waren. Wenn Sie bei der Innenausstattung vom Original abweichen möchten, sprechen Sie das am besten vorher mit Ihrem Prüfer ab. Wir sagen Ihnen gern, welche Materialien dem Original nahekommen.</p>
+      </div>
+      <Photo foto={fotos['leistungen-autoteppich']} alt="Neuer Teppich im Fahrerfußraum eines Youngtimers" ratio="4 / 3" sizes="(max-width: 900px) 100vw, 440px" caption="Neuer Teppich im Fahrerfußraum eines Honda-Youngtimers" />
+    </div>
+  </section>
+
+  <Blocks kind="steps" title="So arbeiten wir an Ihrem Oldtimer" items={steps} />
+
+  <section class="section soft" aria-labelledby="h-preis">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 id="h-preis">Was kostet eine neue Innenausstattung?</h2>
+        <p>Bei Oldtimern ist jedes Projekt anders. Deshalb nennen wir den Preis erst, wenn wir Fotos gesehen oder das Fahrzeug bei uns angeschaut haben – dann aber als Festpreis, bevor wir anfangen. Er hängt vor allem ab vom</p>
+        <ul>
+          <li><strong>Umfang</strong>: einzelne Sitze, Himmel, Teppich oder der ganze Innenraum,</li>
+          <li><strong>Material</strong>, besonders wenn ein seltener Stoff oder ein bestimmtes Leder gesucht wird,</li>
+          <li><strong>Nahtbild</strong>, zum Beispiel aufwendige Steppungen,</li>
+          <li><strong>Zustand der Polster</strong> unter den Bezügen.</li>
+        </ul>
+        <p>Größere Arbeiten an Oldtimern planen wir mit etwas Vorlauf. Melden Sie sich am besten früh, wenn Sie Ihr Fahrzeug zu einem bestimmten Termin fertig haben möchten, etwa zum Saisonstart.</p>
+      </div>
+      <FotoCheck {waText}
+        items={['Fotos vom ganzen Innenraum und von den Schäden', 'Modell und Baujahr', 'Was erneuert werden soll', 'Originalgetreu oder mit eigenen Akzenten']}
+        note="Über das Formular können Sie bis zu fünf Fotos auf einmal schicken." />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-region">
+    <div class="wrap prose">
+      <h2 id="h-region">Oldtimer-Sattlerei in Kaltenkirchen bei Hamburg</h2>
+      <p>Unsere Werkstatt liegt in der {site.street} in {site.city}, an der A7 zwischen Hamburg und Neumünster. Aus Hamburg, Norderstedt, Elmshorn oder Bad Segeberg ist sie gut zu erreichen. Wir arbeiten seit {site.founded} als Autosattlerei für Fahrzeuge aller Marken und Baujahre.</p>
+      <p>Für eine Besichtigung oder Beratung am Fahrzeug vereinbaren Sie am besten vorher einen Termin, damit wir uns Zeit für Sie nehmen können.</p>
+    </div>
+  </section>
+
+  <Blocks kind="faq" title="Häufige Fragen zur Oldtimer-Innenausstattung" items={faqs} soft />
+  <Blocks kind="related" title="Weitere Leistungen für Ihren Oldtimer" ids={['dachhimmel', 'teppich', 'verkleidung', 'neubezug']} />
+  <Blocks kind="cta" title="Oldtimer-Innenraum erneuern?" text={`Schicken Sie uns Fotos – wir beraten Sie und nennen einen Festpreis. Werkstatt in ${site.city} – ${site.hoursShort}.`} {waText} />
+</Base>
+
+<style>
+  .two-col { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .two-col > :global(.fcheck) { position: sticky; top: 100px; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .two-col > :global(.fcheck) { position: static; } }
+</style>

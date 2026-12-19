@@ -34,7 +34,7 @@ Für das neue Teil suchen wir ein Material, das in Art, Farbe, Oberfläche und S
 
 Ein kompletter Neubezug ist sinnvoll, wenn der Bezug an mehreren Stellen verschlissen ist: Mehrere Felder sind brüchig, oder das Leder ist insgesamt ausgetrocknet. Dann bekommt der Sitz ein einheitliches, neues Gesamtbild.
 
-Dazu kommt: Bei einem Neubezug wählen Sie Material, Farbe, Nahtfarbe und Steppung selbst. Auf Wunsch lassen sich Materialien kombinieren, etwa Wangen in Leder und Mittelbahnen in Alcantara. Mehr dazu unter [Autositze neu beziehen](/leistungen#autositze-neu-beziehen).
+Dazu kommt: Bei einem Neubezug wählen Sie Material, Farbe, Nahtfarbe und Steppung selbst. Auf Wunsch lassen sich Materialien kombinieren, etwa Wangen in Leder und Mittelbahnen in Alcantara. Mehr dazu unter [Autositze neu beziehen](/autositze-neu-beziehen).
 
 ## Was den Preis bestimmt
 

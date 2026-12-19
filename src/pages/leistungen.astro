@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import { fotos, type SlotId } from '../data/fotos';
 import { site, waLink } from '../data/site';
-import { services } from '../data/pages';
+import { services, svc } from '../data/pages';
 import { abs } from '../lib/schema';
 
 const path = '/leistungen';
@@ -16,12 +16,12 @@ const description = 'Sitzreparatur, Dachhimmel, Sitzheizung, Sitze & Lenkrad neu
 const crumbs = [{ name: 'Start', path: '/' }, { name: 'Leistungen', path }];
 
 const sections = [
-  { id: 'autositze-neu-beziehen', h: 'Autositze neu beziehen', icon: 'needle' as const,
-    p: 'Wenn der Bezug an mehreren Stellen verschlissen ist – oder Sie Ihrem Innenraum einen neuen Look geben möchten –, beziehen wir die Sitze komplett neu. Sie wählen Material, Farbe, Nahtfarbe und Steppung; auf Wunsch kombinieren wir Materialien, etwa Wangen in Leder und Mittelbahnen in Alcantara.',
+  { id: 'autositze-neu-beziehen', h: 'Autositze neu beziehen', icon: 'needle' as const, href: svc('neubezug').href,
+    p: 'Komplett neue Bezüge, wenn der Sitz an vielen Stellen verschlissen ist oder Sie einen neuen Look möchten – Material, Farbe und Naht bestimmen Sie.',
     li: ['Leder, Kunstleder, Alcantara oder Stoff', 'Ziernähte, Steppungen und Perforation nach Wunsch', 'Polster wird geprüft und bei Bedarf neu aufgebaut'],
     wa: 'Hallo Sattlerei Stern, ich möchte meine Autositze neu beziehen lassen. Fahrzeug: ' },
-  { id: 'lenkrad', h: 'Lenkrad neu beziehen', icon: 'wheel' as const,
-    p: 'Ein abgegriffenes, glänzendes oder rissiges Lenkrad fühlt sich schlecht an und fällt bei jedem Blick ins Auto auf. Wir beziehen den Kranz neu und nähen ihn von Hand – in glattem oder perforiertem Leder oder in Alcantara. In der Regel ist Ihr Lenkrad nach einem Tag fertig.',
+  { id: 'lenkrad', h: 'Lenkrad neu beziehen', icon: 'wheel' as const, href: svc('lenkrad').href,
+    p: 'Abgegriffen, glänzend oder rissig? Wir beziehen den Kranz neu und nähen ihn von Hand – meist in einem Tag.',
     li: ['Glattleder, perforiertes Leder oder Alcantara', 'Ziernaht in Wunschfarbe, auf Wunsch 12-Uhr-Markierung', 'Auch für Lenkräder mit Multifunktionstasten'],
     wa: 'Hallo Sattlerei Stern, ich möchte mein Lenkrad neu beziehen lassen. Fahrzeug: ' },
   { id: 'tuerverkleidung-armaturenbrett', h: 'Türverkleidung, Armaturenbrett & Mittelkonsole', icon: 'needle' as const,
@@ -32,12 +32,12 @@ const sections = [
     p: 'Durchgetretene Stellen im Fußraum, Wasserschäden oder ein verblichener Teppich im Oldtimer: Wir fertigen neuen Fahrzeugteppich nach der Form des alten – mit sauber eingefassten Kanten.',
     li: ['Für PKW, Transporter, Camper und Oldtimer', 'Kanten eingefasst, Ausschnitte passgenau', 'Auch einzelne Bereiche wie der Fahrerfußraum'],
     wa: 'Hallo Sattlerei Stern, ich brauche einen neuen Autoteppich. Fahrzeug: ' },
-  { id: 'camper', h: 'Camper & Transporter', icon: 'van' as const,
-    p: 'Im Camper oder Transporter wird gesessen, geschlafen und gelebt – das sieht man den Polstern an. Wir reparieren und beziehen Sitze, Sitzbänke, Polster und Verkleidungen, zum Beispiel in VW T5, T6 und T6.1, Crafter oder Sprinter.',
+  { id: 'camper', h: 'Camper & Transporter', icon: 'van' as const, href: svc('camper').href,
+    p: 'Sitze, Sitzbänke und Polster für Camper und Transporter neu beziehen, zum Beispiel in VW T5, T6 und T6.1, Crafter oder Sprinter.',
     li: ['Fahrer- und Beifahrersitze, Sitzbänke', 'Polster für Sitzgruppen und Liegeflächen', 'Dachhimmel und Verkleidungen'],
     wa: 'Hallo Sattlerei Stern, es geht um meinen Camper/Transporter. Fahrzeug: ' },
-  { id: 'oldtimer', h: 'Oldtimer-Innenausstattung', icon: 'car' as const,
-    p: 'Bei Oldtimern zählt das stimmige Gesamtbild. Wir erneuern Sitze, Dachhimmel, Teppiche und Verkleidungen – möglichst originalgetreu oder, wenn Sie möchten, mit dezenten modernen Akzenten.',
+  { id: 'oldtimer', h: 'Oldtimer-Innenausstattung', icon: 'car' as const, href: svc('oldtimer').href,
+    p: 'Sitze, Dachhimmel, Teppiche und Verkleidungen für Oldtimer und Youngtimer – originalgetreu oder mit dezenten Akzenten.',
     li: ['Sitze, Himmel, Teppich, Verkleidungen', 'Originalgetreu oder individuell', 'Beratung zu Material und Nahtbild'],
     wa: 'Hallo Sattlerei Stern, es geht um die Innenausstattung meines Oldtimers. Fahrzeug: ' },
   { id: 'motorradsitz', h: 'Motorradsitze beziehen und ändern', icon: 'moto' as const,
@@ -83,7 +83,10 @@ const itemList = {
           <h2 id={`h-${s.id}`}>{s.h}</h2>
           <p class="lead">{s.p}</p>
           <ul class="checklist">{s.li.map((x) => <li><Icon name="check" />{x}</li>)}</ul>
-          <p><a class="more" href={waLink(s.wa)} rel="noopener" data-event="whatsapp">Anfrage per WhatsApp <Icon name="arrow" /></a></p>
+          <p class="svc-links">
+            {s.href && <a class="more" href={s.href}>Alles zu {s.h} <Icon name="arrow" /></a>}
+            <a class="more" href={waLink(s.wa)} rel="noopener" data-event="whatsapp">Anfrage per WhatsApp <Icon name="arrow" /></a>
+          </p>
         </div>
         {withPhotos && <Photo foto={fotos[`leistungen-${s.id}` as SlotId]} alt={s.h} ratio="4 / 3" sizes="(max-width: 900px) 100vw, 420px" class="svc-photo" />}
       </div>
@@ -99,6 +102,7 @@ const itemList = {
   .svc-in .stack { max-width: 75ch; }
   .svc-in.with-photo { grid-template-columns: 56px minmax(0, 1fr) minmax(0, 400px); gap: 32px; }
   .svc-icon { width: 56px; height: 56px; }
+  .svc-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
   @media (max-width: 900px) { .svc-in.with-photo { grid-template-columns: 56px minmax(0, 1fr); } .svc-in.with-photo :global(.svc-photo) { grid-column: 2; } }
   @media (max-width: 560px) { .svc-in, .svc-in.with-photo { grid-template-columns: 1fr; gap: 12px; } .svc-in.with-photo :global(.svc-photo) { grid-column: auto; } }
 </style>

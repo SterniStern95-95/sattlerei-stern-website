@@ -1,0 +1,141 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Facts from '../components/Facts.astro';
+import FotoCheck from '../components/FotoCheck.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Refs from '../components/Refs.astro';
+import { fotos } from '../data/fotos';
+import { site, prices, priceText, preisSatz, dauer, holBring } from '../data/site';
+import { svc } from '../data/pages';
+import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
+
+// Eigene Leistungsseite (SEO-Step 3, auch Zielseite für die Google-Anzeigengruppe „Lenkrad neu beziehen“).
+// Fakten: Leistungen-Seite (Material, 12-Uhr-Markierung, Multifunktion), site.ts (ab-Preis, Dauer),
+// Inhaber-Angaben vom 17.12.2026 (von Hand genäht, rund 1 Tag). Bewusst keine Airbag-Aussagen.
+const path = '/lenkrad-neu-beziehen';
+const url = abs(path);
+const title = 'Lenkrad neu beziehen lassen bei Hamburg | Sattlerei Stern';
+const description = 'Abgegriffenes oder rissiges Lenkrad? Wir beziehen es neu – Leder oder Alcantara, von Hand genäht, meist in einem Tag. Kaltenkirchen bei Hamburg.';
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Leistungen', path: '/leistungen' }, { name: 'Lenkrad', path }];
+const waText = 'Hallo Sattlerei Stern, ich möchte mein Lenkrad neu beziehen lassen. Fahrzeug: ';
+
+const facts = [
+  { k: 'Preis', v: `${priceText('lenkrad')} – Festpreis nach Foto` },
+  { k: 'Dauer', v: `In der Regel ${dauer.lenkrad}` },
+  { k: 'Material', v: 'Glattleder, perforiertes Leder oder Alcantara' },
+  { k: 'Naht', v: 'Von Hand genäht, Ziernaht in Wunschfarbe' },
+  { k: 'Ausstattung', v: 'Auch Lenkräder mit Multifunktionstasten' },
+  { k: 'Abholung', v: holBring },
+];
+
+const steps = [
+  { t: 'Foto & Wunsch', d: 'Schicken Sie ein Foto vom Lenkrad und nennen Sie Ihr Fahrzeug. Sagen Sie uns, welches Material und welche Nahtfarbe Sie möchten.' },
+  { t: 'Festpreis & Termin', d: 'Sie bekommen einen Festpreis, bevor wir anfangen, und einen Termin in unserer Werkstatt in Kaltenkirchen.' },
+  { t: 'Neu bezogen, von Hand genäht', d: 'Der alte Bezug kommt herunter, der Kranz wird neu bezogen und die Naht Stich für Stich von Hand gesetzt.' },
+  { t: 'Abholen', d: 'In der Regel ist Ihr Lenkrad nach einem Tag fertig. Auf Wunsch holen wir Ihr Fahrzeug ab und bringen es zurück.' },
+];
+
+const faqs: Faq[] = [
+  { q: 'Wie lange dauert es, ein Lenkrad neu zu beziehen?',
+    a: `In der Regel ${dauer.lenkrad}. Wenn Sie das Auto nicht selbst bringen möchten, holen wir es auf Wunsch ab und bringen es zurück. Einen Ersatzwagen können wir nicht stellen.` },
+  { q: 'Was kostet es, ein Lenkrad neu zu beziehen?',
+    a: `${preisSatz('lenkrad', 'Ein neu bezogenes Lenkrad')}Der genaue Preis hängt von Form und Größe des Lenkrads und vom Material ab. Nach einem Foto nennen wir Ihnen einen Festpreis.` },
+  { q: 'Welche Materialien sind möglich?',
+    a: 'Glattleder, perforiertes Leder oder Alcantara. Die Ziernaht nähen wir in Ihrer Wunschfarbe, auf Wunsch mit einer Markierung oben in der 12-Uhr-Position.' },
+  { q: 'Geht das auch bei einem Lenkrad mit Multifunktionstasten?',
+    a: 'Ja. Die Tasten bleiben, wie sie sind. Neu bezogen wird der Kranz, also der Teil, den Sie in der Hand haben.' },
+  { q: 'Kann das Lenkrad zu meinen Sitzen passen?',
+    a: 'Ja. Material und Nahtfarbe stimmen wir auf Wunsch auf die Sitze ab. In einem VW Crafter haben wir zum Beispiel Lenkrad, Armaturenbrett und Verkleidungen in hellem Leder passend bezogen.' },
+  { q: 'Für welche Fahrzeuge machen Sie das?',
+    a: 'Für alle Marken – vom Kleinwagen über Transporter und Camper bis zum Oldtimer.' },
+  { q: 'Wie pflege ich ein Lenkrad aus Alcantara?',
+    a: 'Regelmäßig mit einem leicht feuchten Mikrofasertuch oder einem für Alcantara geeigneten Reiniger abwischen und danach mit einer weichen Bürste gegen den Strich aufrauen. So verfilzt der Flor nicht so schnell.' },
+];
+---
+<Base {title} {description} {crumbs} {waText}
+  schema={[serviceSchema(url, 'Lenkrad neu beziehen', description, 'Autosattlerei', prices.lenkrad), faqSchema(faqs, url)]}>
+  <PageHero h1="Lenkrad neu beziehen lassen" {crumbs} {waText}
+    photo={{ single: fotos['leistungen-lenkrad'], alt: 'Neu bezogenes Lenkrad mit Ziernaht' }}
+    chips={['Glattleder', 'Perforiert', 'Alcantara', 'Ziernaht nach Wunsch', priceText('lenkrad')]}>
+    <p>Das Lenkrad haben Sie bei jeder Fahrt in der Hand. Irgendwann glänzt es, fühlt sich rutschig an oder das Leder ist an den Griffstellen aufgerieben.</p>
+    <p>Wir beziehen den Kranz neu und nähen ihn von Hand – in Glattleder, perforiertem Leder oder Alcantara, mit Ziernaht in Ihrer Wunschfarbe. Meist ist Ihr Lenkrad nach einem Tag fertig.</p>
+  </PageHero>
+
+  <Facts title="Lenkrad neu beziehen auf einen Blick" items={facts} />
+
+  <section class="section soft" aria-labelledby="h-warum">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 id="h-warum">Warum ein Lenkrad abgegriffen aussieht</h2>
+        <p>Kein Teil im Auto wird so oft angefasst. Hautfett, Schweiß und Handcreme ziehen ins Leder ein, Ringe und Uhren reiben bei jedem Lenkeinschlag über die Oberfläche. Mit der Zeit wird die Narbung glatt und das Leder glänzt. An den Stellen, an denen man am häufigsten greift, reibt sich dann die Farbe ab, bis das Leder rissig wird.</p>
+        <p>Alcantara altert anders: Der feine Flor verfilzt durch Hautfett und Reibung, wird hart und glänzend. Bei beiden Materialien gilt: Ist die Oberfläche einmal durchgerieben, hilft keine Pflege mehr – dann bekommt der Kranz einen neuen Bezug.</p>
+        <h3>Neu beziehen statt neues Lenkrad kaufen</h3>
+        <p>Ein neues Lenkrad vom Hersteller ist oft deutlich teurer. Beim Neubeziehen bleibt Ihr Lenkrad erhalten, mit allen Tasten und Funktionen. Erneuert wird nur der Bezug des Kranzes, und Sie können Material und Naht dabei selbst bestimmen.</p>
+      </div>
+      <Photo foto={fotos['start-lenkrad']} alt="Neu bezogenes Lenkrad in Alcantara" ratio="16 / 10" sizes="(max-width: 900px) 100vw, 440px" caption="Lenkrad in Alcantara mit farbiger Markierung oben" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-moeglich">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-moeglich">Material und Naht: Sie entscheiden</h2>
+        <p class="lead">Ob originalnah oder mit eigener Note – vor dem Beziehen besprechen wir mit Ihnen Material, Nahtfarbe und Markierung.</p>
+      </div>
+      <div class="grid-cards">
+        <div class="card"><span class="card-icon"><Icon name="wheel" /></span><h3>Glattleder</h3><p>Der Klassiker: angenehm griffig, robust und leicht zu pflegen. Passt zu fast jedem Innenraum.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="check" /></span><h3>Perforiertes Leder</h3><p>Leder mit feinen Löchern. Es bleibt bei warmen Händen griffiger und wird gern an den Griffstellen eingesetzt.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="needle" /></span><h3>Alcantara</h3><p>Weich, sportlich und rutschfest. Braucht etwas mehr Pflege, damit der Flor nicht verfilzt.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="tag" /></span><h3>Ziernaht & Markierung</h3><p>Nahtfarbe frei wählbar, auf Wunsch mit einer Markierung oben am Kranz in der 12-Uhr-Position.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <Blocks kind="steps" title="So läuft es ab" items={steps} soft />
+
+  <section class="section" aria-labelledby="h-preis">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 id="h-preis">Was kostet es, ein Lenkrad neu zu beziehen?</h2>
+        <p>{preisSatz('lenkrad', 'Ein neu bezogenes Lenkrad')}Der Preis ist inklusive Mehrwertsteuer. Den Festpreis für Ihr Lenkrad nennen wir Ihnen nach einem Foto. Er hängt vor allem davon ab,</p>
+        <ul>
+          <li>wie <strong>groß</strong> das Lenkrad ist und wie es <strong>geformt</strong> ist, etwa mit Daumenauflagen oder abgeflachtem Kranz,</li>
+          <li>welches <strong>Material</strong> Sie wählen,</li>
+          <li>ob eine farbige <strong>Ziernaht</strong> oder eine <strong>Markierung</strong> dazukommt.</li>
+        </ul>
+        <h3>So bleibt der neue Bezug länger schön</h3>
+        <ul>
+          <li>Leder regelmäßig mit einem leicht feuchten Tuch abwischen und gelegentlich mit Lederpflege behandeln.</li>
+          <li>Alcantara mit einem geeigneten Reiniger säubern und mit einer weichen Bürste aufrauen.</li>
+          <li>Ringe beim Fahren möglichst ablegen und frisch eingecremte Hände vermeiden.</li>
+        </ul>
+        <p>Sind auch die Sitze in die Jahre gekommen, passen wir das Lenkrad gern an einen <a href={svc('neubezug').href}>Neubezug der Autositze</a> an.</p>
+      </div>
+      <FotoCheck {waText}
+        items={['Ein Foto vom ganzen Lenkrad, gerade von vorn', 'Eine Nahaufnahme der abgegriffenen Stelle', 'Fahrzeugmodell und Baujahr', 'Ihr Wunsch für Material und Nahtfarbe']}
+        note="Über das Formular können Sie bis zu fünf Fotos auf einmal schicken." />
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="h-region">
+    <div class="wrap prose">
+      <h2 id="h-region">Lenkrad neu beziehen in Kaltenkirchen – für Hamburg und Umgebung</h2>
+      <p>Für ein neues Lenkrad brauchen wir Ihr Fahrzeug in der Regel einen Tag. Unsere Werkstatt in der {site.street} liegt an der A7 zwischen Hamburg und Neumünster, gut erreichbar auch aus Norderstedt, Henstedt-Ulzburg und Bad Bramstedt. Passt Ihnen das Bringen und Abholen nicht, nutzen Sie unseren Hol- und Bringservice; ob er für Ihren Ort passt und was er kostet, klären wir bei der Terminabsprache.</p>
+      <p>Das Lenkrad auf dem Foto oben auf dieser Seite stammt aus einem VW Arteon und ist in Alcantara mit blauer Ziernaht bezogen. Wir arbeiten aber für alle Marken, auch an Transportern, Campern und Oldtimern.</p>
+    </div>
+  </section>
+
+  <Refs title="Referenzen: Lenkräder" leistung={['lenkrad']} ohne={fotos['leistungen-lenkrad'].src} examples={['Lenkrad in Alcantara', 'Lenkrad in Glattleder', 'Lenkrad mit Ziernaht']} />
+  <Blocks kind="faq" title="Häufige Fragen zum Lenkrad" items={faqs} soft />
+  <Blocks kind="related" title="Das könnte Sie auch interessieren" ids={['neubezug', 'verkleidung', 'sitzheizung', 'ledersitz']} />
+  <Blocks kind="cta" title="Lenkrad abgegriffen?" text={`Foto schicken, Festpreis bekommen. Werkstatt in ${site.city} – ${site.hoursShort}.`} {waText} />
+</Base>
+
+<style>
+  .two-col { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .two-col > :global(.fcheck) { position: sticky; top: 100px; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .two-col > :global(.fcheck) { position: static; } }
+</style>
