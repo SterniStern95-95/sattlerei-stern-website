@@ -17,7 +17,7 @@ Hintergrund: Die Website wurde Anfang Dezember 2026 zusammen mit Claude in einem
 |---|---|
 | Name | Sattlerei Stern, Autosattlerei in Kaltenkirchen bei Hamburg |
 | Inhaber | René Stern, gegründet 2017, Team aus 3 Personen |
-| Öffnungszeiten | Mo–Fr 8–16 Uhr, Sa nach Absprache |
+| Öffnungszeiten | Mo–Fr 8–17 Uhr, Sa nach Absprache (geändert am 19.12.2026, vorher 8–16 Uhr) |
 | Ab-Preise (seit 15.12.2026) | Seitenwange ab 189 €, Ledersitz ab 239 €, Sitzreparatur ab 189 €, Dachhimmel ab 389 €, Sitzheizung ab 399 € pro Sitz, Lenkrad ab 389 € |
 | Telefon | nur Mobil: 0176 30461264 (auch WhatsApp) |
 | E-Mail | info@sattlerei-stern.de |
@@ -88,32 +88,39 @@ Alle Firmendaten stehen in `src/data/site.ts`.
 Reihenfolge nach Wirkung. Jeder Step wird einzeln umgesetzt, als Pull Request vorgelegt und erst nach Freigabe des Inhabers veröffentlicht.
 
 1. **Erledigt – Weiterleitungen und Livegang** (17.–19.12.2026): alte Wix-Adressen leiten weiter, Seite öffentlich, Domain umgestellt.
-2. **Umgesetzt, wartet auf Freigabe – Kernseiten ausbauen** (19.12.2026, Pull Request #12): Sitzreparatur, Seitenwange, Ledersitz, Dachhimmel und Sitzheizung von 530–780 auf 1.160–1.500 Wörter.
+2. **Erledigt, veröffentlicht am 19.12.2026 – Kernseiten ausbauen** (19.12.2026, Pull Request #12): Sitzreparatur, Seitenwange, Ledersitz, Dachhimmel und Sitzheizung von 530–780 auf 1.160–1.500 Wörter.
    - Neue Abschnitte je Seite: „… auf einen Blick“ (Preis, Dauer, Material, Abholung), Ursachen und Entscheidungshilfen, Bezug zur Region, Kasten „So bekommen Sie schnell einen Festpreis“, FAQ ohne wortgleiche Doppelungen.
    - Sitzreparatur: Preis- und Dauer-Tabelle aller Sitzleistungen; die Abschnitte Stoff/Alcantara und Sitzpolster (Ziele der alten Wix-Adressen) ausgebaut.
    - Seitenwange: Abschnitt zur Leasingrückgabe; Sätze, die der Ratgeber-Artikel „Seitenwange eingerissen“ wörtlich übernommen hatte, auf der Seite neu formuliert.
    - Technik: Dauer und Hol-/Bringservice zentral in `src/data/site.ts` (`dauer`, `holBring`); Ab-Preis inkl. MwSt. im strukturierten Datenformat (`serviceSchema`); `llms.txt` mit Preisen und Dauer; neue Bausteine `Facts.astro` und `FotoCheck.astro`.
    - Geprüft: `astro check` und Build fehlerfrei, Links und Anker, eine H1, Titel ≤ 60 und Beschreibung ≤ 155 Zeichen, axe (WCAG 2 AA) ohne Verstöße, Desktop und Handy ohne Überlauf, keine Konsolenfehler.
    - Bei Kunden-Aussagen nur Bestätigtes: Dauer, Warteraum, Hol- und Bringservice ohne Ersatzwagen, Kunden aus rund 50 km, alle Marken. Orte werden nur als Erreichbarkeit genannt, nicht als Herkunft von Kunden.
-3. **Umgesetzt, wartet auf Freigabe – Eigene Leistungsseiten** (19.12.2026, Pull Request #13, baut auf #12 auf und enthält #10):
+3. **Erledigt, veröffentlicht am 19.12.2026 – Eigene Leistungsseiten** (19.12.2026, Pull Request #13, baut auf #12 auf und enthält #10):
    - Neue Seiten `/autositze-neu-beziehen`, `/camper-sitze`, `/oldtimer-innenausstattung`; `/lenkrad-neu-beziehen` aus PR #10 auf den Stand der Kernseiten gebracht. Je 1.050–1.170 Wörter, „Auf einen Blick“, Festpreis-Kasten, Region, 7 FAQ, Service-Schema.
    - `src/data/pages.ts`: Neubezug, Lenkrad, Camper und Oldtimer zeigen auf die neuen Seiten (Menü, Footer, Karten, Sitemap, llms.txt). Die Abschnitte auf `/leistungen` sind kurze Teaser mit Link; ihre Anker bleiben erreichbar.
    - Ratgeber-Artikel verlinkt jetzt direkt auf `/autositze-neu-beziehen`.
-   - Vom Inhaber zu bestätigen: Bei größeren Oldtimer-Arbeiten wird eine Besichtigung angeboten (so auf der Seite formuliert).
+   - Vom Inhaber am 19.12.2026 bestätigt: Bei größeren Oldtimer-Arbeiten wird eine Besichtigung angeboten.
    - Motorrad, Boot und Möbel bekommen erst mit echten Fotos eigene Seiten.
-4. **Umgesetzt, wartet auf Freigabe – FAQ und Inhalte der übrigen Seiten** (19.12.2026, Pull Request #14, baut auf #13 auf):
+4. **Erledigt, veröffentlicht am 19.12.2026 – FAQ und Inhalte der übrigen Seiten** (19.12.2026, Pull Request #14, baut auf #13 auf):
    - Für Autohäuser: 341 → ca. 1.020 Wörter, „Zusammenarbeit auf einen Blick“, Nutzen und Zielgruppen (Autohäuser, Werkstätten, Aufbereiter, Camper-Händler), sechs verlinkte typische Aufträge, Ab-Preise zur Orientierung, was für den Festpreis gebraucht wird, Region, 8 FAQ, Abschlussband.
    - Leistungen-Übersicht: Abschnitt „So finden Sie die richtige Leistung“ und 6 FAQ (705 → ca. 1.070 Wörter), Link zur Seite für Betriebe.
    - Über uns: „Was uns wichtig ist“ (nur bestätigte Versprechen) und 5 FAQ. Kontakt: 5 FAQ zu Anfrage, Fotos, Termin, Samstag und Abholung.
    - Alle Fragen sind neu formuliert, damit sie sich nicht mit der Startseite doppeln.
-5. **Umgesetzt, wartet auf Freigabe – Ratgeber** (19.12.2026, Pull Request #15, baut auf #14 auf):
+5. **Erledigt, veröffentlicht am 19.12.2026 – Ratgeber** (19.12.2026, Pull Request #15, baut auf #14 auf):
    - Drei neue Artikel mit Titelbild aus euren Fotos und je 4 FAQ: „Leasingrückgabe: Sitzschäden vorher reparieren lassen?“, „Gebrauchtwagen kaufen: So prüfen Sie den Innenraum“ (mit Befund-Tabelle), „Alcantara im Auto reinigen und pflegen“. Je 850–1.000 Wörter.
    - Themen bewusst so gewählt, dass sie sich nicht mit den Leistungsseiten doppeln. „Dachhimmel hängt durch: warum Kleben selten hält“ ist schon auf der Dachhimmel-Seite abgedeckt und wurde deshalb nicht als Artikel geschrieben.
    - Preise stehen nicht in den Artikeln (Regel: Preise nur in `site.ts`), sie verweisen auf die Leistungsseiten.
    - Ratgeber jetzt im Hauptmenü (4 Artikel). Leistungsseiten verlinken auf die passenden Artikel (Seitenwange → Leasing, Lenkrad und Sitzreparatur → Alcantara, Für Autohäuser → Gebrauchtwagen).
    - Tabellen in Artikeln werden auf dem Handy untereinander dargestellt.
    - Weitere Themen für später: Ledersitze richtig pflegen, Camper-Polster vor der Saison, Fallbeispiele je Fahrzeug, sobald zu einem Auftrag Fahrzeug, Schaden und Ablauf bekannt sind.
-6. **Nächster Step – Außerhalb der Website:** Google-Bewertungen (Note, Anzahl und Bewertungslink in `site.ts` eintragen), Einträge in Branchenverzeichnissen mit identischen Firmendaten. Öffnungszeiten im Google-Profil prüfen: Laut Google-Ads-Bericht vom 19.12.2026 steht dort Mo–Fr 10–18 Uhr, auf der Website Mo–Fr 8–16 Uhr.
+6. **Erledigt, veröffentlicht am 19.12.2026 – Außerhalb der Website** (19.12.2026, Pull Request #16, baut auf #15 auf):
+   - Öffnungszeiten auf Mo–Fr 8–17 Uhr geändert (vom Inhaber am 19.12.2026 genannt, vorher 8–16 Uhr). Samstag bleibt „nach Absprache“. Geändert zentral in `site.ts` (`hoursShort`, `hours`); Kontakt-Beschreibung und Startseiten-FAQ lesen die Zeiten jetzt aus `site.ts` statt sie fest zu schreiben. Schema (`closes: 17:00`), Offen-Anzeige, Footer und `llms.txt` ziehen automatisch nach.
+   - Link zum Google-Profil in `site.ts` (`googleProfile`) eingetragen.
+   - Liste der Branchenverzeichnisse als Tabelle angelegt (Claude-Sheet „Sattlerei Stern – Branchenverzeichnisse und Firmendaten“): 12 Einträge mit Link, Zweck, Stand und was zu tun ist, dazu alle Firmendaten zum Kopieren, Kurz- und Langbeschreibung und Vorlagen für die Bitte um Bewertungen.
+   - Bei der Suche am 19.12.2026 wurden keine bestehenden Einträge der Sattlerei in Verzeichnissen gefunden.
+   - Noch vom Inhaber: Öffnungszeiten im Google-Profil auf Mo–Fr 8–17 Uhr ändern (laut Google-Ads-Bericht stehen dort 10–18 Uhr), eine Schreibweise des Namens festlegen (Profil: „Sattlerei STERN“, Website: „Sattlerei Stern“), Einträge anlegen, Google-Note, Anzahl der Bewertungen, Link „Rezension schreiben“ und Maps-Link schicken. Erst dann kommen Bewertungslink und Maps-Link auf die Website.
+7. **Erledigt am 19.12.2026 – Veröffentlichen:** Pull Requests #12 bis #16 von oben nach unten zusammengeführt (#16 → #15 → #14 → #13 in ihre Basis-Branches, dann #12 in `main`), damit nur ein Produktions-Deploy anfällt (15 Netlify-Credits). Pull Request #10 geschlossen, sein Inhalt steckt in #13.
+8. **Nächster Step – Nachpflegen:** Google-Note, Anzahl der Bewertungen, Link „Rezension schreiben“ und Maps-Link eintragen, sobald der Inhaber sie schickt. Neue Seiten in der Search Console zur Indexierung anmelden. Einträge in den Branchenverzeichnissen anlegen. Weitere Ratgeber-Themen und Fotos, sobald vorhanden.
 
 ## Offene Punkte
 

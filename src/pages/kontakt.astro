@@ -11,7 +11,7 @@ import { abs, faqSchema, type Faq } from '../lib/schema';
 
 const path = '/kontakt';
 const title = 'Kontakt & Anfahrt | Sattlerei Stern Kaltenkirchen';
-const description = `Sattlerei Stern, ${site.street}, ${site.zip} ${site.city}. Telefon & WhatsApp 0176 30461264, Mo–Fr 8–16 Uhr. Foto senden, Festpreis erhalten.`;
+const description = `Sattlerei Stern, ${site.street}, ${site.zip} ${site.city}. Telefon & WhatsApp ${site.phoneDisplay}, ${site.hoursShort.split(' · ')[0]}. Foto senden, Festpreis erhalten.`;
 const crumbs = [{ name: 'Start', path: '/' }, { name: 'Kontakt', path }];
 const url = abs(path);
 const faqs: Faq[] = [
