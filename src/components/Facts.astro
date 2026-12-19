@@ -1,0 +1,26 @@
+---
+// „Auf einen Blick“: die wichtigsten Fakten einer Leistungsseite als Definitionsliste.
+// Kurz und eindeutig formuliert – für eilige Leser und für KI-Suchsysteme gut auszulesen.
+interface Props { title: string; items: { k: string; v: string }[]; soft?: boolean; id?: string }
+const { title, items, soft = false, id = 'auf-einen-blick' } = Astro.props;
+---
+<section class:list={['section', 'facts-sec', { soft }]} aria-labelledby={`${id}-h`} id={id}>
+  <div class="wrap">
+    <h2 id={`${id}-h`} class="facts-h">{title}</h2>
+    <dl class="facts">
+      {items.map((i) => (
+        <div class="fact"><dt>{i.k}</dt><dd>{i.v}</dd></div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .facts-sec { padding-block: clamp(36px, 5vw, 56px); }
+  .facts-h { font-size: clamp(24px, 2.4vw, 30px); margin-bottom: 20px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; margin: 0; }
+  .fact { background: var(--bg-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; }
+  .soft .fact { background: #fff; }
+  .fact dt { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .fact dd { margin: 4px 0 0; color: var(--ink); font-weight: 600; font-size: 17px; line-height: 1.45; }
+</style>

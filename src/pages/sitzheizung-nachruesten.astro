@@ -2,18 +2,30 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Blocks from '../components/Blocks.astro';
+import Facts from '../components/Facts.astro';
+import FotoCheck from '../components/FotoCheck.astro';
 import Icon from '../components/Icon.astro';
 import InfoCard from '../components/InfoCard.astro';
 import { fotos } from '../data/fotos';
-import { site, priceText } from '../data/site';
+import { site, prices, priceText, preisSatz, dauer, holBring } from '../data/site';
+import { svc } from '../data/pages';
 import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
 
 const path = '/sitzheizung-nachruesten';
 const url = abs(path);
-const title = 'Sitzheizung nachrüsten lassen | Sattlerei Stern';
+const title = 'Sitzheizung nachrüsten bei Hamburg | Sattlerei Stern';
 const description = 'Sitzheizung nachträglich einbauen: Heizmatten unsichtbar unter dem Bezug, Schalter nach Wunsch. Für Leder- und Stoffsitze – Autosattlerei bei Hamburg.';
 const crumbs = [{ name: 'Start', path: '/' }, { name: 'Leistungen', path: '/leistungen' }, { name: 'Sitzheizung nachrüsten', path }];
 const waText = 'Hallo Sattlerei Stern, ich möchte eine Sitzheizung nachrüsten lassen. Fahrzeug: ';
+
+const facts = [
+  { k: 'Preis', v: `${priceText('sitzheizung', ' pro Sitz')} – Festpreis vorab` },
+  { k: 'Einbau', v: `In der Regel ${dauer.sitzheizung}` },
+  { k: 'Reparatur', v: `Defekte Sitzheizung: in der Regel ${dauer.sitzheizungReparatur}` },
+  { k: 'Sitze', v: 'Fahrer und Beifahrer, Sitzfläche und auf Wunsch Lehne' },
+  { k: 'Bezüge', v: 'Leder, Stoff und Alcantara' },
+  { k: 'Abholung', v: holBring },
+];
 
 const steps = [
   { t: 'Fahrzeug nennen', d: 'Modell, Baujahr, Sitzmaterial und welche Sitze beheizt werden sollen. Wir prüfen, ob und wie der Einbau möglich ist.' },
@@ -22,29 +34,35 @@ const steps = [
   { t: 'Anschluss & Schalter', d: 'Elektrischer Anschluss mit eigener Absicherung, Schalter an der gewünschten Stelle. Danach Funktionstest.' },
 ];
 const faqs: Faq[] = [
+  { q: 'Was kostet es, eine Sitzheizung nachzurüsten?',
+    a: `${preisSatz('sitzheizung', 'Das Nachrüsten', ' pro Sitz')}Der genaue Preis hängt davon ab, ob nur die Sitzfläche oder auch die Lehne beheizt wird, wie der Sitz aufgebaut ist und wo der Schalter sitzen soll. Sie bekommen einen Festpreis, bevor wir anfangen.` },
   { q: 'Kann man bei jedem Auto eine Sitzheizung nachrüsten?',
     a: 'Bei vielen Fahrzeugen ja – entscheidend sind Sitzaufbau und Platz für den Schalter. Nennen Sie uns Ihr Modell, dann sagen wir Ihnen vorher, was möglich ist.' },
   { q: 'Funktioniert das auch bei Ledersitzen?',
     a: 'Ja. Die Heizmatten liegen unter dem Bezug – bei Leder genauso wie bei Stoff oder Alcantara. Von außen ist nichts zu sehen.' },
+  { q: 'Kann ich nur die Sitzfläche beheizen lassen?',
+    a: 'Ja. Sie entscheiden, ob nur die Sitzfläche oder Sitzfläche und Lehne beheizt werden, und ob nur der Fahrersitz oder auch der Beifahrersitz.' },
   { q: 'Wie lange dauert das Nachrüsten?',
-    a: 'In der Regel rund zwei Tage. Auf Wunsch holen wir Ihr Fahrzeug ab und bringen es wieder zurück.' },
+    a: `In der Regel ${dauer.sitzheizung}. Wenn Ihnen das Bringen und Abholen nicht passt, nutzen Sie unseren Hol- und Bringservice.` },
   { q: 'Wo sitzt der Schalter?',
     a: 'Dort, wo er für Sie gut erreichbar ist und optisch passt – häufig in der Mittelkonsole oder an der Sitzseite. Wir besprechen das vor dem Einbau mit Ihnen.' },
   { q: 'Belastet eine nachgerüstete Sitzheizung die Batterie?',
     a: 'Fachgerecht angeschlossen arbeitet die Sitzheizung nur bei eingeschalteter Zündung und ist eigens abgesichert. So kann sie die Batterie im Stand nicht leeren.' },
   { q: 'Reparieren Sie auch eine defekte Sitzheizung?',
-    a: 'Ja. Eine Reparatur dauert in der Regel rund zwei Stunden. In der Zeit können Sie bei uns im Warteraum warten.' },
+    a: 'Ja. Eine Reparatur dauert in der Regel rund zwei Stunden, die Sie bei uns abwarten können. Beschreiben Sie uns vorher kurz, was nicht funktioniert.' },
 ];
 ---
 <Base {title} {description} {crumbs} {waText}
-  schema={[serviceSchema(url, 'Sitzheizung nachrüsten', description, 'Fahrzeugausstattung'), faqSchema(faqs, url)]}>
+  schema={[serviceSchema(url, 'Sitzheizung nachrüsten', description, 'Fahrzeugausstattung', prices.sitzheizung, 'pro Sitz'), faqSchema(faqs, url)]}>
   <PageHero h1="Sitzheizung nachrüsten" {crumbs} {waText}
     photo={{ single: fotos['sitzheizung-hero'], alt: 'Heizmatte im geöffneten Autositz' }} chips={['Leder', 'Stoff', 'Alcantara', 'Fahrer & Beifahrer', priceText('sitzheizung', ' pro Sitz')]}>
     <p>Kalte Sitze im Winter müssen nicht sein. Wir rüsten eine Sitzheizung nach – mit flachen Heizmatten, die unsichtbar unter dem Bezug liegen, und einem Schalter dort, wo Sie ihn haben möchten.</p>
     <p>Weil wir als Sattlerei den Bezug ohnehin fachgerecht ab- und wieder aufziehen, sitzt danach alles straff und faltenfrei wie vorher.</p>
   </PageHero>
 
-  <section class="section" aria-labelledby="h-vorteile">
+  <Facts title="Sitzheizung nachrüsten auf einen Blick" items={facts} />
+
+  <section class="section soft" aria-labelledby="h-vorteile">
     <div class="wrap">
       <h2 id="h-vorteile" class="sec-head">Was Sie bekommen</h2>
       <div class="grid-cards">
@@ -55,13 +73,58 @@ const faqs: Faq[] = [
     </div>
   </section>
 
+  <section class="section" aria-labelledby="h-wie">
+    <div class="wrap prose">
+      <h2 id="h-wie">Wie eine nachgerüstete Sitzheizung funktioniert</h2>
+      <p>Eine Sitzheizung besteht aus flachen Heizmatten, einem Schalter und der Verkabelung. Die Matten liegen zwischen Polster und Bezug, also dort, wo die Wärme direkt am Körper ankommt. Fließt Strom, erwärmen sich die Heizleiter in der Matte und geben die Wärme durch den Bezug ab.</p>
+      <p>Damit die Matten nicht zu spüren und nicht zu sehen sind, muss der Bezug sauber abgenommen und wieder straff aufgezogen werden. Genau das ist unsere tägliche Arbeit als Sattlerei. Die Matten werden so eingelegt, dass sie keine Falten oder Druckstellen bilden, auch nicht bei Leder.</p>
+      <p>Angeschlossen wird die Heizung mit eigener Absicherung und so, dass sie nur bei eingeschalteter Zündung arbeitet. Vergisst man das Ausschalten, kann sie die Batterie im Stand also nicht leeren.</p>
+      <h3>Für welche Sitze das geht</h3>
+      <p>Die Heizmatten passen unter Bezüge aus Leder, Stoff und Alcantara. Ob der Einbau bei Ihrem Fahrzeug möglich ist, hängt vor allem vom Aufbau des Sitzes und vom Platz für den Schalter ab. Bei vielen Fahrzeugen geht es. Nennen Sie uns Modell und Baujahr, dann sagen wir Ihnen vorher, was möglich ist.</p>
+    </div>
+  </section>
+
   <Blocks kind="steps" title="So läuft der Einbau ab" items={steps} soft />
 
   <section class="section" aria-labelledby="h-preis">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 id="h-preis">Was kostet es, eine Sitzheizung nachzurüsten?</h2>
+        <p>{preisSatz('sitzheizung', 'Das Nachrüsten', ' pro Sitz')}Der Preis ist inklusive Mehrwertsteuer. Wie viel es bei Ihnen genau kostet, hängt vor allem von diesen Punkten ab:</p>
+        <ul>
+          <li>wie viele <strong>Sitze</strong> beheizt werden sollen, also nur der Fahrersitz oder auch der Beifahrersitz,</li>
+          <li>ob nur die <strong>Sitzfläche</strong> oder auch die <strong>Lehne</strong> beheizt wird,</li>
+          <li>wie der Sitz <strong>aufgebaut</strong> ist, etwa bei Sportsitzen oder elektrischer Verstellung,</li>
+          <li>wo der <strong>Schalter</strong> sitzen soll.</li>
+        </ul>
+        <p>Nennen Sie uns Fahrzeug und Wunsch – Sie bekommen einen Festpreis, bevor wir anfangen.</p>
+        <h3>Gleich mit erledigen</h3>
+        <p>Ist ohnehin eine <a href={svc('seitenwange').href}>Reparatur der Seitenwange</a>, eine <a href={svc('ledersitz').href}>Lederreparatur</a> oder ein <a href={svc('neubezug').href}>Neubezug der Sitze</a> geplant, lässt sich die Sitzheizung gleich mit einbauen. Der Bezug ist dann sowieso offen. Sprechen Sie uns darauf an, wenn Sie beides vorhaben.</p>
+      </div>
+      <FotoCheck title="Das brauchen wir für Ihren Festpreis" {waText}
+        items={['Fahrzeugmodell und Baujahr', 'Welche Sitze beheizt werden sollen', 'Nur Sitzfläche oder auch Lehne', 'Ein Foto der Sitze und der Mittelkonsole']}
+        note="Über das Formular können Sie bis zu fünf Fotos auf einmal schicken." />
+    </div>
+  </section>
+
+  <section class="section soft" id="sitzheizung-defekt" aria-labelledby="h-defekt">
     <div class="wrap prose">
-      <h2 id="h-preis">Was kostet es, eine Sitzheizung nachzurüsten?</h2>
-      <p>Der Preis hängt vor allem davon ab, wie viele Sitze beheizt werden sollen, ob nur die Sitzfläche oder auch die Lehne, wie der Sitz aufgebaut ist und wo der Schalter sitzen soll. Nennen Sie uns Fahrzeug und Wunsch – Sie bekommen einen Festpreis.</p>
-      <p>Tipp: Ist ohnehin eine <a href="/seitenwange-reparieren">Reparatur der Seitenwange</a> oder ein <a href="/leistungen#autositze-neu-beziehen">Neubezug</a> geplant, lässt sich die Sitzheizung gleich mit einbauen – der Bezug ist dann sowieso offen.</p>
+      <h2 id="h-defekt">Sitzheizung defekt? Wir reparieren sie</h2>
+      <p>Auch eine vorhandene Sitzheizung, ab Werk oder nachgerüstet, kann ausfallen. Typische Anzeichen sind:</p>
+      <ul class="checklist">
+        <li><Icon name="check" />Der Sitz wird gar nicht mehr warm, obwohl der Schalter leuchtet.</li>
+        <li><Icon name="check" />Nur die Lehne oder nur die Sitzfläche heizt.</li>
+        <li><Icon name="check" />Die Heizung geht beim Fahren an und aus.</li>
+      </ul>
+      <p>Häufige Ursachen sind ein gebrochener Heizleiter in der Matte, oft an der Einstiegsseite, wo der Sitz am stärksten gestaucht wird, ein loser Stecker unter dem Sitz oder ein defekter Schalter. Die Reparatur ist meist in rund zwei Stunden erledigt, so lange können Sie bei uns warten. Schreiben Sie uns kurz, was genau nicht funktioniert und um welches Fahrzeug es geht.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-region">
+    <div class="wrap prose">
+      <h2 id="h-region">Sitzheizung nachrüsten in Kaltenkirchen – für Hamburg und Umgebung</h2>
+      <p>Für den Einbau bleibt Ihr Fahrzeug in der Regel zwei Tage bei uns. Den Termin legen wir so, dass er für Sie passt. Statt selbst zu fahren, können Sie auch unseren Hol- und Bringservice nutzen; ob er für Ihren Ort passt und was er kostet, klären wir vorher. Einen Ersatzwagen können wir nicht stellen.</p>
+      <p>Sie finden uns in der {site.street} in {site.city}, nahe der A7. Norderstedt, Henstedt-Ulzburg, Quickborn und Elmshorn liegen alle in dem Umkreis von rund 50 Kilometern, aus dem unsere Kunden kommen. Am besten planen Sie den Einbau vor dem Winter, dann sind die Sitze warm, wenn Sie es brauchen.</p>
     </div>
   </section>
 
@@ -69,3 +132,9 @@ const faqs: Faq[] = [
   <Blocks kind="related" title="Passt dazu" ids={['seitenwange', 'neubezug', 'lenkrad', 'camper']} />
   <Blocks kind="cta" title="Sitzheizung gewünscht?" text={`Nennen Sie uns Ihr Fahrzeug – wir sagen Ihnen, was möglich ist. ${site.hoursShort}.`} {waText} />
 </Base>
+
+<style>
+  .two-col { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .two-col :global(.fcheck) { position: sticky; top: 100px; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .two-col :global(.fcheck) { position: static; } }
+</style>

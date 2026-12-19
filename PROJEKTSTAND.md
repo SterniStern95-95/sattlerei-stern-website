@@ -83,6 +83,23 @@ Alle Firmendaten stehen in `src/data/site.ts`.
 | Team und Werkstatt | 3:2 quer | 1800 × 1200 px |
 | Werkstatt außen (Kontakt) | 16:10 quer | 1600 × 1000 px |
 
+## SEO-Ausbau (Steps aus der SEO-Prüfung vom 17.12.2026)
+
+Reihenfolge nach Wirkung. Jeder Step wird einzeln umgesetzt, als Pull Request vorgelegt und erst nach Freigabe des Inhabers veröffentlicht.
+
+1. **Erledigt – Weiterleitungen und Livegang** (17.–19.12.2026): alte Wix-Adressen leiten weiter, Seite öffentlich, Domain umgestellt.
+2. **Umgesetzt, wartet auf Freigabe – Kernseiten ausbauen** (19.12.2026, Pull Request „Kernseiten ausbauen“): Sitzreparatur, Seitenwange, Ledersitz, Dachhimmel und Sitzheizung von 530–780 auf 1.160–1.500 Wörter.
+   - Neue Abschnitte je Seite: „… auf einen Blick“ (Preis, Dauer, Material, Abholung), Ursachen und Entscheidungshilfen, Bezug zur Region, Kasten „So bekommen Sie schnell einen Festpreis“, FAQ ohne wortgleiche Doppelungen.
+   - Sitzreparatur: Preis- und Dauer-Tabelle aller Sitzleistungen; die Abschnitte Stoff/Alcantara und Sitzpolster (Ziele der alten Wix-Adressen) ausgebaut.
+   - Seitenwange: Abschnitt zur Leasingrückgabe; Sätze, die der Ratgeber-Artikel „Seitenwange eingerissen“ wörtlich übernommen hatte, auf der Seite neu formuliert.
+   - Technik: Dauer und Hol-/Bringservice zentral in `src/data/site.ts` (`dauer`, `holBring`); Ab-Preis inkl. MwSt. im strukturierten Datenformat (`serviceSchema`); `llms.txt` mit Preisen und Dauer; neue Bausteine `Facts.astro` und `FotoCheck.astro`.
+   - Geprüft: `astro check` und Build fehlerfrei, Links und Anker, eine H1, Titel ≤ 60 und Beschreibung ≤ 155 Zeichen, axe (WCAG 2 AA) ohne Verstöße, Desktop und Handy ohne Überlauf, keine Konsolenfehler.
+   - Bei Kunden-Aussagen nur Bestätigtes: Dauer, Warteraum, Hol- und Bringservice ohne Ersatzwagen, Kunden aus rund 50 km, alle Marken. Orte werden nur als Erreichbarkeit genannt, nicht als Herkunft von Kunden.
+3. **Nächster Step – Eigene Leistungsseiten:** zuerst Lenkrad (Pull Request #10 liegt fertig vor), dann Autositze neu beziehen, Oldtimer, Camper. Motorrad, Boot und Möbel erst mit echten Fotos.
+4. **FAQ ausbauen:** Ziel 6–8 echte Kundenfragen pro Hauptseite. Für Startseite und Kernseiten erledigt, für die übrigen Seiten zusammen mit Step 3.
+5. **Ratgeber:** 1–2 Artikel im Monat aus eigener Erfahrung, z. B. „Dachhimmel hängt durch: warum Kleben selten hält“, „Leasingrückgabe: Sitzschäden vorher reparieren“, „Lenkrad abgegriffen: neu beziehen statt tauschen“, Fallbeispiele je Fahrzeug. Ab drei Artikeln den Ratgeber ins Hauptmenü holen.
+6. **Außerhalb der Website:** Google-Bewertungen (Note, Anzahl und Bewertungslink in `site.ts` eintragen), Einträge in Branchenverzeichnissen mit identischen Firmendaten. Öffnungszeiten im Google-Profil prüfen: Laut Google-Ads-Bericht vom 19.12.2026 steht dort Mo–Fr 10–18 Uhr, auf der Website Mo–Fr 8–16 Uhr.
+
 ## Offene Punkte
 
 **GitHub-Abgleich erledigt (11.12.2026):** Foto, `Photo.astro` und `fotos.ts` waren schon aktuell. `AGENTS.md`, `CLAUDE.md`, `PROJEKTSTAND.md` und `docs/` wurden per Pull Request ergänzt.

@@ -62,6 +62,17 @@ export const prices: Record<'seitenwange' | 'ledersitz' | 'sitzreparatur' | 'dac
   lenkrad: 389,
 };
 export type PriceKey = keyof typeof prices;
+
+/** Übliche Dauer je Leistung (vom Inhaber bestätigt am 17.12.2026). Für Seiten, „Auf einen Blick“ und llms.txt. */
+export const dauer = {
+  sitzreparatur: 'rund 2 Stunden',
+  sitzheizungReparatur: 'rund 2 Stunden',
+  dachhimmel: 'rund 1 Tag',
+  lenkrad: 'rund 1 Tag',
+  sitzheizung: 'rund 2 Tage',
+} as const;
+/** Kurzfassung zum Hol- und Bringservice (bestätigt 17.12.2026; Termin und ggf. Kosten werden vorher vereinbart, siehe AGB) */
+export const holBring = 'Hol- und Bringservice nach Absprache, kein Ersatzwagen';
 /** Ganzer Satz mit Ab-Preis für Fließtext, z. B. „Eine Sitzreparatur kostet ab 189 €. “ – leer, solange kein Preis gesetzt ist */
 export const preisSatz = (key: PriceKey, subjekt: string, suffix = '') => (prices[key] ? `${subjekt} kostet ab ${prices[key]} €${suffix}. ` : '');
 export const priceText = (key?: PriceKey, suffix = '') => {
