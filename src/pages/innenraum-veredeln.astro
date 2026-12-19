@@ -13,7 +13,7 @@ import type { IconName } from '../components/icons';
 import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
 
 // Eigene Leistungsseite (19.12.2026). Vom Inhaber am 19.12.2026 bestätigt: Dachhimmel, Armlehnen, Schaltsack,
-// Handbremshebel, Türverkleidungen und Armaturenbrett mit Leder oder Alcantara beziehen (Airbag nicht erwähnen);
+// Handbremshebel, Türverkleidungen, Armaturenbrett und Säulenverkleidungen mit Leder oder Alcantara beziehen (Airbag nicht erwähnen);
 // ausschließlich echtes Alcantara; Echtleder und Kunstleder; sehr viele Muster vor Ort; Preis: Festpreis nach Foto
 // (keine Ab-Preise); Dauer je nach Bauteil (keine Angabe); Teile können ausgebaut gebracht oder geschickt werden.
 // Mittelkonsole, Ziernaht, Steppung und perforiertes Leder stehen schon auf Leistungen-, Autositze- und Lenkrad-Seite.
@@ -26,7 +26,7 @@ const crumbs = [{ name: 'Start', path: '/' }, { name: 'Leistungen', path: '/leis
 const waText = 'Hallo Sattlerei Stern, ich möchte Teile im Innenraum mit Leder oder Alcantara beziehen lassen. Fahrzeug: ';
 
 const facts = [
-  { k: 'Bauteile', v: 'Dachhimmel, Armlehne und Mittelkonsole, Schaltsack, Handbremse, Türverkleidungen, Armaturenbrett' },
+  { k: 'Bauteile', v: 'Dachhimmel und Säulen, Armlehne und Mittelkonsole, Schaltsack, Handbremse, Türverkleidungen, Armaturenbrett' },
   { k: 'Material', v: 'Echtleder, Kunstleder und ausschließlich Original-Alcantara' },
   { k: 'Auswahl', v: 'Viele Muster für Material und Farbe in unserer Werkstatt' },
   { k: 'Preis', v: 'Festpreis nach Foto, bevor wir anfangen' },
@@ -36,8 +36,8 @@ const facts = [
 
 // Fotos in den Karten erst, wenn jedes Bauteil ein eigenes Foto hat – sonst wären die Karten unterschiedlich hoch.
 const bauteile: { icon: IconName; title: string; text: string; photo: Slot; href?: string; foot?: string }[] = [
-  { icon: 'roof', title: 'Dachhimmel und Sonnenblenden', photo: fotos['veredelung-dachhimmel'], href: svc('dachhimmel').href, foot: 'Mehr zum Dachhimmel',
-    text: 'Statt Standardstoff ein Himmel in Alcantara oder Leder, die Sonnenblenden passend dazu. Der Himmel wird dafür ausgebaut und komplett neu bezogen.' },
+  { icon: 'roof', title: 'Dachhimmel, Säulen und Sonnenblenden', photo: fotos['veredelung-dachhimmel'], href: svc('dachhimmel').href, foot: 'Mehr zum Dachhimmel',
+    text: 'Statt Standardstoff ein Himmel in Alcantara oder Leder, Säulenverkleidungen und Sonnenblenden passend dazu. Der Himmel wird dafür ausgebaut und komplett neu bezogen.' },
   { icon: 'seat', title: 'Armlehne und Mittelkonsole', photo: fotos['veredelung-armlehne'],
     text: 'Auf der Mittelarmlehne liegt der Arm bei jeder Fahrt. Sie ist deshalb oft als Erstes abgegriffen. Wir beziehen Deckel und Konsole neu, gern passend zu den Sitzen.' },
   { icon: 'needle', title: 'Schaltsack', photo: fotos['veredelung-schaltsack'],
@@ -60,7 +60,7 @@ const steps = [
 
 const faqs: Faq[] = [
   { q: 'Welche Teile im Innenraum können Sie mit Leder oder Alcantara beziehen?',
-    a: 'Zum Beispiel Dachhimmel und Sonnenblenden, Armlehne und Mittelkonsole, Schaltsack, Handbremshebel, Türverkleidungen und das Armaturenbrett. Lenkrad und Sitze beziehen wir ebenfalls neu. Fragen Sie gern auch nach anderen Teilen – ein Foto genügt.' },
+    a: 'Zum Beispiel Dachhimmel, Säulenverkleidungen und Sonnenblenden, Armlehne und Mittelkonsole, Schaltsack, Handbremshebel, Türverkleidungen und das Armaturenbrett. Lenkrad und Sitze beziehen wir ebenfalls neu. Fragen Sie gern auch nach anderen Teilen – ein Foto genügt.' },
   { q: 'Verwenden Sie echtes Alcantara?',
     a: 'Ja. Wir verarbeiten ausschließlich Original-Alcantara und keine Nachahmungen, die nur ähnlich aussehen.' },
   { q: 'Kann ich Material und Farbe vorher ansehen?',

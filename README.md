@@ -51,6 +51,6 @@ Am 17.12.2026 vom Inhaber bestätigt bzw. entschieden:
 - Aussagen zum Airbag (Seitenairbag-Naht, Airbag-Lenkrad, Sitzbelegungserkennung): auf Wunsch entfernt, nicht wieder aufnehmen
 - Dauer: Sitzreparatur und Sitzheizung reparieren rund 2 Stunden (Warteraum), Dachhimmel und Lenkrad rund 1 Tag, Sitzheizung nachrüsten rund 2 Tage
 - Hol- und Bringservice ja, Ersatzwagen nein; keine Garantie über die gesetzliche Gewährleistung hinaus; kein Meistertitel (nicht erwähnen); Kunden aus rund 50 km Umkreis
-- Am 19.12.2026 (Seite Innenraum veredeln): Dachhimmel, Armlehnen, Schaltsack, Handbremshebel, Türverkleidungen und Armaturenbrett mit Leder oder Alcantara (Airbag nicht erwähnen); ausschließlich echtes Alcantara; Echtleder und Kunstleder; sehr viele Muster vor Ort; Festpreis nach Foto; Dauer je nach Bauteil; Teile ausgebaut bringen oder per Post schicken möglich
+- Am 19.12.2026 (Seite Innenraum veredeln): Dachhimmel, Armlehnen, Schaltsack, Handbremshebel, Türverkleidungen, Armaturenbrett und Säulenverkleidungen mit Leder oder Alcantara (Airbag nicht erwähnen); ausschließlich echtes Alcantara; Echtleder und Kunstleder; sehr viele Muster vor Ort; Festpreis nach Foto; Dauer je nach Bauteil; Teile ausgebaut bringen oder per Post schicken möglich
 - Impressum überarbeitet, Datenschutzerklärung vom Inhaber freigegeben (`legalReviewed: true`), AGB neu unter `/agb` (alle ohne anwaltliche Prüfung)
 
