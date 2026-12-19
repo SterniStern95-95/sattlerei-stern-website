@@ -4,15 +4,30 @@ import ContactForm from '../components/ContactForm.astro';
 import ContactCard from '../components/ContactCard.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
+import Blocks from '../components/Blocks.astro';
 import { fotos } from '../data/fotos';
 import { site, mapsRouteUrl, mapsSearchUrl } from '../data/site';
+import { abs, faqSchema, type Faq } from '../lib/schema';
 
 const path = '/kontakt';
 const title = 'Kontakt & Anfahrt | Sattlerei Stern Kaltenkirchen';
 const description = `Sattlerei Stern, ${site.street}, ${site.zip} ${site.city}. Telefon & WhatsApp 0176 30461264, Mo–Fr 8–16 Uhr. Foto senden, Festpreis erhalten.`;
 const crumbs = [{ name: 'Start', path: '/' }, { name: 'Kontakt', path }];
+const url = abs(path);
+const faqs: Faq[] = [
+  { q: 'Wie erreiche ich Sie am schnellsten?',
+    a: `Per WhatsApp an ${site.phoneDisplay}: Foto vom Schaden schicken und das Fahrzeug nennen. Telefonisch erreichen Sie uns ${site.hoursShort.replace(' · ', ', ')}.` },
+  { q: 'Welche Fotos soll ich schicken?',
+    a: 'Ein Foto vom ganzen Sitz, Himmel oder Lenkrad und eine Nahaufnahme vom Schaden, am besten bei Tageslicht. Dazu Modell und Baujahr. Über das Formular können Sie bis zu fünf Fotos auf einmal schicken.' },
+  { q: 'Kann ich ohne Termin vorbeikommen?',
+    a: 'Am besten vereinbaren Sie vorher einen Termin, damit wir Zeit und Material für Sie bereithalten. Kürzere Reparaturen von rund zwei Stunden können Sie dann bei uns im Warteraum abwarten.' },
+  { q: 'Haben Sie samstags geöffnet?',
+    a: 'Samstags arbeiten wir nach Absprache. Fragen Sie einfach per WhatsApp oder Telefon nach einem Termin.' },
+  { q: 'Muss ich mein Auto selbst bringen?',
+    a: 'Nein. Auf Wunsch holen wir Ihr Fahrzeug ab und bringen es zurück. Termin und gegebenenfalls Kosten stimmen wir vorher ab. Einen Ersatzwagen können wir nicht stellen.' },
+];
 ---
-<Base {title} {description} {crumbs} pageType="ContactPage">
+<Base {title} {description} {crumbs} pageType="ContactPage" schema={[faqSchema(faqs, url)]}>
   <section class="section soft">
     <div class="wrap kontakt-grid">
       <div class="stack">
@@ -37,6 +52,8 @@ const crumbs = [{ name: 'Start', path: '/' }, { name: 'Kontakt', path }];
       </div>
     </div>
   </section>
+
+  <Blocks kind="faq" title="Fragen zur Anfrage und zum Termin" items={faqs} />
 </Base>
 
 <style>

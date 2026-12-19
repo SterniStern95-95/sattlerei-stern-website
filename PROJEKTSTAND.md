@@ -101,8 +101,12 @@ Reihenfolge nach Wirkung. Jeder Step wird einzeln umgesetzt, als Pull Request vo
    - Ratgeber-Artikel verlinkt jetzt direkt auf `/autositze-neu-beziehen`.
    - Vom Inhaber zu bestätigen: Bei größeren Oldtimer-Arbeiten wird eine Besichtigung angeboten (so auf der Seite formuliert).
    - Motorrad, Boot und Möbel bekommen erst mit echten Fotos eigene Seiten.
-4. **Nächster Step – FAQ und Inhalte der übrigen Seiten:** Ziel 6–8 echte Kundenfragen pro Hauptseite. Erledigt für Startseite, Kernseiten und die neuen Leistungsseiten. Offen: Für Autohäuser (4 Fragen, 341 Wörter), Leistungen-Übersicht, Über uns und Kontakt (keine Fragen).
-5. **Ratgeber:** 1–2 Artikel im Monat aus eigener Erfahrung, z. B. „Dachhimmel hängt durch: warum Kleben selten hält“, „Leasingrückgabe: Sitzschäden vorher reparieren“, „Lenkrad abgegriffen: neu beziehen statt tauschen“, Fallbeispiele je Fahrzeug. Ab drei Artikeln den Ratgeber ins Hauptmenü holen.
+4. **Umgesetzt, wartet auf Freigabe – FAQ und Inhalte der übrigen Seiten** (19.12.2026, Pull Request #14, baut auf #13 auf):
+   - Für Autohäuser: 341 → ca. 1.020 Wörter, „Zusammenarbeit auf einen Blick“, Nutzen und Zielgruppen (Autohäuser, Werkstätten, Aufbereiter, Camper-Händler), sechs verlinkte typische Aufträge, Ab-Preise zur Orientierung, was für den Festpreis gebraucht wird, Region, 8 FAQ, Abschlussband.
+   - Leistungen-Übersicht: Abschnitt „So finden Sie die richtige Leistung“ und 6 FAQ (705 → ca. 1.070 Wörter), Link zur Seite für Betriebe.
+   - Über uns: „Was uns wichtig ist“ (nur bestätigte Versprechen) und 5 FAQ. Kontakt: 5 FAQ zu Anfrage, Fotos, Termin, Samstag und Abholung.
+   - Alle Fragen sind neu formuliert, damit sie sich nicht mit der Startseite doppeln.
+5. **Nächster Step – Ratgeber:** 1–2 Artikel im Monat aus eigener Erfahrung, z. B. „Dachhimmel hängt durch: warum Kleben selten hält“, „Leasingrückgabe: Sitzschäden vorher reparieren“, „Lenkrad abgegriffen: neu beziehen statt tauschen“, Fallbeispiele je Fahrzeug. Ab drei Artikeln den Ratgeber ins Hauptmenü holen.
 6. **Außerhalb der Website:** Google-Bewertungen (Note, Anzahl und Bewertungslink in `site.ts` eintragen), Einträge in Branchenverzeichnissen mit identischen Firmendaten. Öffnungszeiten im Google-Profil prüfen: Laut Google-Ads-Bericht vom 19.12.2026 steht dort Mo–Fr 10–18 Uhr, auf der Website Mo–Fr 8–16 Uhr.
 
 ## Offene Punkte
