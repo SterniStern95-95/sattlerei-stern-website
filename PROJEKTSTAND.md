@@ -128,6 +128,6 @@ Gebaut am 11.12.2026 (Pull Request „Ratgeber mit Schreib-Oberfläche“).
 
 ## Google Ads (Dezember 2026)
 
-- Am 19.12.2026 vorbereitet: zwei pausierte Suchkampagnen – „Reparaturen“ (Sitze, Seitenwange, Ledersitz, Dachhimmel, Sitzheizung reparieren; 40 km) und „Alcantara & Innenraum“ (Alcantara-Himmel, Türverkleidung, Armaturenbrett; 50 km). Lenkrad, Sitzheizung-Nachrüstung und Sitz-Neubezug werden auf Wunsch des Inhabers nicht beworben. Dazu Importdateien für den Google Ads Editor und eine Excel-Planung. Nichts davon ist aktiv; Werbekosten entstehen erst nach Freigabe.
+- Am 19.12.2026 vorbereitet: zwei pausierte Suchkampagnen – „Reparaturen“ (Sitze, Seitenwange, Ledersitz, Dachhimmel, Sitzheizung reparieren; 40 km) und „Alcantara & Innenraum“ (echtes Alcantara: Himmel, Säulen, Türverkleidung, Armaturenbrett, Mittelkonsole, Sitze; 50 km). Lenkrad, Sitzheizung-Nachrüstung und Sitz-Neubezug in Leder oder Stoff werden auf Wunsch des Inhabers nicht beworben. Dazu Importdateien für den Google Ads Editor und eine Excel-Planung. Nichts davon ist aktiv; Werbekosten entstehen erst nach Freigabe.
 - Conversion-Tracking im Zweig `google-ads-tracking` vorbereitet (Einwilligungsbanner, Google-Ads-Tag erst nach Zustimmung, Formular zählt nur nach erfolgreichem Versand). Inaktiv, solange in `src/data/tracking.ts` keine ID steht. Details und Vorschlag für die Datenschutzerklärung: `docs/google-ads-tracking.md`.
-- Offen: eigene Zielseite „Alcantara im Innenraum“ (Angaben des Inhabers fehlen noch), Öffnungszeiten im Google-Profil auf Mo–Fr 8–17 Uhr prüfen.
+- Offen: Zielseite „Alcantara im Innenraum“ als Entwurf in PR #17, Öffnungszeiten im Google-Profil auf Mo–Fr 8–17 Uhr prüfen.
