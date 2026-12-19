@@ -31,6 +31,8 @@ export const services: Service[] = [
     short: 'Heizmatten unter dem Bezug, Schalter nach Wunsch – unsichtbar eingebaut.' },
   { id: 'neubezug', label: 'Autositze neu beziehen', href: '/autositze-neu-beziehen', group: 'auto', icon: 'needle',
     short: 'Komplett neue Bezüge in Leder, Alcantara oder Stoff – Naht und Farbe nach Wunsch.' },
+  { id: 'alcantara', label: 'Alcantara im Innenraum', href: '/alcantara-innenraum', group: 'auto', icon: 'needle',
+    short: 'Himmel, Säulen, Verkleidungen und Sitze in echtem Alcantara.' },
   { id: 'lenkrad', label: 'Lenkrad neu beziehen', href: '/lenkrad-neu-beziehen', group: 'auto', icon: 'wheel', price: 'lenkrad',
     short: 'Abgegriffenes Lenkrad in Leder oder Alcantara, auf Wunsch mit Ziernaht.' },
   { id: 'verkleidung', label: 'Türverkleidung & Armaturenbrett', href: '/leistungen#tuerverkleidung-armaturenbrett', group: 'auto', icon: 'needle',

@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Facts from '../components/Facts.astro';
+import FotoCheck from '../components/FotoCheck.astro';
+import Icon from '../components/Icon.astro';
+import { fotos } from '../data/fotos';
+import { site, holBring } from '../data/site';
+import { svc } from '../data/pages';
+import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
+
+// Eigene Leistungsseite für Alcantara-Arbeiten (Zielseite der Google-Anzeigen „Alcantara & Innenraum“).
+// Fakten: Inhaber-Angaben vom 19.12.2026 (echtes Alcantara; Himmel, Säulen, Sonnenblenden, Türverkleidungen,
+// Armaturenbrett, Mittelkonsole und Sitze; kein Ab-Preis, keine Dauer), Dachhimmel-Seite (Ablauf Himmel),
+// Leistungen-Seite (Verkleidungen „passend zu den Sitzen oder bewusst abgesetzt“), Neubezug-Seite
+// (Kombination Wangen Leder / Mittelbahnen Alcantara). Foto oben: Alcantara-Himmel aus der eigenen Werkstatt.
+const path = '/alcantara-innenraum';
+const url = abs(path);
+const title = 'Alcantara im Innenraum | Sattlerei Stern Kaltenkirchen';
+const description = 'Dachhimmel, Säulen, Verkleidungen und Sitze in echtem Alcantara – originalnah oder als Akzent. Festpreis nach Foto, Werkstatt in Kaltenkirchen bei Hamburg.';
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Leistungen', path: '/leistungen' }, { name: 'Alcantara im Innenraum', path }];
+const waText = 'Hallo Sattlerei Stern, ich interessiere mich für Alcantara im Innenraum. Fahrzeug: ';
+
+const facts = [
+  { k: 'Material', v: 'Echtes Alcantara, auf Wunsch mit Leder kombiniert' },
+  { k: 'Teile', v: 'Dachhimmel, Säulen, Sonnenblenden, Türverkleidungen, Armaturenbrett, Mittelkonsole und Sitze' },
+  { k: 'Umfang', v: 'Einzelne Teile oder der ganze Innenraum' },
+  { k: 'Preis', v: 'Festpreis nach Foto und Absprache' },
+  { k: 'Abholung', v: holBring },
+];
+
+const steps = [
+  { t: 'Fotos & Wunsch', d: 'Schicken Sie Fotos der Teile und nennen Sie Ihr Fahrzeug. Sagen Sie uns, was in Alcantara bezogen werden soll.' },
+  { t: 'Beratung & Festpreis', d: 'Wir besprechen Farbe und Umfang mit Ihnen und nennen einen Festpreis, bevor wir anfangen.' },
+  { t: 'Ausbauen & neu beziehen', d: 'Die Teile werden schonend ausgebaut. Beim Himmel entfernen wir alten Stoff und Schaum vollständig, bevor das Alcantara aufgebracht wird.' },
+  { t: 'Einbau & Übergabe', d: 'Alles wird wieder eingebaut und geprüft. Sie bekommen Ihr Fahrzeug mit neuem Innenraum zurück.' },
+];
+
+const faqs: Faq[] = [
+  { q: 'Verarbeiten Sie echtes Alcantara?',
+    a: 'Ja, wir verarbeiten echtes Alcantara.' },
+  { q: 'Welche Teile können Sie in Alcantara beziehen?',
+    a: 'Dachhimmel, A-, B- und C-Säulen, Sonnenblenden, Türverkleidungen, Armaturenbrett, Mittelkonsole und Sitze. Sie entscheiden, ob es nur ein Teil sein soll, zum Beispiel der Himmel, oder der ganze Innenraum.' },
+  { q: 'Was kostet ein Dachhimmel oder Innenraum in Alcantara?',
+    a: 'Das hängt vom Fahrzeug, von den Teilen und vom Umfang ab. Einen pauschalen Preis nennen wir deshalb nicht. Schicken Sie uns Fotos – Sie bekommen einen Festpreis, bevor wir anfangen.' },
+  { q: 'Kann ich Alcantara mit Leder kombinieren?',
+    a: 'Ja. Bei Sitzen zum Beispiel Wangen in Leder und Mittelbahnen in Alcantara. Verkleidungen beziehen wir passend zu den Sitzen oder bewusst abgesetzt.' },
+  { q: 'Holen Sie das Fahrzeug ab?',
+    a: 'Auf Wunsch holen wir Ihr Fahrzeug ab und bringen es zurück. Einen Ersatzwagen können wir nicht stellen.' },
+];
+---
+<Base {title} {description} {crumbs} {waText}
+  schema={[serviceSchema(url, 'Alcantara im Innenraum', description, 'Autosattlerei'), faqSchema(faqs, url)]}>
+  <PageHero h1="Alcantara im Innenraum" {crumbs} {waText}
+    photo={{ single: fotos['start-dachhimmel'], alt: 'Dachhimmel und Sonnenblenden in grauem Alcantara' }}
+    chips={['Echtes Alcantara', 'Dachhimmel', 'Säulen', 'Verkleidungen', 'Sitze']}>
+    <p>Wir beziehen Dachhimmel, Säulen, Sonnenblenden, Türverkleidungen, Armaturenbrett, Mittelkonsole und Sitze in echtem Alcantara – originalnah oder als bewusster Akzent.</p>
+    <p>Schicken Sie uns Fotos und sagen Sie, was Sie sich vorstellen. Sie bekommen einen Festpreis, bevor wir anfangen.</p>
+  </PageHero>
+
+  <Facts title="Alcantara im Innenraum auf einen Blick" items={facts} />
+
+  <section class="section soft" aria-labelledby="h-teile">
+    <div class="wrap">
+      <h2 id="h-teile" class="sec-head">Was wir in Alcantara beziehen</h2>
+      <div class="grid-cards">
+        <div class="card"><span class="card-icon"><Icon name="roof" /></span><h3>Dachhimmel, Säulen und Sonnenblenden</h3><p>Der Himmel wird ausgebaut, alter Stoff und Schaum kommen vollständig herunter, dann wird er neu bezogen – auf Wunsch mit passenden Säulen und Sonnenblenden.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="needle" /></span><h3>Türverkleidung, Armaturenbrett und Mittelkonsole</h3><p>Abgewetzte Armlehnen, eingerissene Türverkleidungen oder ein rissiges Armaturenbrett – neu bezogen, passend zu den Sitzen oder bewusst abgesetzt.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="seat" /></span><h3>Sitze</h3><p>Komplett in Alcantara oder kombiniert, zum Beispiel Wangen in Leder und Mittelbahnen in Alcantara. Farbe und Naht nach Ihrem Wunsch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <Blocks kind="steps" title="So läuft es ab" items={steps} />
+
+  <section class="section soft" aria-labelledby="h-preis">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 id="h-preis">Was kostet Alcantara im Innenraum?</h2>
+        <p>Einen Einheitspreis gibt es nicht, weil Fahrzeuge und Wünsche sehr unterschiedlich sind. Den Festpreis nennen wir Ihnen, nachdem wir Fotos gesehen und Ihre Wünsche besprochen haben – bevor wir anfangen. Der Preis hängt vor allem ab von</p>
+        <ul>
+          <li>den <strong>Teilen</strong>, die bezogen werden sollen, etwa nur der Himmel oder auch Säulen, Verkleidungen und Sitze,</li>
+          <li>der <strong>Größe des Fahrzeugs</strong> und davon, ob ein Schiebedach dazukommt,</li>
+          <li>der <strong>Gestaltung</strong>, zum Beispiel Alcantara mit Leder kombiniert.</li>
+        </ul>
+        <p>Geht es nur um einen hängenden Himmel im Originalton, lesen Sie auf unserer Seite <a href={svc('dachhimmel').href}>Dachhimmel reparieren</a> weiter.</p>
+      </div>
+      <FotoCheck {waText}
+        items={['Fotos der Teile, die bezogen werden sollen', 'Fahrzeugmodell und Baujahr', 'Ihre Wunschfarbe, falls Sie sie schon wissen']}
+        note="Über das Formular können Sie bis zu fünf Fotos auf einmal schicken." />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-region">
+    <div class="wrap prose">
+      <h2 id="h-region">Alcantara-Arbeiten in Kaltenkirchen – für Hamburg und Umgebung</h2>
+      <p>Wir arbeiten in unserer Werkstatt in {site.city}, an der A7 zwischen Hamburg und Neumünster, für Fahrzeuge aller Marken. Für eine Beratung am Fahrzeug vereinbaren Sie am besten vorher einen Termin; geöffnet ist {site.hoursShort.replace(' · ', ', ')}.</p>
+    </div>
+  </section>
+
+  <Blocks kind="faq" title="Häufige Fragen zu Alcantara" items={faqs} soft />
+  <Blocks kind="related" title="Passt dazu" ids={['dachhimmel', 'neubezug', 'verkleidung', 'seitenwange']} />
+  <Blocks kind="cta" title="Alcantara im Innenraum?" text={`Schicken Sie uns Fotos und Ihre Wünsche – Sie bekommen einen Festpreis. ${site.hoursShort}.`} {waText} />
+</Base>
