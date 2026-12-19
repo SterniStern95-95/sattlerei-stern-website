@@ -2,10 +2,14 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Blocks from '../components/Blocks.astro';
+import Facts from '../components/Facts.astro';
+import FotoCheck from '../components/FotoCheck.astro';
+import Icon from '../components/Icon.astro';
 import InfoCard from '../components/InfoCard.astro';
 import Refs from '../components/Refs.astro';
 import { fotos } from '../data/fotos';
-import { site, priceText, preisSatz } from '../data/site';
+import { site, prices, priceText, preisSatz, dauer } from '../data/site';
+import { svc } from '../data/pages';
 import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
 
 const path = '/ledersitz-reparieren';
@@ -15,34 +19,45 @@ const description = 'Riss im Ledersitz, gebrochenes oder abgeriebenes Leder? Wir
 const crumbs = [{ name: 'Start', path: '/' }, { name: 'Sitzreparatur', path: '/sitzreparatur' }, { name: 'Ledersitz', path }];
 const waText = 'Hallo Sattlerei Stern, mein Ledersitz ist beschädigt. Ich schicke Ihnen Fotos – Fahrzeug: ';
 
+const facts = [
+  { k: 'Preis', v: `${priceText('ledersitz')} – Festpreis nach Foto` },
+  { k: 'Dauer', v: `In der Regel ${dauer.sitzreparatur}, Warten im Warteraum möglich` },
+  { k: 'Lederarten', v: 'Glattleder, Nappa, perforiertes Leder und Kunstleder' },
+  { k: 'Vorgehen', v: 'Beschädigtes Feld neu einnähen statt spachteln oder überkleben' },
+  { k: 'Farbe', v: 'Abgleich mit Materialprobe, bevor wir anfangen' },
+  { k: 'Werkstatt', v: `${site.city} an der A7, ${site.hoursShort}` },
+];
+
 const faqs: Faq[] = [
   { q: 'Kann man einen Riss im Ledersitz einfach kleben oder spachteln?',
     a: 'Bei Rissen, die durch Belastung entstehen – etwa an der Sitzfläche oder Wange – hält das meist nicht lange, weil das Leder an dieser Stelle weiter arbeitet. Dauerhaft ist es, das beschädigte Lederfeld zu ersetzen.' },
   { q: 'Bekommen Sie passendes Leder für meinen Sitz?',
     a: 'Wir suchen Leder, das in Farbe, Narbung und Stärke möglichst nah am Original liegt – auch perforiertes Leder und Nappa. Bei stark gealtertem Leder kann ein leichter Farbunterschied bleiben; das zeigen wir Ihnen vorher.' },
   { q: 'Wie lange dauert die Reparatur?',
-    a: 'In der Regel rund zwei Stunden. In der Zeit können Sie bei uns im Warteraum warten.' },
+    a: 'Eine Lederreparatur dauert in der Regel rund zwei Stunden – Zeit, die Sie in unserem Warteraum verbringen können. Sind mehrere Felder betroffen, sagen wir Ihnen vorher, wie lange es dauert.' },
   { q: 'Was kostet die Reparatur eines Ledersitzes?',
-    a: `${preisSatz('ledersitz', 'Die Reparatur eines Ledersitzes')}Der genaue Preis hängt davon ab, wie viele Felder ersetzt werden und um welches Leder es sich handelt. Schicken Sie uns ein Foto – Sie bekommen einen Festpreis, bevor wir anfangen.` },
-  { q: 'Mein Auto ist geleast – lohnt sich die Reparatur vor der Rückgabe?',
-    a: 'Häufig ja: Schäden am Sitz werden bei der Rückgabe in Rechnung gestellt, und eine fachgerechte Teilreparatur ist in vielen Fällen günstiger. Ob die Stelle später auffällt, hängt vor allem vom Zustand des übrigen Bezugs ab – das sagen wir Ihnen vorher ehrlich.' },
+    a: `${preisSatz('ledersitz', 'Die Reparatur eines Ledersitzes')}Der genaue Preis hängt davon ab, wie viele Felder ersetzt werden und um welches Leder es sich handelt. Nach einem Foto bekommen Sie von uns einen Festpreis – vor Beginn der Arbeit.` },
+  { q: 'Woran erkenne ich, ob mein Sitz aus Leder oder Kunstleder ist?',
+    a: 'Oft steht es in der Ausstattungsliste des Fahrzeugs. Echtes Leder hat meist eine leicht unregelmäßige Narbung, Kunstleder wirkt oft sehr gleichmäßig. Sie müssen es aber nicht wissen: Schicken Sie uns ein Foto, wir sagen es Ihnen.' },
   { q: 'Reparieren Sie auch Kunstleder?',
     a: 'Ja. Kunstleder reißt mit den Jahren oft ein oder blättert ab. Wie bei Leder ersetzen wir das betroffene Feld durch passendes Material.' },
+  { q: 'Riss im Leder und bald Leasingrückgabe – lohnt sich die Reparatur?',
+    a: 'Häufig ja: Ein Riss oder ein Loch im Leder wird bei der Rückgabe meist als Schaden berechnet. Mit unserem Festpreis nach Foto können Sie vorher vergleichen. Ob die Stelle später auffällt, hängt vom Zustand des übrigen Leders ab – das sagen wir Ihnen ehrlich.' },
   { q: 'Wann lohnt sich ein kompletter Neubezug?',
     a: 'Wenn mehrere Felder brüchig sind oder das Leder insgesamt ausgetrocknet ist. Dann ist ein Neubezug oft die bessere Investition – auch, weil Sie Farbe und Naht frei wählen können.' },
-  { q: 'Wie pflege ich meine Ledersitze richtig?',
-    a: 'Regelmäßig mit einem milden Lederreiniger säubern und anschließend mit Lederpflege nachfetten – besonders nach dem Sommer. Direkte Sonne und Hitze trocknen Leder aus; Risse entstehen dann vor allem an den stark beanspruchten Stellen.' },
 ];
 ---
 <Base {title} {description} {crumbs} {waText}
-  schema={[serviceSchema(url, 'Ledersitz reparieren', description, 'Autositz-Reparatur'), faqSchema(faqs, url)]}>
+  schema={[serviceSchema(url, 'Ledersitz reparieren', description, 'Autositz-Reparatur', prices.ledersitz), faqSchema(faqs, url)]}>
   <PageHero h1="Ledersitz reparieren lassen" {crumbs} {waText}
     photo={{ vorher: fotos['ledersitz-hero-vorher'], nachher: fotos['ledersitz-hero-nachher'], alt: 'Ledersitz mit Riss' }} chips={['Glattleder', 'Nappa', 'Perforiert', 'Kunstleder', priceText('ledersitz')]}>
     <p>Leder ist robust – aber nicht unverwüstlich. Hitze, Sonne und das ständige Ein- und Aussteigen trocknen es aus. Dann entstehen Risse, Brüche und abgeriebene Stellen, die sich mit der Zeit vergrößern.</p>
     <p>Wir reparieren Ledersitze dauerhaft: Das beschädigte Feld wird durch passendes Leder ersetzt, Nähte und Steppungen wie im Original nachgearbeitet.</p>
   </PageHero>
 
-  <section class="section" aria-labelledby="h-schaeden">
+  <Facts title="Ledersitz reparieren auf einen Blick" items={facts} />
+
+  <section class="section soft" aria-labelledby="h-schaeden">
     <div class="wrap">
       <h2 id="h-schaeden" class="sec-head">Diese Schäden am Ledersitz reparieren wir</h2>
       <div class="grid-cards">
@@ -54,24 +69,87 @@ const faqs: Faq[] = [
     </div>
   </section>
 
-  <section class="section soft" aria-labelledby="h-wie">
+  <section class="section" aria-labelledby="h-ursachen">
     <div class="wrap prose">
-      <h2 id="h-wie">Teilreparatur statt Spachtelmasse</h2>
-      <p>Viele „Smart-Repair“-Lösungen füllen Risse mit Füller und färben darüber. Auf stark beanspruchten Flächen arbeitet das Leder aber weiter – der Riss kann nach einiger Zeit wieder aufgehen.</p>
-      <p>Wir gehen den handwerklichen Weg: Der Sitz wird ausgebaut, der Bezug abgenommen und das beschädigte <strong>Lederfeld neu zugeschnitten und eingenäht</strong>. Ist das Polster darunter eingedrückt, bauen wir es gleich mit auf. So hält die Reparatur so lange wie der Rest des Sitzes.</p>
-      <h2>Wovon der Preis abhängt</h2>
-      <ul>
-        <li><strong>Anzahl und Größe</strong> der Felder, die ersetzt werden müssen</li>
-        <li><strong>Lederart</strong>: Glattleder, Nappa, perforiert oder Kunstleder</li>
-        <li><strong>Sitzaufbau</strong>: Sitzheizung, Belüftung, elektrische Verstellung</li>
-        <li>ob das <strong>Polster</strong> erneuert werden muss</li>
-      </ul>
-      <p>Schicken Sie uns ein Foto – Sie bekommen einen Festpreis, bevor wir anfangen. Betrifft der Schaden nur die Wange, lesen Sie auch unsere Seite zur <a href="/seitenwange-reparieren">Reparatur der Seitenwange</a>.</p>
+      <h2 id="h-ursachen">Warum Leder reißt</h2>
+      <p>Leder ist eine Haut. Es bleibt geschmeidig, solange es genug Feuchtigkeit und Fett enthält. Im Auto wird ihm beides entzogen: Im Sommer heizt sich der Innenraum stark auf, durch die Scheiben fällt UV-Licht direkt auf die Sitze, und im Winter trocknet die Heizungsluft das Leder weiter aus. Hautfett, Schweiß und Staub setzen sich in die Poren und machen die Oberfläche spröde.</p>
+      <p>Wo das Leder dann ständig gebogen wird, bricht es zuerst: in den Knickfalten der Sitzfläche, an der Vorderkante und an der Seitenwange. Aus feinen Haarrissen werden so mit der Zeit offene Risse, die sich bei jeder Fahrt etwas weiter öffnen.</p>
     </div>
   </section>
 
-  <Refs title="Referenzen: Ledersitze" leistung={['ledersitz', 'seitenwange']} ohne={fotos['ledersitz-hero-vorher'].src} examples={['Riss in der Sitzfläche, Glattleder', 'Abrieb an der Wange, Nappa', 'Brandloch, perforiertes Leder']} />
-  <Blocks kind="faq" title="Häufige Fragen zur Lederreparatur" items={faqs} soft />
-  <Blocks kind="related" title="Das könnte Sie auch interessieren" ids={['seitenwange', 'neubezug', 'polster', 'lenkrad']} />
+  <section class="section soft" aria-labelledby="h-lederarten">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-lederarten">Welches Leder hat Ihr Sitz?</h2>
+        <p class="lead">Für eine Reparatur, die nicht auffällt, muss das neue Feld zur Lederart passen. Hier die vier häufigsten Varianten im Auto.</p>
+      </div>
+      <div class="grid-cards">
+        <div class="card"><span class="card-icon"><Icon name="seat" /></span><h3>Glattleder</h3><p>Das übliche Autoleder mit gleichmäßig geprägter, versiegelter Oberfläche. Widerstandsfähig, aber an Knickstellen anfällig, wenn es austrocknet.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="needle" /></span><h3>Nappa</h3><p>Besonders weiches, feines Leder. Es fühlt sich angenehm an, zeigt aber Abrieb und Falten früher. Beim Ersatz achten wir auf ähnliche Weichheit und Stärke.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="check" /></span><h3>Perforiertes Leder</h3><p>Leder mit kleinen Löchern, oft bei Sitzen mit Heizung oder Belüftung. Das neue Feld muss im Lochbild zum Rest des Sitzes passen.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="shield" /></span><h3>Kunstleder</h3><p>Kunststoffbeschichtetes Gewebe. Mit den Jahren wird die Beschichtung hart, reißt ein oder blättert ab. Auch hier ersetzen wir das betroffene Feld.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-wie">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 id="h-wie">Teilreparatur statt Spachtelmasse</h2>
+        <p>Viele „Smart-Repair“-Lösungen füllen Risse mit Füller und färben darüber. Auf stark beanspruchten Flächen arbeitet das Leder aber weiter – der Riss kann nach einiger Zeit wieder aufgehen.</p>
+        <p>Wir gehen den handwerklichen Weg: Der Sitz wird ausgebaut, der Bezug abgenommen und das beschädigte <strong>Lederfeld neu zugeschnitten und eingenäht</strong>. Ist das Polster darunter eingedrückt, bauen wir es gleich mit auf. So hält die Reparatur so lange wie der Rest des Sitzes.</p>
+        <h3>Was in welchem Fall hilft</h3>
+        <ul>
+          <li><strong>Leder matt oder leicht verfärbt, aber ganz:</strong> Hier reichen oft eine gründliche Reinigung und Pflege. Eine Reparatur ist noch nicht nötig.</li>
+          <li><strong>Feine Risse an wenig belasteten Stellen:</strong> Je nach Lage kann man noch abwarten und das Leder pflegen. Behalten Sie die Stelle im Blick.</li>
+          <li><strong>Offene Risse, Löcher oder durchgescheuerte Stellen:</strong> Hier hilft nur, das Feld zu ersetzen. Je früher, desto eher bleibt es bei einem einzelnen Feld.</li>
+        </ul>
+        <p>Schicken Sie uns im Zweifel ein Foto. Wir sagen Ihnen ehrlich, ob sich eine Reparatur schon lohnt oder ob Pflege noch reicht.</p>
+        <h2>Wovon der Preis abhängt</h2>
+        <p>{preisSatz('ledersitz', 'Die Reparatur eines Ledersitzes')}Entscheidend sind vor allem:</p>
+        <ul>
+          <li><strong>Anzahl und Größe</strong> der Felder, die ersetzt werden müssen</li>
+          <li><strong>Lederart</strong>: Glattleder, Nappa, perforiert oder Kunstleder</li>
+          <li><strong>Sitzaufbau</strong>: Sitzheizung, Belüftung, elektrische Verstellung</li>
+          <li>ob das <strong>Polster</strong> erneuert werden muss</li>
+        </ul>
+        <p>Betrifft der Schaden nur die Wange, lesen Sie auch unsere Seite zur <a href={svc('seitenwange').href}>Reparatur der Seitenwange</a>.</p>
+      </div>
+      <FotoCheck {waText}
+        items={['Ein Foto vom ganzen Sitz bei Tageslicht', 'Eine Nahaufnahme vom Riss oder Loch', 'Fahrzeugmodell und Baujahr', 'Falls sichtbar: Lochung, Ziernähte oder Steppung']}
+        note="Über das Formular können Sie bis zu fünf Fotos auf einmal schicken." />
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="h-pflege">
+    <div class="wrap prose">
+      <h2 id="h-pflege">So bleibt Ihr Leder länger in gutem Zustand</h2>
+      <ol>
+        <li><strong>Regelmäßig reinigen:</strong> Staub und Schmutz wirken wie feines Schleifmittel. Saugen Sie die Sitze ab und reinigen Sie das Leder mit einem milden Lederreiniger und einem weichen Tuch.</li>
+        <li><strong>Nachfetten:</strong> Nach der Reinigung eine passende Lederpflege auftragen, besonders nach dem Sommer und nach der Heizperiode.</li>
+        <li><strong>Sonne meiden:</strong> Im Sommer möglichst im Schatten parken oder einen Sonnenschutz in die Frontscheibe legen.</li>
+        <li><strong>Vorsichtig einsteigen:</strong> Nicht über die Wange rutschen und Gegenstände aus den Gesäßtaschen nehmen.</li>
+        <li><strong>Früh reagieren:</strong> Eine offene Naht oder ein kleiner Riss lässt sich mit wenig Aufwand beheben. Wartet man zu lange, wird der Schaden größer.</li>
+      </ol>
+      <p>Lenkrad und Schaltknauf altern übrigens aus denselben Gründen. Ist das Leder dort abgegriffen, lohnt sich ein Blick auf <a href={svc('lenkrad').href}>Lenkrad neu beziehen</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-region">
+    <div class="wrap prose">
+      <h2 id="h-region">Ledersitze reparieren für Kaltenkirchen und Umgebung</h2>
+      <p>Wir reparieren Ledersitze aller Marken in unserer Werkstatt in {site.city}, an der A7 zwischen Hamburg und Neumünster. Die meisten Lederreparaturen dauern rund zwei Stunden, sodass Sie bei uns warten können. Im Umkreis von rund 50 Kilometern ist die Werkstatt gut zu erreichen, etwa aus Quickborn, Elmshorn, Bad Bramstedt, Bad Segeberg oder Hamburg. Sind mehrere Felder brüchig, sprechen wir mit Ihnen über einen <a href={svc('neubezug').href}>Neubezug der Autositze</a>.</p>
+    </div>
+  </section>
+
+  <Refs title="Referenzen: Ledersitze" leistung={['ledersitz', 'seitenwange']} ohne={fotos['ledersitz-hero-vorher'].src} examples={['Riss in der Sitzfläche, Glattleder', 'Abrieb an der Wange, Nappa', 'Brandloch, perforiertes Leder']} soft />
+  <Blocks kind="faq" title="Häufige Fragen zur Lederreparatur" items={faqs} />
+  <Blocks kind="related" title="Das könnte Sie auch interessieren" ids={['seitenwange', 'neubezug', 'polster', 'lenkrad']} soft />
   <Blocks kind="cta" title="Riss im Ledersitz?" text={`Schicken Sie uns ein Foto – Festpreis vorab. Werkstatt in ${site.city}, ${site.hoursShort}.`} {waText} />
 </Base>
+
+<style>
+  .two-col { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .two-col :global(.fcheck) { position: sticky; top: 100px; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .two-col :global(.fcheck) { position: static; } }
+</style>

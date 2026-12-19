@@ -62,10 +62,21 @@ export const webPageSchema = (url: string, name: string, description: string, ha
   ...(hasCrumbs ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
 });
 
-export const serviceSchema = (url: string, name: string, description: string, serviceType: string) => ({
+/** Leistung. Mit minPrice wird der Ab-Preis (inkl. MwSt.) als Angebot ausgezeichnet, mit unit z. B. „pro Sitz“. */
+export const serviceSchema = (url: string, name: string, description: string, serviceType: string, minPrice?: number | null, unit?: string) => ({
   '@type': 'Service', '@id': `${url}#service`, name, description, serviceType, url,
   provider: { '@id': id('betrieb') },
   areaServed: [site.city, ...site.area].map((n) => ({ '@type': 'City', name: n })),
+  ...(minPrice ? {
+    offers: {
+      '@type': 'Offer', url, priceCurrency: 'EUR',
+      priceSpecification: {
+        '@type': unit ? 'UnitPriceSpecification' : 'PriceSpecification',
+        minPrice, priceCurrency: 'EUR', valueAddedTaxIncluded: true,
+        ...(unit ? { unitText: unit } : {}),
+      },
+    },
+  } : {}),
 });
 
 /** Ratgeber-Artikel. Autor und Herausgeber ist der Betrieb. */
