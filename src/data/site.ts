@@ -24,7 +24,7 @@ export const site = {
   vatId: 'DE319616594',
   instagram: 'https://www.instagram.com/sattlerei_stern/',
   /** Kurzlink zum Google-Unternehmensprofil */
-  googleProfile: 'https://share.google/dlSaJWw5wlltkYL7i',
+  googleProfile: 'https://share.google/eOozIfPt8ATJB5axW', // vom Inhaber am 19.12.2026 genannt
   /** TODO: In Google Maps → Profil → „Teilen" den dauerhaften Link (maps.google.com/?cid=…) eintragen */
   googleMapsUrl: null as string | null,
   /** TODO: Link „Rezension schreiben" aus dem Google-Unternehmensprofil eintragen */
@@ -34,9 +34,9 @@ export const site = {
   googleReviewCount: null as number | null,
   /** TODO: Koordinaten aus Google Maps (Rechtsklick auf den Standort) */
   geo: null as { lat: number; lng: number } | null,
-  hoursShort: 'Mo–Fr 8–16 Uhr · Sa nach Absprache',
+  hoursShort: 'Mo–Fr 8–17 Uhr · Sa nach Absprache', // vom Inhaber am 19.12.2026 bestätigt
   /** Öffnungszeiten für Anzeige „jetzt geöffnet" und strukturierte Daten (0 = Sonntag) */
-  hours: { days: [1, 2, 3, 4, 5], open: '08:00', close: '16:00' },
+  hours: { days: [1, 2, 3, 4, 5], open: '08:00', close: '17:00' },
   area: ['Hamburg', 'Norderstedt', 'Henstedt-Ulzburg', 'Quickborn', 'Bad Bramstedt', 'Bad Segeberg', 'Neumünster', 'Elmshorn'],
   /** Graue Platzhalter für noch fehlende Fotos anzeigen (Bildplätze: src/data/fotos.ts).
    *  Vor dem Livegang: Fotos ergänzen ODER auf false setzen – dann verschwinden leere Bildplätze. */
