@@ -77,6 +77,7 @@ export const nav: NavItem[] = [
     ],
   },
   { label: 'Für Autohäuser', href: '/fuer-autohaeuser' },
+  { label: 'Ratgeber', href: '/ratgeber' },
   { label: 'Über uns', href: '/ueber-uns' },
   { label: 'Kontakt', href: '/kontakt' },
 ];
@@ -84,5 +85,5 @@ export const nav: NavItem[] = [
 /** Seiten, die nicht in die Sitemap gehören (zusätzlich noindex) */
 export const noindexPaths = ['/danke', '/datenschutz', '/404', '/admin'];
 
-/** Ratgeber: Übersicht unter /ratgeber, Artikel in src/content/ratgeber/ (Link im Footer, Spalte „Sattlerei Stern“) */
+/** Ratgeber: Übersicht unter /ratgeber, Artikel in src/content/ratgeber/ (im Hauptmenü seit SEO-Step 5 und im Footer, Spalte „Sattlerei Stern“) */
 export const ratgeberHref = '/ratgeber';

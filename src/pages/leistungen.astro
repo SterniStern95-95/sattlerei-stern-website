@@ -5,9 +5,9 @@ import Blocks from '../components/Blocks.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import { fotos, type SlotId } from '../data/fotos';
-import { site, waLink } from '../data/site';
+import { site, waLink, dauer, priceText } from '../data/site';
 import { services, svc } from '../data/pages';
-import { abs } from '../lib/schema';
+import { abs, faqSchema, type Faq } from '../lib/schema';
 
 const path = '/leistungen';
 const url = abs(path);
@@ -53,13 +53,28 @@ const sections = [
     li: ['Sessel, Stühle, Bänke', 'Leder, Kunstleder oder Stoff', 'Polster erneuern oder aufarbeiten'],
     wa: 'Hallo Sattlerei Stern, es geht um ein Möbelstück, das neu gepolstert werden soll: ' },
 ];
+// Fragen, die auf der Startseite noch nicht beantwortet werden (keine Doppelungen)
+const faqs: Faq[] = [
+  { q: 'Woran erkenne ich, ob eine Reparatur reicht oder ein Neubezug nötig ist?',
+    a: 'Ist nur eine Stelle beschädigt, etwa die Seitenwange oder ein Feld der Sitzfläche, reicht meist eine Teilreparatur. Sind mehrere Felder verschlissen oder möchten Sie eine neue Farbe, ist ein Neubezug sinnvoller. Schicken Sie uns ein Foto – wir sagen Ihnen ehrlich, was wir empfehlen.' },
+  { q: 'Muss ich für ein Angebot vorbeikommen?',
+    a: 'Nein. Für die meisten Arbeiten reicht ein Foto per WhatsApp, Formular oder E-Mail. Sie bekommen einen Festpreis, bevor wir anfangen. Bei größeren Projekten wie einer kompletten Innenausstattung sprechen wir gern auch am Fahrzeug.' },
+  { q: 'Kann ich mehrere Arbeiten an einem Termin erledigen lassen?',
+    a: 'Ja, und oft lohnt sich das. Ist der Bezug bei einer Reparatur oder einem Neubezug ohnehin offen, lässt sich zum Beispiel gleich eine Sitzheizung nachrüsten. Auch Lenkrad und Verkleidungen können wir passend zu den Sitzen beziehen.' },
+  { q: 'Welche Leistung dauert wie lange?',
+    a: `Sitzreparaturen und die Reparatur einer Sitzheizung dauern in der Regel ${dauer.sitzreparatur}, ein Dachhimmel oder ein Lenkrad ${dauer.dachhimmel}, eine nachgerüstete Sitzheizung ${dauer.sitzheizung}. Bei Neubezügen, Campern und Oldtimern hängt es vom Umfang ab.` },
+  { q: 'Arbeiten Sie auch an Motorradsitzen, Bootspolstern und Möbeln?',
+    a: 'Ja. Wir beziehen Motorradsitzbänke neu und ändern sie auf Wunsch, fertigen Polster für Boote mit salzwasser- und UV-beständigem Material und polstern Sessel, Stühle und Bänke neu.' },
+  { q: 'Mein Projekt steht nicht in der Liste – fragen lohnt sich?',
+    a: 'Ja. Schicken Sie uns ein Foto und beschreiben Sie kurz, was Sie vorhaben. Wir sagen Ihnen ehrlich, ob wir es machen können.' },
+];
 const withPhotos = site.showPhotoPlaceholders || sections.some((s) => !!fotos[`leistungen-${s.id}` as SlotId]?.src);
 const itemList = {
   '@type': 'ItemList', '@id': `${url}#leistungen`, name: 'Leistungen der Sattlerei Stern',
   itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.label, url: abs(s.href) })),
 };
 ---
-<Base {title} {description} {crumbs} schema={[itemList]}>
+<Base {title} {description} {crumbs} schema={[itemList, faqSchema(faqs, url)]}>
   <PageHero h1="Leistungen der Sattlerei Stern" {crumbs}>
     <p>Reparieren, neu beziehen, nachrüsten: Wir arbeiten an Autos aller Marken, an Transportern und Campern, Oldtimern, Motorrädern, Booten und Möbeln. Hier finden Sie alle Leistungen im Überblick.</p>
   </PageHero>
@@ -75,8 +90,22 @@ const itemList = {
     </div>
   </section>
 
+  <section class="section soft" aria-labelledby="h-finden">
+    <div class="wrap prose">
+      <h2 id="h-finden">So finden Sie die richtige Leistung</h2>
+      <p>Die meisten Anfragen lassen sich einer von vier Fragen zuordnen:</p>
+      <ul>
+        <li><strong>Etwas ist kaputt?</strong> Dann geht es um eine Reparatur: <a href="/sitzreparatur">Sitzreparatur</a> mit <a href={svc('seitenwange').href}>Seitenwange</a> und <a href={svc('ledersitz').href}>Ledersitz</a> (Sitzreparatur {priceText('sitzreparatur')}), ein durchhängender <a href={svc('dachhimmel').href}>Dachhimmel</a> oder eine defekte Sitzheizung.</li>
+        <li><strong>Alles soll neu aussehen?</strong> Dann ist ein Neubezug richtig: <a href={svc('neubezug').href}>Autositze</a>, <a href={svc('lenkrad').href}>Lenkrad</a>, Verkleidungen und Teppich.</li>
+        <li><strong>Etwas soll dazukommen?</strong> Zum Beispiel eine <a href={svc('sitzheizung').href}>Sitzheizung</a>, die wir unsichtbar unter dem Bezug nachrüsten.</li>
+        <li><strong>Besonderes Fahrzeug?</strong> Für <a href={svc('camper').href}>Camper und Transporter</a> und für <a href={svc('oldtimer').href}>Oldtimer</a> gibt es eigene Seiten, für Motorrad, Boot und Möbel die Abschnitte weiter unten.</li>
+      </ul>
+      <p>Für alle Leistungen gilt: Sie schicken ein Foto, wir nennen Ihnen einen Festpreis, bevor wir anfangen. Für Autohäuser, Händler und Werkstätten gibt es eine eigene Seite: <a href="/fuer-autohaeuser">Sattlerarbeiten für Betriebe</a>.</p>
+    </div>
+  </section>
+
   {sections.map((s, i) => (
-    <section id={s.id} class:list={['section', 'svc', { soft: i % 2 === 0 }]} aria-labelledby={`h-${s.id}`}>
+    <section id={s.id} class:list={['section', 'svc', { soft: i % 2 === 1 }]} aria-labelledby={`h-${s.id}`}>
       <div class:list={['wrap', 'svc-in', { 'with-photo': withPhotos }]}>
         <span class="card-icon svc-icon"><Icon name={s.icon} /></span>
         <div class="stack">
@@ -93,6 +122,7 @@ const itemList = {
     </section>
   ))}
 
+  <Blocks kind="faq" title="Häufige Fragen zu unseren Leistungen" items={faqs} soft />
   <Blocks kind="cta" title="Ihr Projekt ist nicht dabei?" text={`Fragen Sie einfach – wir sagen Ihnen ehrlich, ob wir es machen können. ${site.hoursShort}.`} />
 </Base>
 

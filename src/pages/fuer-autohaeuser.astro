@@ -2,10 +2,15 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Blocks from '../components/Blocks.astro';
+import Facts from '../components/Facts.astro';
 import Icon from '../components/Icon.astro';
-import { site, waLink } from '../data/site';
+import { site, waLink, dauer, prices } from '../data/site';
+import { svc } from '../data/pages';
 import { serviceSchema, faqSchema, abs, type Faq } from '../lib/schema';
 
+// SEO-Step 4. Fakten: bisherige Seite (typische Aufträge, Ablauf, Festpreis pro Fahrzeug, Rechnung an den Betrieb,
+// feste Konditionen bei regelmäßigen Aufträgen, mehrere Fahrzeuge, Abholung, Inhaber als Ansprechpartner),
+// Dauer und Preise aus site.ts, Inhaber-Angaben vom 17.12.2026.
 const path = '/fuer-autohaeuser';
 const url = abs(path);
 const title = 'Sattler für Autohäuser & Werkstätten | Sattlerei Stern';
@@ -13,59 +18,131 @@ const description = 'Sitz- und Himmelschäden vor dem Fahrzeugverkauf beseitigen
 const crumbs = [{ name: 'Start', path: '/' }, { name: 'Für Autohäuser', path }];
 const waText = 'Hallo Herr Stern, wir sind ein Autohaus/eine Werkstatt und interessieren uns für eine Zusammenarbeit. Firma: ';
 
-const jobs = [
-  { icon: 'seat' as const, t: 'Seitenwangen & Sitzflächen', d: 'Der häufigste Mangel bei Gebrauchtwagen – Teilreparatur statt neuer Originalbezug.' },
-  { icon: 'roof' as const, t: 'Hängende Dachhimmel', d: 'Fällt jedem Interessenten sofort auf. Neu bezogen wirkt der Innenraum wieder gepflegt.' },
-  { icon: 'wheel' as const, t: 'Abgegriffene Lenkräder', d: 'Ein neu bezogenes Lenkrad macht beim ersten Probesitzen den Unterschied.' },
-  { icon: 'needle' as const, t: 'Brandlöcher, Risse, Armlehnen', d: 'Kleine Schäden, die den Verkaufspreis drücken – schnell und sauber behoben.' },
+const facts = [
+  { k: 'Für wen', v: 'Autohäuser, Gebrauchtwagenhändler, Werkstätten, Fahrzeugaufbereiter' },
+  { k: 'Preis', v: 'Festpreis pro Fahrzeug nach Foto' },
+  { k: 'Dauer', v: `Sitzreparatur ${dauer.sitzreparatur}, Dachhimmel und Lenkrad ${dauer.dachhimmel}` },
+  { k: 'Abholung', v: 'Auf Wunsch holen wir die Fahrzeuge ab und bringen sie zurück' },
+  { k: 'Ansprechpartner', v: `${site.owner} persönlich, per Telefon und WhatsApp` },
+  { k: 'Rechnung', v: 'Ordentliche Rechnung an Ihren Betrieb' },
 ];
+
+const jobs = [
+  { icon: 'seat' as const, t: 'Seitenwangen & Sitzflächen', d: 'Der häufigste Mangel bei Gebrauchtwagen – Teilreparatur statt neuer Originalbezug.', href: svc('seitenwange').href },
+  { icon: 'roof' as const, t: 'Hängende Dachhimmel', d: 'Fällt jedem Interessenten sofort auf. Neu bezogen wirkt der Innenraum wieder gepflegt.', href: svc('dachhimmel').href },
+  { icon: 'wheel' as const, t: 'Abgegriffene Lenkräder', d: 'Ein neu bezogenes Lenkrad macht beim ersten Probesitzen den Unterschied.', href: svc('lenkrad').href },
+  { icon: 'needle' as const, t: 'Brandlöcher, Risse, Armlehnen', d: 'Kleine Schäden, die den Verkaufspreis drücken – schnell und sauber behoben.', href: '/sitzreparatur#stoff-alcantara' },
+  { icon: 'heat' as const, t: 'Defekte Sitzheizung', d: `Fällt beim Probefahren im Winter sofort auf. Eine Reparatur dauert in der Regel ${dauer.sitzheizungReparatur}.`, href: `${svc('sitzheizung').href}#sitzheizung-defekt` },
+  { icon: 'van' as const, t: 'Camper & Transporter', d: 'Sitze, Sitzbänke und Polster in Transportern und Wohnmobilen neu beziehen.', href: svc('camper').href },
+];
+
 const steps = [
   { t: 'Fotos schicken', d: 'Per WhatsApp oder E-Mail, gern mehrere Fahrzeuge auf einmal.' },
   { t: 'Festpreis pro Fahrzeug', d: 'Sie bekommen für jedes Fahrzeug einen festen Preis – planbar für Ihre Kalkulation.' },
   { t: 'Termin abstimmen', d: 'Wir planen die Termine so, dass die Fahrzeuge schnell wieder auf den Hof kommen.' },
   { t: 'Rechnung an den Betrieb', d: 'Ordentliche Rechnung an Ihr Unternehmen, Ansprechpartner ist der Inhaber.' },
 ];
+
 const faqs: Faq[] = [
   { q: 'Gibt es feste Konditionen für Händler?',
-    a: 'Für regelmäßige Aufträge sprechen wir gern über feste Konditionen. Rufen Sie René Stern direkt an.' },
+    a: `Für regelmäßige Aufträge sprechen wir gern über feste Konditionen. Rufen Sie ${site.owner} direkt an.` },
   { q: 'Können Sie mehrere Fahrzeuge auf einmal übernehmen?',
-    a: 'Ja. Schicken Sie uns Fotos aller Fahrzeuge, dann planen wir die Termine gemeinsam.' },
+    a: 'Ja. Schicken Sie uns Fotos aller Fahrzeuge, dann bekommen Sie für jedes einen Festpreis, und wir planen die Termine gemeinsam.' },
   { q: 'Holen Sie die Fahrzeuge bei uns ab?',
-    a: 'Ja, auf Wunsch holen wir die Fahrzeuge ab und bringen sie repariert zurück.' },
+    a: 'Ja, auf Wunsch holen wir die Fahrzeuge ab und bringen sie repariert zurück. Termin und gegebenenfalls Kosten dafür stimmen wir vorher mit Ihnen ab.' },
   { q: 'Wie lange stehen die Fahrzeuge bei Ihnen?',
-    a: 'Eine Sitzreparatur dauert in der Regel rund zwei Stunden, ein Dachhimmel oder ein Lenkrad etwa einen Tag, eine nachgerüstete Sitzheizung rund zwei Tage.' },
+    a: `Eine Sitzreparatur dauert in der Regel ${dauer.sitzreparatur}, ein Dachhimmel oder ein Lenkrad etwa einen Tag, eine nachgerüstete Sitzheizung ${dauer.sitzheizung}.` },
+  { q: 'Sieht ein Käufer später, dass repariert wurde?',
+    a: 'Bei Stoff, Alcantara und jüngerem Leder fällt ein neues Teil meist kaum auf. Ist das Leder schon nachgedunkelt oder ausgeblichen, kann ein Farbunterschied bleiben. Das sagen wir Ihnen vorher, damit Sie für jedes Fahrzeug entscheiden können.' },
+  { q: 'Lohnt sich eine Reparatur bei einem Leasingrückläufer?',
+    a: 'Oft ja. Eine durchgescheuerte Seitenwange oder ein hängender Himmel wird bei der Bewertung und beim Weiterverkauf als Mangel gesehen. Mit unserem Festpreis können Sie vorher rechnen, ob sich die Reparatur für das Fahrzeug lohnt.' },
+  { q: 'Für welche Marken arbeiten Sie?',
+    a: 'Für alle Marken und Fahrzeugklassen, vom Kleinwagen bis zum Transporter. Auch Camper und Oldtimer gehören dazu.' },
+  { q: 'Wie schicke ich die Fahrzeuge am besten an?',
+    a: 'Schicken Sie pro Fahrzeug ein Foto vom ganzen Sitz oder Himmel und eine Nahaufnahme vom Schaden, dazu Modell und Baujahr. Eine interne Nummer oder das Kennzeichen hilft uns bei der Zuordnung.' },
 ];
 ---
 <Base {title} {description} {crumbs} {waText}
   schema={[serviceSchema(url, 'Sattlerarbeiten für Autohäuser und Werkstätten', description, 'Fahrzeugaufbereitung Innenraum'), faqSchema(faqs, url)]}>
   <PageHero h1="Sattlerarbeiten für Autohäuser und Werkstätten" {crumbs} {waText} kicker="Für Gewerbekunden">
     <p>Ein durchgescheuerter Fahrersitz oder ein hängender Dachhimmel drückt den Verkaufspreis – und ist doch oft schnell behoben. Wir übernehmen Sattlerarbeiten für Autohäuser, Gebrauchtwagenhändler, Werkstätten und Fahrzeugaufbereiter im Raum Hamburg und Schleswig-Holstein.</p>
+    <p>Sie schicken Fotos, bekommen einen Festpreis pro Fahrzeug und haben mit {site.owner} einen festen Ansprechpartner.</p>
   </PageHero>
+
+  <Facts title="Zusammenarbeit auf einen Blick" items={facts} />
+
+  <section class="section soft" aria-labelledby="h-nutzen">
+    <div class="wrap prose">
+      <h2 id="h-nutzen">Warum sich das für Ihren Betrieb lohnt</h2>
+      <p>Beim Gebrauchtwagen entscheidet oft der erste Blick in den Innenraum. Ein durchgescheuerter Fahrersitz, ein Brandloch oder ein Himmel, der auf den Kopf hängt, lassen ein Fahrzeug ungepflegt wirken – auch wenn Technik und Lack in Ordnung sind. Für Interessenten sind solche Mängel ein Argument im Preisgespräch – worauf Käufer achten, zeigt unser Ratgeber <a href="/ratgeber/gebrauchtwagen-innenraum-pruefen">Gebrauchtwagen kaufen: So prüfen Sie den Innenraum</a>.</p>
+      <p>Viele dieser Schäden lassen sich mit überschaubarem Aufwand beheben. Statt eines neuen Originalbezugs vom Hersteller ersetzen wir nur das beschädigte Teil, zum Beispiel die Seitenwange. Das ist in der Regel deutlich günstiger und geht schnell: Eine Sitzreparatur dauert meist rund zwei Stunden. Weil Sie vorher einen Festpreis bekommen, können Sie für jedes Fahrzeug rechnen, ob sich die Reparatur lohnt.</p>
+      <h3>Für wen wir arbeiten</h3>
+      <ul>
+        <li><strong>Autohäuser und Gebrauchtwagenhändler:</strong> Inzahlungnahmen und Leasingrückläufer vor dem Verkauf aufbereiten.</li>
+        <li><strong>Freie Werkstätten:</strong> Kunden mit Schäden an Sitz, Himmel oder Lenkrad nicht wegschicken, sondern an uns weiterleiten oder das Fahrzeug bringen lassen.</li>
+        <li><strong>Fahrzeugaufbereiter:</strong> Dort, wo Reinigung und Pflege nicht mehr reichen – bei Rissen, Löchern und durchgescheuerten Stellen.</li>
+        <li><strong>Camper- und Wohnmobilhändler:</strong> Polster, Sitzbänke und Himmel in Transportern und Wohnmobilen.</li>
+      </ul>
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="h-jobs">
     <div class="wrap">
-      <h2 id="h-jobs" class="sec-head">Typische Aufträge von Händlern</h2>
+      <div class="sec-head">
+        <h2 id="h-jobs">Typische Aufträge von Händlern</h2>
+        <p class="lead">Die häufigsten Arbeiten für Betriebe – jeweils mit eigener Seite, auf der Sie Ablauf und Preis nachlesen können.</p>
+      </div>
       <div class="grid-cards">
-        {jobs.map((j) => <div class="card"><span class="card-icon"><Icon name={j.icon} /></span><h3>{j.t}</h3><p>{j.d}</p></div>)}
+        {jobs.map((j) => (
+          <a class="card" href={j.href}><span class="card-icon"><Icon name={j.icon} /></span><h3>{j.t}</h3><p>{j.d}</p><span class="card-foot"><span>Mehr erfahren</span><Icon name="arrow" /></span></a>
+        ))}
       </div>
     </div>
   </section>
 
   <Blocks kind="steps" title="So arbeiten wir mit Ihrem Betrieb" items={steps} soft />
 
-  <section class="section" aria-labelledby="h-kontakt-b2b">
-    <div class="wrap b2b-contact">
-      <div class="stack">
-        <h2 id="h-kontakt-b2b">Direkter Draht zum Inhaber</h2>
-        <p class="lead">Bei uns gibt es keine Hotline. Ihr Ansprechpartner ist {site.owner} persönlich – erreichbar per Telefon und WhatsApp.</p>
+  <section class="section" aria-labelledby="h-planbar">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 id="h-planbar">Planbar für Ihre Kalkulation</h2>
+        <p>Für jedes Fahrzeug bekommen Sie nach Fotos einen festen Preis, bevor wir anfangen. Zur Orientierung nennen wir unsere Ab-Preise inklusive Mehrwertsteuer: Seitenwange ab {prices.seitenwange} €, Ledersitz ab {prices.ledersitz} €, Dachhimmel ab {prices.dachhimmel} €, Lenkrad ab {prices.lenkrad} €. Für regelmäßige Aufträge sprechen wir gern über feste Konditionen.</p>
+        <p>Schicken Sie uns gern mehrere Fahrzeuge auf einmal. Wir planen die Termine so, dass die Fahrzeuge schnell wieder auf dem Hof stehen, und holen sie auf Wunsch ab. Die Rechnung geht an Ihren Betrieb.</p>
+        <h3>Was wir für den Festpreis brauchen</h3>
+        <ul>
+          <li>pro Fahrzeug ein Foto vom ganzen Sitz oder Himmel und eine Nahaufnahme vom Schaden,</li>
+          <li>Modell und Baujahr,</li>
+          <li>eine interne Nummer oder das Kennzeichen zur Zuordnung.</li>
+        </ul>
+      </div>
+      <aside class="contact-box" aria-labelledby="h-kontakt-b2b">
+        <h2 id="h-kontakt-b2b" class="contact-h">Direkter Draht zum Inhaber</h2>
+        <p>Bei uns gibt es keine Hotline. Ihr Ansprechpartner ist {site.owner} persönlich – erreichbar per Telefon und WhatsApp.</p>
         <div class="btns">
           <a class="btn btn-accent" href={site.phoneLink} data-event="call"><Icon name="phone" />{site.phoneDisplay}</a>
           <a class="btn btn-wa" href={waLink(waText)} rel="noopener" data-event="whatsapp"><Icon name="chat" />WhatsApp</a>
           <a class="btn btn-outline" href={`mailto:${site.email}?subject=${encodeURIComponent('Zusammenarbeit Autohaus/Werkstatt')}`} data-event="mail"><Icon name="mail" />E-Mail</a>
         </div>
-      </div>
+      </aside>
     </div>
   </section>
 
-  <Blocks kind="faq" title="Fragen von Händlern" items={faqs} soft />
+  <section class="section soft" aria-labelledby="h-region">
+    <div class="wrap prose">
+      <h2 id="h-region">Für Betriebe in Hamburg und Schleswig-Holstein</h2>
+      <p>Die Werkstatt in der {site.street} in {site.city} erreichen Sie über die A7. Für Autohäuser und Werkstätten in Norderstedt, Henstedt-Ulzburg, Quickborn, Bad Bramstedt, Bad Segeberg, Elmshorn oder im Hamburger Norden ist sie schnell zu erreichen. Wenn Sie die Fahrzeuge nicht selbst bringen möchten, holen wir sie auf Wunsch ab.</p>
+      <p>Wir arbeiten seit {site.founded} als Autosattlerei, für alle Marken und Fahrzeugklassen. Mehr über uns erfahren Sie unter <a href="/ueber-uns">Über uns</a>, alle Leistungen finden Sie in der <a href="/leistungen">Übersicht</a>.</p>
+    </div>
+  </section>
+
+  <Blocks kind="faq" title="Fragen von Händlern" items={faqs} />
+  <Blocks kind="cta" title="Zusammenarbeit anfragen" text={`Schicken Sie uns Fotos Ihrer Fahrzeuge – Sie bekommen einen Festpreis pro Fahrzeug. ${site.hoursShort}.`} {waText} />
 </Base>
+
+<style>
+  .two-col { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .contact-box { background: var(--bg-soft); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 16px; border-top: 5px solid var(--accent); position: sticky; top: 100px; }
+  .contact-h { font-size: 26px; }
+  .contact-box .btns { flex-direction: column; align-items: stretch; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .contact-box { position: static; } }
+</style>
