@@ -128,6 +128,6 @@ Gebaut am 11.12.2026 (Pull Request „Ratgeber mit Schreib-Oberfläche“).
 
 ## Google Ads (Dezember 2026)
 
-- Am 19.12.2026 vorbereitet: zwei pausierte Suchkampagnen (Sitze & Dachhimmel, 40 km; Sitzheizung/Lenkrad/Neubezug, 50 km), Importdateien für den Google Ads Editor und eine Excel-Planung. Nichts davon ist aktiv; Werbekosten entstehen erst nach Freigabe.
+- Am 19.12.2026 vorbereitet: zwei pausierte Suchkampagnen – „Reparaturen“ (Sitze, Seitenwange, Ledersitz, Dachhimmel, Sitzheizung reparieren; 40 km) und „Alcantara & Innenraum“ (Alcantara-Himmel, Türverkleidung, Armaturenbrett; 50 km). Lenkrad, Sitzheizung-Nachrüstung und Sitz-Neubezug werden auf Wunsch des Inhabers nicht beworben. Dazu Importdateien für den Google Ads Editor und eine Excel-Planung. Nichts davon ist aktiv; Werbekosten entstehen erst nach Freigabe.
 - Conversion-Tracking im Zweig `google-ads-tracking` vorbereitet (Einwilligungsbanner, Google-Ads-Tag erst nach Zustimmung, Formular zählt nur nach erfolgreichem Versand). Inaktiv, solange in `src/data/tracking.ts` keine ID steht. Details und Vorschlag für die Datenschutzerklärung: `docs/google-ads-tracking.md`.
-- Offen: HTTPS-Zertifikat für www.sattlerei-stern.de in Netlify (Stand 19.12.2026 Zertifikatsfehler), Öffnungszeiten im Google-Profil (Mo–Fr 10–18) und auf der Website (Mo–Fr 8–16) angleichen.
+- Offen: eigene Zielseite „Alcantara im Innenraum“ (Angaben des Inhabers fehlen noch), Öffnungszeiten im Google-Profil auf Mo–Fr 8–17 Uhr prüfen.
