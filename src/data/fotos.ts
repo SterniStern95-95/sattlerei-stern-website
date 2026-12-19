@@ -141,6 +141,18 @@ export const fotos = {
   'leistungen-moebel': p('neu gepolsterter Sessel oder Stuhl', symbolSessel,
     'zwei Sessel mit Holzarmlehnen, gepolstert mit gemustertem Stoff'),
 
+  // Innenraum veredeln (Seite /innenraum-veredeln). Die Karten zeigen erst Fotos, wenn alle sechs Bauteil-Plätze belegt sind.
+  'veredelung-hero': p('Innenraum mit Teilen in Leder oder Alcantara (quer, 4:3)', startDachhimmelBmw,
+    'Neu bezogener Dachhimmel mit Sonnenblenden in grauem Alcantara in einem BMW'),
+  'veredelung-dachhimmel': p('Dachhimmel in Alcantara oder Leder', startDachhimmelBmw,
+    'Neu bezogener Dachhimmel mit Sonnenblenden in grauem Alcantara in einem BMW'),
+  'veredelung-armlehne': p('Armlehne oder Mittelkonsole in Leder oder Alcantara'),
+  'veredelung-schaltsack': p('Schaltsack in Leder oder Alcantara'),
+  'veredelung-handbremse': p('Handbremshebel mit Handbremssack'),
+  'veredelung-tuerverkleidung': p('Türverkleidung mit Einleger in Leder oder Alcantara'),
+  'veredelung-armaturenbrett': p('Armaturenbrett in Leder oder Alcantara', cockpitVerkleidung,
+    'Cockpit eines VW Crafter: Armaturenbrett, Verkleidungen und Lenkrad in hellem Leder neu bezogen'),
+
   // Über uns, Kontakt
   'ueber-team': p('René Stern und Team', team,
     'Das Team der Sattlerei Stern an der Werkbank in der Werkstatt in Kaltenkirchen'),
