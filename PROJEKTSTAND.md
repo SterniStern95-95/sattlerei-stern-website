@@ -48,18 +48,23 @@ Alle Firmendaten stehen in `src/data/site.ts`.
   - LCP rund 0,5 s bei Slow 4G, CLS 0
   - Einzelheiten in `docs/audit-2026-12.md`
 
-## Domain (noch nicht umgestellt)
+## Domain (live seit 19.12.2026)
 
-- `sattlerei-stern.de` ist bei **lima-city.de** registriert und zeigt noch auf die alte Wix-Seite:
-  - A-Einträge 185.230.63.107 / .171 / .186
-  - `www` als CNAME auf cdn3.wixdns.net
-- Für den Umzug zu Netlify:
-  - Apex (sattlerei-stern.de): A-Eintrag auf 75.2.60.5
-  - `www`: CNAME auf sattlerei-stern-website.netlify.app
-  - In Netlify `www.sattlerei-stern.de` als Hauptdomain eintragen.
-- **Die MX- und TXT-Einträge für E-Mail (mail.lima-city.de) dürfen nicht verändert werden.**
-- Weiterleitungen für die alten Wix-Adressen stehen seit 17.12.2026 in `public/_redirects` (/seitenwange, /dachhimmel, /stoff-alcantara, /sitzpolster-erneuern, /weitere-leistungen, /referenzen, /für-autohäuser). Für /agb gibt es noch kein Ziel, weil die neue Seite keine AGB hat.
-- Nach dem Umzug: Google Search Console einrichten, die Sitemap einreichen und prüfen, ob Google noch weitere alte Wix-Adressen kennt.
+- Die Website läuft unter **https://www.sattlerei-stern.de** (Hauptdomain in Netlify). `sattlerei-stern.de` leitet auf www weiter, http auf https.
+- Die Domain ist bei **lima-city.de** registriert (Inklusiv-Domain, Verlängerung 18.06.2027). Die Postfächer liegen ebenfalls bei lima-city.
+- **DNS wird seit 19.12.2026 von Netlify verwaltet** (Netlify DNS). Bei lima-city sind als Nameserver eingetragen: dns1.p04.nsone.net bis dns4.p04.nsone.net. DNS-Einträge werden deshalb in Netlify geändert (Team → Domains → sattlerei-stern.de), nicht mehr bei lima-city. DNSSEC ist aus und muss aus bleiben, solange es nicht in Netlify eingerichtet ist.
+- E-Mail-Einträge in der Netlify-Zone, 1:1 von lima-city übernommen. **Nicht verändern:**
+  - MX 0 mail.lima-city.de
+  - CNAME autoconfig und autodiscover → mail.lima-city.de
+  - SRV _autodiscover._tcp 10 0 443 mail.lima-city.de
+  - TXT _dmarc „v=DMARC1; p=quarantine“
+  - TXT securedbylima-20250618._domainkey (DKIM-Schlüssel von lima-city)
+- Außerdem: TXT google-site-verification für die Search Console. Ein SPF-Eintrag fehlt (optional, Wert bei lima-city erfragen).
+- Zertifikat: Let's Encrypt für `sattlerei-stern.de` und `*.sattlerei-stern.de`, ausgestellt am 19.12.2026, verlängert sich automatisch.
+  - Bei der Umstellung scheiterte das Zertifikat für www, solange „Force HTTPS“ an war: Netlify prüfte die Adresse selbst und landete per Umleitung auf www ohne gültiges Zertifikat. Gelöst durch Umzug zu Netlify DNS und kurzes Abschalten von „Force HTTPS“ (über die Netlify-API, im Dashboard ist der Schalter gesperrt). Danach wieder eingeschaltet.
+- Die Domain wurde am 19.12.2026 aus dem Wix-Konto entfernt. Das Wix-Abo kann gekündigt werden.
+- Weiterleitungen für die alten Wix-Adressen stehen seit 17.12.2026 in `public/_redirects` (/seitenwange, /dachhimmel, /stoff-alcantara, /sitzpolster-erneuern, /weitere-leistungen, /referenzen, /für-autohäuser).
+- Noch offen: in der Google Search Console die Bestätigung abschließen, die Sitemap https://www.sattlerei-stern.de/sitemap-index.xml einreichen und prüfen, ob Google noch weitere alte Wix-Adressen kennt.
 
 ## Fotos
 
@@ -96,14 +101,19 @@ Alle Firmendaten stehen in `src/data/site.ts`.
 - Widerrufsrecht: Kommt ein Auftrag mit einem Privatkunden nur per Telefon, WhatsApp oder E-Mail zustande oder bei der Abholung des Fahrzeugs, muss der Kunde die Widerrufsbelehrung vorher in Textform bekommen (z. B. Link zu `/agb` per WhatsApp) und dem Arbeitsbeginn vor Ablauf der 14 Tage ausdrücklich zustimmen.
 - Datenschutz: Die Übermittlung an Netlify stützt sich auf das EU-U.S. Data Privacy Framework. Fällt dieses weg, muss der Abschnitt Hosting angepasst werden.
 
-**Vor dem Livegang:**
-- **Die Netlify-Seite ist privat** (Netlify-Schutz „Team protection“): Besucher ohne Netlify-Anmeldung sehen nur eine Anmeldeseite. Vor dem Domain-Umzug in Netlify unter Network → Protection auf öffentlich stellen.
+**Livegang erledigt (18./19.12.2026):** Die Netlify-Seite ist öffentlich (nur Deploy-Vorschauen bleiben privat), die Domain ist umgestellt (siehe „Domain“).
+
+**Offene Pull Requests (19.12.2026, nicht von Claude angelegt):**
+- #10 „Eigene Zielseite ‚Lenkrad neu beziehen‘“: kann mit der nächsten Änderung zusammen veröffentlicht werden.
+- #9 „Google-Ads-Conversion-Tracking vorbereiten (inaktiv)“: laut Beschreibung noch nicht zusammenführen.
+
+**Weiterhin offen:**
 - Fotos ergänzen oder `showPhotoPlaceholders: false` setzen
 - **Symbolbilder:** Die Vorher/Nachher-Paare Lenkrad und Seitenwange Stoffsitz bleiben als „Symbolbild“ gekennzeichnet (`symbolbild: true` in `src/data/referenzen.ts`), weil jeweils ein Bild aus dem anderen erzeugt wurde. Bei Motorradsitzbank, Bootspolster und Sessel hat der Inhaber am 17.12.2026 entschieden, die Kennzeichnung auf eigene Verantwortung zu entfernen. Echte Fotos bleiben erwünscht, am besten Originaldateien vom Handy.
 - Fahrzeuge für die Vorher/Nachher-Paare Dachhimmel und Loch im Stoffsitz eintragen (dort steht noch „Fahrzeug folgt“)
 - den Link zur EU-OS-Plattform auch im Impressum der alten Wix-Seite entfernen (die Plattform ist seit 20.07.2025 abgeschaltet)
 - GitHub-Projekt auf privat stellen (empfohlen)
-- Domain umstellen (siehe oben)
+- Eintrag in Branchenverzeichnissen auf die neue Website aktualisieren
 
 **Netlify-Tarif:** Im Free-Tarif ist der Hinweis „Powered by Netlify“ nicht abschaltbar, und KI-Aufträge im Netlify-Dashboard (Agent Runners) verbrauchen schnell die Credits. Wenn regelmäßig geändert wird, lohnt sich Personal für 9 $ im Monat mit 1.000 Credits.
 
