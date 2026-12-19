@@ -88,7 +88,7 @@ Alle Firmendaten stehen in `src/data/site.ts`.
 Reihenfolge nach Wirkung. Jeder Step wird einzeln umgesetzt, als Pull Request vorgelegt und erst nach Freigabe des Inhabers veröffentlicht.
 
 1. **Erledigt – Weiterleitungen und Livegang** (17.–19.12.2026): alte Wix-Adressen leiten weiter, Seite öffentlich, Domain umgestellt.
-2. **Umgesetzt, wartet auf Freigabe – Kernseiten ausbauen** (19.12.2026, Pull Request „Kernseiten ausbauen“): Sitzreparatur, Seitenwange, Ledersitz, Dachhimmel und Sitzheizung von 530–780 auf 1.160–1.500 Wörter.
+2. **Umgesetzt, wartet auf Freigabe – Kernseiten ausbauen** (19.12.2026, Pull Request #12): Sitzreparatur, Seitenwange, Ledersitz, Dachhimmel und Sitzheizung von 530–780 auf 1.160–1.500 Wörter.
    - Neue Abschnitte je Seite: „… auf einen Blick“ (Preis, Dauer, Material, Abholung), Ursachen und Entscheidungshilfen, Bezug zur Region, Kasten „So bekommen Sie schnell einen Festpreis“, FAQ ohne wortgleiche Doppelungen.
    - Sitzreparatur: Preis- und Dauer-Tabelle aller Sitzleistungen; die Abschnitte Stoff/Alcantara und Sitzpolster (Ziele der alten Wix-Adressen) ausgebaut.
    - Seitenwange: Abschnitt zur Leasingrückgabe; Sätze, die der Ratgeber-Artikel „Seitenwange eingerissen“ wörtlich übernommen hatte, auf der Seite neu formuliert.
