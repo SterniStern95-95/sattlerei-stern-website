@@ -106,8 +106,14 @@ Reihenfolge nach Wirkung. Jeder Step wird einzeln umgesetzt, als Pull Request vo
    - Leistungen-Übersicht: Abschnitt „So finden Sie die richtige Leistung“ und 6 FAQ (705 → ca. 1.070 Wörter), Link zur Seite für Betriebe.
    - Über uns: „Was uns wichtig ist“ (nur bestätigte Versprechen) und 5 FAQ. Kontakt: 5 FAQ zu Anfrage, Fotos, Termin, Samstag und Abholung.
    - Alle Fragen sind neu formuliert, damit sie sich nicht mit der Startseite doppeln.
-5. **Nächster Step – Ratgeber:** 1–2 Artikel im Monat aus eigener Erfahrung, z. B. „Dachhimmel hängt durch: warum Kleben selten hält“, „Leasingrückgabe: Sitzschäden vorher reparieren“, „Lenkrad abgegriffen: neu beziehen statt tauschen“, Fallbeispiele je Fahrzeug. Ab drei Artikeln den Ratgeber ins Hauptmenü holen.
-6. **Außerhalb der Website:** Google-Bewertungen (Note, Anzahl und Bewertungslink in `site.ts` eintragen), Einträge in Branchenverzeichnissen mit identischen Firmendaten. Öffnungszeiten im Google-Profil prüfen: Laut Google-Ads-Bericht vom 19.12.2026 steht dort Mo–Fr 10–18 Uhr, auf der Website Mo–Fr 8–16 Uhr.
+5. **Umgesetzt, wartet auf Freigabe – Ratgeber** (19.12.2026, Pull Request #15, baut auf #14 auf):
+   - Drei neue Artikel mit Titelbild aus euren Fotos und je 4 FAQ: „Leasingrückgabe: Sitzschäden vorher reparieren lassen?“, „Gebrauchtwagen kaufen: So prüfen Sie den Innenraum“ (mit Befund-Tabelle), „Alcantara im Auto reinigen und pflegen“. Je 850–1.000 Wörter.
+   - Themen bewusst so gewählt, dass sie sich nicht mit den Leistungsseiten doppeln. „Dachhimmel hängt durch: warum Kleben selten hält“ ist schon auf der Dachhimmel-Seite abgedeckt und wurde deshalb nicht als Artikel geschrieben.
+   - Preise stehen nicht in den Artikeln (Regel: Preise nur in `site.ts`), sie verweisen auf die Leistungsseiten.
+   - Ratgeber jetzt im Hauptmenü (4 Artikel). Leistungsseiten verlinken auf die passenden Artikel (Seitenwange → Leasing, Lenkrad und Sitzreparatur → Alcantara, Für Autohäuser → Gebrauchtwagen).
+   - Tabellen in Artikeln werden auf dem Handy untereinander dargestellt.
+   - Weitere Themen für später: Ledersitze richtig pflegen, Camper-Polster vor der Saison, Fallbeispiele je Fahrzeug, sobald zu einem Auftrag Fahrzeug, Schaden und Ablauf bekannt sind.
+6. **Nächster Step – Außerhalb der Website:** Google-Bewertungen (Note, Anzahl und Bewertungslink in `site.ts` eintragen), Einträge in Branchenverzeichnissen mit identischen Firmendaten. Öffnungszeiten im Google-Profil prüfen: Laut Google-Ads-Bericht vom 19.12.2026 steht dort Mo–Fr 10–18 Uhr, auf der Website Mo–Fr 8–16 Uhr.
 
 ## Offene Punkte
 
