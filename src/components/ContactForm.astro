@@ -127,6 +127,8 @@ const { id = 'formular' } = Astro.props;
         try {
           const res = await fetch('/', { method: 'POST', body: data });
           if (!res.ok) throw new Error(String(res.status));
+          // Für die Conversion-Messung (nur aktiv mit Einwilligung, siehe Consent.astro)
+          document.dispatchEvent(new CustomEvent('anfrage:gesendet'));
           form.reset(); fileInfo.textContent = '';
           form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
           say('Danke! Ihre Anfrage ist angekommen. Wir melden uns so schnell wie möglich.', 'ok');

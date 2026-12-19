@@ -125,3 +125,9 @@ Gebaut am 11.12.2026 (Pull Request „Ratgeber mit Schreib-Oberfläche“).
   - Der Schlüssel liegt nur im Browser, in dem er eingegeben wurde. Für einen anderen Browser oder ein anderes Gerät dort erneut eingeben.
 - Die Anmeldung über den OAuth-Dienst von Netlify hat nicht funktioniert: Netlify meldete nach der GitHub-Freigabe immer „We couldn't reach your sign-in provider“, und GitHub zeigte bei beiden Client Secrets „Never used“. Das passierte mit der Vorschau-Adresse und mit der normalen Adresse, auch nach dem Abschalten der Token-Ablaufzeit. Die GitHub-OAuth-App „Sattlerei Stern Ratgeber“ und der Anbieter GitHub in Netlify (Network → Access → OAuth) sind noch eingerichtet. Sie können gelöscht werden oder für einen späteren Versuch bleiben (dann `auth_methods` wieder um `'oauth'` ergänzen).
 - Wer schreiben soll, braucht ein GitHub-Konto mit Schreibrecht auf das Repository.
+
+## Google Ads (Dezember 2026)
+
+- Am 19.12.2026 vorbereitet: zwei pausierte Suchkampagnen (Sitze & Dachhimmel, 40 km; Sitzheizung/Lenkrad/Neubezug, 50 km), Importdateien für den Google Ads Editor und eine Excel-Planung. Nichts davon ist aktiv; Werbekosten entstehen erst nach Freigabe.
+- Conversion-Tracking im Zweig `google-ads-tracking` vorbereitet (Einwilligungsbanner, Google-Ads-Tag erst nach Zustimmung, Formular zählt nur nach erfolgreichem Versand). Inaktiv, solange in `src/data/tracking.ts` keine ID steht. Details und Vorschlag für die Datenschutzerklärung: `docs/google-ads-tracking.md`.
+- Offen: HTTPS-Zertifikat für www.sattlerei-stern.de in Netlify (Stand 19.12.2026 Zertifikatsfehler), Öffnungszeiten im Google-Profil (Mo–Fr 10–18) und auf der Website (Mo–Fr 8–16) angleichen.

@@ -2,6 +2,7 @@
 import { site } from '../data/site';
 import { services, ratgeberHref } from '../data/pages';
 import Icon from './Icon.astro';
+import { trackingAktiv } from '../data/tracking';
 interface Props { waHref: string }
 const { waHref } = Astro.props;
 const year = new Date().getFullYear();
@@ -42,7 +43,7 @@ const neu = services.filter((s) => ['neubezug', 'lenkrad', 'verkleidung', 'campe
   </div>
   <div class="wrap footer-bottom">
     <span>© {year} {site.name}</span>
-    <span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · <a href="/agb">AGB</a></span>
+    <span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · <a href="/agb">AGB</a>{trackingAktiv() && <> · <a href="/datenschutz" data-consent-open>Cookie-Einstellungen</a></>}</span>
   </div>
 </footer>
 
