@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Facts from '../components/Facts.astro';
+import FotoCheck from '../components/FotoCheck.astro';
+import Icon from '../components/Icon.astro';
+import { fotos } from '../data/fotos';
+import { site, holBring } from '../data/site';
+import { svc } from '../data/pages';
+import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
+
+// Eigene Leistungsseite (SEO-Step 3). Fakten: Leistungen-Seite (Materialien, Kombination, Naht, Steppung,
+// Perforation, Polster wird geprüft), Inhaber-Angaben (Mustang-Sitze sind eigene Arbeit). Kein Ab-Preis hinterlegt.
+const path = '/autositze-neu-beziehen';
+const url = abs(path);
+const title = 'Autositze neu beziehen lassen bei Hamburg | Sattlerei Stern';
+const description = 'Autositze komplett neu beziehen: Leder, Kunstleder, Alcantara oder Stoff, Farbe und Naht nach Wunsch. Festpreis nach Foto – Sattlerei Stern, Kaltenkirchen.';
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Leistungen', path: '/leistungen' }, { name: 'Autositze neu beziehen', path }];
+const waText = 'Hallo Sattlerei Stern, ich möchte meine Autositze neu beziehen lassen. Fahrzeug: ';
+
+const facts = [
+  { k: 'Preis', v: 'Festpreis nach Foto und Absprache' },
+  { k: 'Materialien', v: 'Leder, Kunstleder, Alcantara oder Stoff – auch kombiniert' },
+  { k: 'Gestaltung', v: 'Farbe, Nahtfarbe, Steppung und Perforation nach Wunsch' },
+  { k: 'Polster', v: 'Wird geprüft und bei Bedarf neu aufgebaut' },
+  { k: 'Umfang', v: 'Einzelne Sitze, Vordersitze oder die ganze Sitzanlage' },
+  { k: 'Abholung', v: holBring },
+];
+
+const steps = [
+  { t: 'Foto & Wunsch', d: 'Schicken Sie Fotos der Sitze und nennen Sie Fahrzeug und Ihre Vorstellung: originalnah oder mit eigener Farbe und Naht.' },
+  { t: 'Beratung & Festpreis', d: 'Wir besprechen Material, Farben und Nahtbild mit Ihnen und nennen einen Festpreis, bevor wir anfangen.' },
+  { t: 'Neue Bezüge fertigen', d: 'Die Sitze werden ausgebaut, die alten Bezüge dienen als Schnittvorlage. Das Polster prüfen wir und bauen es bei Bedarf neu auf.' },
+  { t: 'Aufziehen & Einbau', d: 'Die neuen Bezüge werden straff aufgezogen, die Sitze eingebaut und Funktionen wie Sitzheizung und Verstellung geprüft.' },
+];
+
+const faqs: Faq[] = [
+  { q: 'Was kostet es, Autositze neu beziehen zu lassen?',
+    a: 'Das hängt vor allem davon ab, wie viele Sitze neu bezogen werden, welches Material Sie wählen und wie aufwendig Naht und Steppung sind. Einen pauschalen Preis nennen wir deshalb nicht. Nach Fotos und einem kurzen Gespräch bekommen Sie einen Festpreis, bevor wir anfangen.' },
+  { q: 'Wie lange dauert ein Neubezug?',
+    a: 'Das hängt vom Umfang ab. Wie lange wir Ihr Fahrzeug brauchen, sagen wir Ihnen zusammen mit dem Festpreis. Auf Wunsch holen wir es ab und bringen es zurück; einen Ersatzwagen können wir nicht stellen.' },
+  { q: 'Kann ich Farbe und Naht selbst bestimmen?',
+    a: 'Ja. Sie wählen Material, Farbe, Nahtfarbe und Steppung. Auf Wunsch kombinieren wir auch Materialien, etwa Wangen in Leder und Mittelbahnen in Alcantara.' },
+  { q: 'Geht auch ein Bezug, der wie das Original aussieht?',
+    a: 'Ja. Wir orientieren uns dann an Schnitt, Nahtbild und Farbe des Originalbezugs. Ist der Originalstoff nicht mehr erhältlich, suchen wir die bestmögliche Entsprechung.' },
+  { q: 'Bleiben Sitzheizung und elektrische Verstellung erhalten?',
+    a: 'Ja. Nach dem Einbau prüfen wir alle Funktionen. Haben Ihre Sitze noch keine Sitzheizung, können wir sie beim Neubezug gleich mit einbauen.' },
+  { q: 'Muss ich alle Sitze neu beziehen lassen?',
+    a: 'Nein. Sie entscheiden, welche Sitze neu bezogen werden, zum Beispiel nur die Vordersitze. Wir stimmen Material und Farbe dann so ab, dass es zum Rest des Innenraums passt.' },
+  { q: 'Neubezug oder Reparatur – was ist sinnvoller?',
+    a: 'Ist nur eine Stelle beschädigt, etwa die Seitenwange, reicht meist eine Teilreparatur. Sind mehrere Felder verschlissen oder möchten Sie einen neuen Look, ist der Neubezug die bessere Wahl. Schicken Sie uns ein Foto, wir sagen es Ihnen ehrlich.' },
+];
+---
+<Base {title} {description} {crumbs} {waText}
+  schema={[serviceSchema(url, 'Autositze neu beziehen', description, 'Autosattlerei'), faqSchema(faqs, url)]}>
+  <PageHero h1="Autositze neu beziehen lassen" {crumbs} {waText}
+    photo={{ single: fotos['leistungen-autositze-neu-beziehen'], alt: 'Neu bezogene Autositze' }}
+    chips={['Leder', 'Kunstleder', 'Alcantara', 'Stoff', 'Naht nach Wunsch']}>
+    <p>Wenn der Bezug an vielen Stellen verschlissen ist oder Ihnen die Sitze einfach nicht mehr gefallen, beziehen wir sie komplett neu.</p>
+    <p>Sie bestimmen Material, Farbe, Naht und Steppung – originalnah oder ganz nach Ihrem Geschmack. Das Polster darunter prüfen wir gleich mit.</p>
+  </PageHero>
+
+  <Facts title="Autositze neu beziehen auf einen Blick" items={facts} />
+
+  <section class="section soft" aria-labelledby="h-wann">
+    <div class="wrap prose">
+      <h2 id="h-wann">Wann sich ein Neubezug lohnt</h2>
+      <p>Ein neuer Bezug ist mehr Arbeit als eine Teilreparatur, dafür sieht der Sitz danach rundum neu aus. Er lohnt sich vor allem in diesen Fällen:</p>
+      <ul>
+        <li><strong>Verschleiß an vielen Stellen:</strong> Sitzfläche, Wangen und Lehne sind abgenutzt, und das Leder ist insgesamt spröde. Würde man nur ein Feld ersetzen, wäre bald das nächste dran.</li>
+        <li><strong>Ein neuer Look:</strong> Sie möchten eine andere Farbe, ein anderes Material oder eine auffällige Naht, zum Beispiel für ein Fahrzeug, das Sie lange behalten wollen.</li>
+        <li><strong>Älteres Fahrzeug:</strong> Der Originalstoff ist nicht mehr zu bekommen, und einzelne neue Felder würden auffallen.</li>
+        <li><strong>Mehrere Sitze betroffen:</strong> Fahrer- und Beifahrersitz sind beide durch, und Sie möchten ein einheitliches Bild.</li>
+      </ul>
+      <p>Ist dagegen nur eine Stelle beschädigt, reicht meist eine Reparatur. Mehr dazu auf unseren Seiten <a href="/sitzreparatur">Sitzreparatur</a> und <a href={svc('seitenwange').href}>Seitenwange reparieren</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-material">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-material">Welches Material passt zu Ihnen?</h2>
+        <p class="lead">Jedes Material fühlt sich anders an und altert anders. Wir beraten Sie, was zu Ihrem Fahrzeug und Ihrem Alltag passt.</p>
+      </div>
+      <div class="grid-cards">
+        <div class="card"><span class="card-icon"><Icon name="seat" /></span><h3>Leder</h3><p>Langlebig und wertig, wird mit den Jahren weicher. Braucht regelmäßige Reinigung und Pflege, damit es nicht austrocknet.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="shield" /></span><h3>Kunstleder</h3><p>Pflegeleicht und abwischbar – praktisch bei Kindern, Hunden oder viel Betrieb im Auto. Optisch nah am Leder.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="needle" /></span><h3>Alcantara</h3><p>Weich, griffig und rutschfest. Wird gern für Sitzmittelbahnen in sportlichen Fahrzeugen genommen.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="check" /></span><h3>Stoff</h3><p>Atmungsaktiv, im Sommer kühler und im Winter wärmer als Leder. Große Auswahl an Farben und Mustern.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="h-gestaltung">
+    <div class="wrap prose">
+      <h2 id="h-gestaltung">Naht, Steppung und Farbe</h2>
+      <p>Beim Neubezug können Sie den Sitz so gestalten, wie Sie ihn haben möchten. Eine <strong>Ziernaht</strong> in Kontrastfarbe betont die Form des Sitzes. Eine <strong>Steppung</strong>, etwa in Rauten oder Längsbahnen, gibt der Sitzfläche Struktur. <strong>Perforiertes</strong> Leder wirkt sportlich und lässt Luft durch.</p>
+      <p>Materialien lassen sich auch kombinieren, zum Beispiel Wangen in Leder und Mittelbahnen in Alcantara. So verbinden Sie robuste Seiten mit einer griffigen Sitzfläche. Material, Farben und Nahtbild besprechen wir vorher mit Ihnen, damit Sie genau wissen, was Sie bekommen.</p>
+      <p>Das Foto oben zeigt neu bezogene Vordersitze eines Ford Mustang in Blau und Schwarz aus unserer Werkstatt.</p>
+      <h3>Gleich mit erledigen</h3>
+      <p>Ist der Bezug ohnehin offen, lässt sich eine <a href={svc('sitzheizung').href}>Sitzheizung nachrüsten</a>. Passend zu den Sitzen beziehen wir auf Wunsch auch das <a href={svc('lenkrad').href}>Lenkrad</a>, <a href={svc('verkleidung').href}>Türverkleidungen und Armlehnen</a> neu.</p>
+    </div>
+  </section>
+
+  <Blocks kind="steps" title="So läuft ein Neubezug ab" items={steps} />
+
+  <section class="section soft" aria-labelledby="h-preis">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 id="h-preis">Was kostet es, Autositze neu zu beziehen?</h2>
+        <p>Für einen Neubezug gibt es keinen Einheitspreis, weil Sitze, Material und Wünsche sehr unterschiedlich sind. Den Festpreis nennen wir Ihnen, nachdem wir Fotos gesehen und Ihre Wünsche besprochen haben – bevor wir anfangen und ohne Überraschungen auf der Rechnung. Der Preis hängt vor allem ab von</p>
+        <ul>
+          <li>der <strong>Anzahl der Sitze</strong>, etwa nur Fahrersitz, beide Vordersitze oder auch die Rückbank,</li>
+          <li>dem <strong>Material</strong>: Stoff, Kunstleder, Alcantara oder Leder,</li>
+          <li>der <strong>Gestaltung</strong>: Steppung, Perforation, Ziernähte, mehrere Farben,</li>
+          <li>dem <strong>Sitzaufbau</strong>, zum Beispiel Sportsitze, Sitzheizung oder elektrische Verstellung,</li>
+          <li>dem Zustand des <strong>Polsters</strong>, das bei Bedarf neu aufgebaut wird.</li>
+        </ul>
+      </div>
+      <FotoCheck {waText}
+        items={['Fotos aller Sitze, die neu bezogen werden sollen', 'Fahrzeugmodell und Baujahr', 'Ihre Wunschfarbe und das Material, falls Sie es schon wissen', 'Gern ein Beispielbild, wie es aussehen soll']}
+        note="Über das Formular können Sie bis zu fünf Fotos auf einmal schicken." />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-region">
+    <div class="wrap prose">
+      <h2 id="h-region">Autositze neu beziehen in Kaltenkirchen – für Hamburg und Umgebung</h2>
+      <p>Wir beziehen Sitze aller Marken in unserer Werkstatt in {site.city} neu, an der A7 zwischen Hamburg und Neumünster. Aus Norderstedt, Henstedt-Ulzburg, Quickborn oder Bad Segeberg ist sie schnell zu erreichen. Für eine Beratung am Fahrzeug vereinbaren Sie am besten vorher einen Termin; geöffnet ist {site.hoursShort.replace(' · ', ', ')}. Den Termin für den Neubezug stimmen wir so ab, dass er für Sie passt.</p>
+      <p>Für Transporter und Wohnmobile gibt es eine eigene Seite: <a href={svc('camper').href}>Sitze und Polster für Camper und Transporter</a>. Bei Oldtimern lesen Sie weiter unter <a href={svc('oldtimer').href}>Oldtimer-Innenausstattung</a>.</p>
+    </div>
+  </section>
+
+  <Blocks kind="faq" title="Häufige Fragen zum Neubezug" items={faqs} soft />
+  <Blocks kind="related" title="Passt dazu" ids={['sitzheizung', 'lenkrad', 'verkleidung', 'ledersitz']} />
+  <Blocks kind="cta" title="Sitze neu beziehen?" text={`Schicken Sie uns Fotos und Ihre Wünsche – Sie bekommen einen Festpreis. ${site.hoursShort}.`} {waText} />
+</Base>
+
+<style>
+  .two-col { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .two-col > :global(.fcheck) { position: sticky; top: 100px; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .two-col > :global(.fcheck) { position: static; } }
+</style>
