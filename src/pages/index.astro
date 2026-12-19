@@ -51,7 +51,7 @@ const faqs: Faq[] = [
   { q: 'Für welche Fahrzeuge arbeiten Sie?',
     a: 'Für alle Marken – vom Kleinwagen über Transporter und Camper bis zum Oldtimer. Außerdem beziehen wir Motorradsitze, Bootspolster und Möbel.' },
   { q: 'Wo finde ich die Sattlerei Stern?',
-    a: `In der ${site.street} in ${site.zip} ${site.city}, gut erreichbar über die A7 aus Hamburg und Neumünster. Geöffnet Montag bis Freitag von 8 bis 16 Uhr, samstags nach Absprache.` },
+    a: `In der ${site.street} in ${site.zip} ${site.city}, gut erreichbar über die A7 aus Hamburg und Neumünster. Geöffnet ${site.hoursShort.replace(' · ', ', ')}.` },
 ];
 
 const brands = ['VW', 'Audi', 'BMW', 'Mercedes-Benz', 'Porsche', 'Skoda', 'Seat', 'Opel', 'Ford', 'Toyota'];

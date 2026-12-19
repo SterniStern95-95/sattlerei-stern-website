@@ -57,4 +57,14 @@ const image = d.image ? abs(d.image.src) : undefined;
   .art { display: flex; flex-direction: column; gap: 40px; }
   .art :global(.art-photo) { max-width: 800px; }
   .art .prose :global(img) { border-radius: 10px; }
+  .art .prose :global(table) { display: block; overflow-x: auto; border-collapse: collapse; font-size: 16px; max-width: 100%; }
+  .art .prose :global(th), .art .prose :global(td) { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); min-width: 140px; }
+  .art .prose :global(thead th) { font-size: 14px; color: var(--muted); font-weight: 600; }
+  @media (max-width: 560px) {
+    .art .prose :global(table), .art .prose :global(tbody), .art .prose :global(tr), .art .prose :global(td) { display: block; }
+    .art .prose :global(thead) { display: none; }
+    .art .prose :global(tr) { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .art .prose :global(td) { border: 0; padding: 2px 0; min-width: 0; }
+    .art .prose :global(td:first-child) { font-weight: 600; color: var(--ink); }
+  }
 </style>
