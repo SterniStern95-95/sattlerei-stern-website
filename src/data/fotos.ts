@@ -12,6 +12,16 @@
 // ─────────────────────────────────────────────────────────────
 import type { ImageMetadata } from 'astro';
 import camperInnenraum from '../assets/fotos/camper-innenraum.jpg';
+// VW Golf 7 GTI, Innenraum in Alcantara (eigenes Projekt, vom Inhaber am 20.12.2026 geschickt; Profi-Foto mit Freigabe des Fotografen)
+import golfCockpit from '../assets/fotos/golf7-gti-cockpit.jpg';
+import golfArmaturenbrett from '../assets/fotos/golf7-gti-armaturenbrett.jpg';
+import golfTuer from '../assets/fotos/golf7-gti-tuerverkleidung.jpg';
+import golfArmlehne from '../assets/fotos/golf7-gti-armlehne.jpg';
+import golfSchaltsack from '../assets/fotos/golf7-gti-schaltsack.jpg';
+import golfFussmatte from '../assets/fotos/golf7-gti-fussmatte.jpg';
+import golfInnenraum from '../assets/fotos/golf7-gti-innenraum.jpg';
+import golfEinbau from '../assets/fotos/golf7-gti-armaturenbrett-einbau.jpg';
+import golfSitz from '../assets/fotos/golf7-gti-sitz.jpg';
 import startSeitenwangeVorher from '../assets/fotos/start-seitenwange-vorher.jpg';
 import startSeitenwangeNachher from '../assets/fotos/start-seitenwange-nachher.jpg';
 import seitenwangeVorher from '../assets/fotos/seitenwange-vorher.jpg';
@@ -142,16 +152,29 @@ export const fotos = {
     'zwei Sessel mit Holzarmlehnen, gepolstert mit gemustertem Stoff'),
 
   // Innenraum veredeln (Seite /innenraum-veredeln). Die Karten zeigen erst Fotos, wenn alle sechs Bauteil-Plätze belegt sind.
-  'veredelung-hero': p('Innenraum mit Teilen in Leder oder Alcantara (quer, 4:3)', startDachhimmelBmw,
-    'Neu bezogener Dachhimmel mit Sonnenblenden in grauem Alcantara in einem BMW'),
+  'veredelung-hero': p('Innenraum mit Teilen in Leder oder Alcantara (quer, 4:3)', golfCockpit,
+    'Cockpit eines VW Golf 7 GTI mit Armaturenbrett, Türverkleidung, Mittelkonsole und Sitzen in schwarzem Alcantara mit roten Akzenten'),
   'veredelung-dachhimmel': p('Dachhimmel in Alcantara oder Leder', startDachhimmelBmw,
     'Neu bezogener Dachhimmel mit Sonnenblenden in grauem Alcantara in einem BMW'),
-  'veredelung-armlehne': p('Armlehne oder Mittelkonsole in Leder oder Alcantara'),
-  'veredelung-schaltsack': p('Schaltsack in Leder oder Alcantara'),
-  'veredelung-handbremse': p('Handbremshebel mit Handbremssack'),
-  'veredelung-tuerverkleidung': p('Türverkleidung mit Einleger in Leder oder Alcantara'),
-  'veredelung-armaturenbrett': p('Armaturenbrett in Leder oder Alcantara', cockpitVerkleidung,
+  'veredelung-armlehne': p('Armlehne oder Mittelkonsole in Leder oder Alcantara', golfArmlehne,
+    'Mittelarmlehne in schwarzem Alcantara mit roter Ziernaht in einem VW Golf 7 GTI'),
+  'veredelung-schaltsack': p('Schaltsack (und Handbremse) in Leder oder Alcantara', golfSchaltsack,
+    'Schaltsack in schwarzem und rotem Alcantara mit roter Naht in einem VW Golf 7 GTI'),
+  'veredelung-tuerverkleidung': p('Türverkleidung mit Einleger in Leder oder Alcantara', golfTuer,
+    'Ausgebaute Türverkleidung eines VW Golf 7 GTI in schwarzem Alcantara mit Wabensteppung und rotem Einleger'),
+  'veredelung-armaturenbrett': p('Armaturenbrett in Leder oder Alcantara', golfArmaturenbrett,
+    'Armaturenbrett eines VW Golf 7 GTI in schwarzem Alcantara mit roten Akzenten und roter Ziernaht'),
+  'veredelung-fussmatten': p('Fußmatten in Alcantara', golfFussmatte,
+    'Fußmatte in schwarzem Alcantara mit Wabensteppung und roter Naht in einem VW Golf 7 GTI'),
+  'veredelung-material': p('Beispiel für Material (quer, 4:3)', cockpitVerkleidung,
     'Cockpit eines VW Crafter: Armaturenbrett, Verkleidungen und Lenkrad in hellem Leder neu bezogen'),
+  // Projektbeispiel VW Golf 7 GTI (hochkant, 3:4)
+  'veredelung-projekt-1': p('Projekt: Gesamtansicht (hochkant)', golfInnenraum,
+    'Innenraum eines VW Golf 7 GTI: Armaturenbrett, Mittelkonsole, Sitze und Fußmatten in schwarzem Alcantara mit roten Akzenten und Wabensteppung'),
+  'veredelung-projekt-2': p('Projekt: Arbeit am Fahrzeug (hochkant)', golfEinbau,
+    'Armaturenbrett eines VW Golf 7 GTI in schwarzem Alcantara mit roten Streifen und roter Ziernaht beim Einbau'),
+  'veredelung-projekt-3': p('Projekt: Detail (hochkant)', golfSitz,
+    'Sitzfläche und Seitenverkleidung eines Sitzes in schwarzem Alcantara mit Wabensteppung und roter Naht'),
 
   // Über uns, Kontakt
   'ueber-team': p('René Stern und Team', team,
