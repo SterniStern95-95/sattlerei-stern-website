@@ -213,7 +213,7 @@ export const fotos = {
   'veredelung-schaltsack': p('Schaltsack und Handbremse in Leder oder Alcantara', s3SchaltHand,
     'Schaltsack und Handbremsgriff in schwarzem Alcantara mit gelber Ziernaht in einem Audi S3 8P'),
   'veredelung-tuerverkleidung': p('Türverkleidung mit Einleger in Leder oder Alcantara', sprinterTueren,
-    'Zwei neu bezogene Türverkleidungen eines Mercedes Sprinter 4x4 in der Werkstatt: Grau und Orange mit Rautensteppung, Griffe in Alcantara, orange Ziernaht'),
+    'Zwei neu bezogene Türverkleidungen eines Mercedes Sprinter 4x4 in der Werkstatt, komplett in Leder: Grau und Orange mit Rautensteppung und oranger Ziernaht'),
   'veredelung-armaturenbrett': p('Armaturenbrett in Leder oder Alcantara', mercedesArmaturenbrett,
     'Gepolstertes Armaturenbrett eines Mercedes SL 280 „Pagode“ in bordeauxrotem Leder mit heller Doppelnaht'),
   'veredelung-fussmatten': p('Fußmatten in Alcantara', golfFussmatte,
