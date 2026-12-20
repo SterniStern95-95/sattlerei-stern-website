@@ -45,7 +45,7 @@ const bauteile: { icon: IconName; title: string; text: string; photo: Slot; href
   { icon: 'needle', title: 'Schaltsack und Handbremse', photo: fotos['veredelung-schaltsack'],
     text: 'Ein ausgefranster Schaltsack fällt bei jedem Gangwechsel auf. Wir nähen ihn neu in Leder oder Alcantara, Handbremsgriff und -sack auf Wunsch passend dazu – auch zum Einschicken.' },
   { icon: 'car', title: 'Türverkleidungen', photo: fotos['veredelung-tuerverkleidung'],
-    text: 'Einleger, Armauflagen und Griffbereiche der Türen in Leder oder Alcantara, auf Wunsch mit Rautensteppung. Vorn und hinten gleich gestaltet, damit der Innenraum zusammenpasst.' },
+    text: 'Einleger, Armauflagen und Griffe der Türen in Leder oder Alcantara, auf Wunsch mit Rautensteppung. Vorn und hinten gleich gestaltet, damit der Innenraum zusammenpasst.' },
   { icon: 'shield', title: 'Armaturenbrett', photo: fotos['veredelung-armaturenbrett'],
     text: 'Das größte Teil im Blickfeld, bezogen in Leder oder Alcantara und auf Wunsch mit Ziernaht. Alcantara spiegelt dabei kaum in der Frontscheibe.' },
   { icon: 'car', title: 'Fußmatten', photo: fotos['veredelung-fussmatten'],
@@ -65,6 +65,12 @@ const referenzen: { title: string; text: string; photo: Slot; href?: string; foo
     text: 'Schaltsack, Mittelarmlehne und die Seitenteile der Mittelkonsole in schwarzem Alcantara mit heller Doppelnaht – dort, wo Hand und Knie täglich anliegen.' },
   { title: 'Ford Mustang GT', photo: fotos['veredelung-ref-mustang'],
     text: 'Die komplette Mittelkonsole samt Seitenteilen, Schaltsack und Kleinteilen in schwarzem Alcantara mit roter Doppelnaht – ausgebaut und Teil für Teil bezogen.' },
+  { title: 'Abarth 595 Competizione', photo: fotos['veredelung-ref-abarth'],
+    text: 'Das komplette Armaturenbrett in grauem Alcantara mit heller Doppelnaht – ausgebaut und als Ganzes neu bezogen.' },
+  { title: 'Audi RS6', photo: fotos['veredelung-ref-rs6'],
+    text: 'Lenkrad, Schaltknauf, Schaltsack und Mittelarmlehne in grauem Alcantara mit heller Naht.' },
+  { title: 'Audi A4', photo: fotos['veredelung-ref-a4'],
+    text: 'Lenkrad in Alcantara und gelochtem Leder mit roter Naht und Markierung, dazu Schaltsack und Armlehne in Alcantara.' },
 ];
 const cardPhotos = bauteile.every((b) => !!b.photo.src);
 
