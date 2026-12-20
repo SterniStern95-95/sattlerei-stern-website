@@ -15,7 +15,6 @@ import camperInnenraum from '../assets/fotos/camper-innenraum.jpg';
 // VW Golf 7 GTI, Innenraum in Alcantara (eigenes Projekt, vom Inhaber am 20.12.2026 geschickt; Profi-Foto mit Freigabe des Fotografen)
 import golfCockpit from '../assets/fotos/golf7-gti-cockpit.jpg';
 import golfArmaturenbrett from '../assets/fotos/golf7-gti-armaturenbrett.jpg';
-import golfTuer from '../assets/fotos/golf7-gti-tuerverkleidung.jpg';
 import golfFussmatte from '../assets/fotos/golf7-gti-fussmatte.jpg';
 import golfInnenraum from '../assets/fotos/golf7-gti-innenraum.jpg';
 import golfEinbau from '../assets/fotos/golf7-gti-armaturenbrett-einbau.jpg';
@@ -26,7 +25,9 @@ import s3SchaltHand from '../assets/fotos/audi-s3-schaltsack-handbremse.jpg';
 import s3Innenraum from '../assets/fotos/audi-s3-innenraum-alcantara.jpg';
 import i30nLenkrad from '../assets/fotos/hyundai-i30n-lenkrad-alcantara.jpg';
 import arteonKonsole from '../assets/fotos/vw-arteon-armlehne-schaltsack.jpg';
-import audiLenkradSchaltsack from '../assets/fotos/audi-lenkrad-schaltsack-alcantara.jpg';
+import clsDachhimmel from '../assets/fotos/mercedes-cls-dachhimmel-alcantara.jpg';
+import clsCockpit from '../assets/fotos/mercedes-cls-cockpit-alcantara.jpg';
+import sprinterTuer from '../assets/fotos/mercedes-sprinter-tuerverkleidung-leder.jpg';
 import mercedesArmaturenbrett from '../assets/fotos/mercedes-oldtimer-armaturenbrett-leder.jpg';
 import mercedesCockpit from '../assets/fotos/mercedes-oldtimer-cockpit-leder.jpg';
 import crafterCockpit from '../assets/fotos/vw-crafter-wohnmobil-cockpit.jpg';
@@ -162,14 +163,14 @@ export const fotos = {
   // Innenraum veredeln (Seite /innenraum-veredeln). Die Karten zeigen erst Fotos, wenn alle sechs Bauteil-Plätze belegt sind.
   'veredelung-hero': p('Innenraum mit Teilen in Leder oder Alcantara (quer, 4:3)', golfCockpit,
     'Cockpit eines VW Golf 7 GTI mit Armaturenbrett, Türverkleidung, Mittelkonsole und Sitzen in schwarzem Alcantara mit roten Akzenten'),
-  'veredelung-dachhimmel': p('Dachhimmel in Alcantara oder Leder', startDachhimmelBmw,
-    'Neu bezogener Dachhimmel mit Sonnenblenden in grauem Alcantara in einem BMW'),
+  'veredelung-dachhimmel': p('Dachhimmel in Alcantara oder Leder', clsDachhimmel,
+    'Dachhimmel mit Schiebedachblende und Säulen in rotem Alcantara in einem Mercedes CLS 500'),
   'veredelung-armlehne': p('Armlehne oder Mittelkonsole in Leder oder Alcantara', s3Konsole,
     'Seitenteil der Mittelkonsole und Schaltsack in schwarzem Alcantara mit gelber Ziernaht in einem Audi S3 8P'),
   'veredelung-schaltsack': p('Schaltsack und Handbremse in Leder oder Alcantara', s3SchaltHand,
     'Schaltsack und Handbremsgriff in schwarzem Alcantara mit gelber Ziernaht in einem Audi S3 8P'),
-  'veredelung-tuerverkleidung': p('Türverkleidung mit Einleger in Leder oder Alcantara', golfTuer,
-    'Ausgebaute Türverkleidung eines VW Golf 7 GTI in schwarzem Alcantara mit Wabensteppung und rotem Einleger'),
+  'veredelung-tuerverkleidung': p('Türverkleidung mit Einleger in Leder oder Alcantara', sprinterTuer,
+    'Ausgebaute Türverkleidung eines Mercedes Sprinter 4x4 in dunklem und orangem Leder mit Rautensteppung und oranger Ziernaht'),
   'veredelung-armaturenbrett': p('Armaturenbrett in Leder oder Alcantara', mercedesArmaturenbrett,
     'Gepolstertes Armaturenbrett eines Mercedes-Oldtimers in bordeauxrotem Leder mit heller Doppelnaht'),
   'veredelung-fussmatten': p('Fußmatten in Alcantara', golfFussmatte,
@@ -190,8 +191,8 @@ export const fotos = {
     'Lenkrad eines Hyundai i30 N in schwarzem Alcantara und gelochtem Leder mit hellblauer Markierung oben'),
   'veredelung-ref-arteon': p('Referenz VW Arteon', arteonKonsole,
     'Armlehne und Schaltsack eines VW Arteon in schwarzem Alcantara mit blauer Ziernaht'),
-  'veredelung-ref-audi': p('Referenz Audi', audiLenkradSchaltsack,
-    'Lenkrad und Schaltsack eines Audi in schwarzem Alcantara mit roter Ziernaht, das Lenkrad an den Seiten in gelochtem Leder'),
+  'veredelung-ref-cls': p('Referenz Mercedes CLS 500', clsCockpit,
+    'Cockpit eines Mercedes CLS 500 mit Lenkrad und Mittelkonsole in rotem Alcantara und Leder, Armaturenbrett mit grauem Alcantara'),
   'veredelung-ref-crafter': p('Referenz VW Crafter Wohnmobil', crafterCockpit,
     'Cockpit eines VW Crafter Wohnmobils: Armaturenbrett, Verkleidungen und Lenkrad in hellem Leder, untere Verkleidungen in dunklem Alcantara'),
   'veredelung-ref-mercedes': p('Referenz Mercedes-Oldtimer', mercedesCockpit,
