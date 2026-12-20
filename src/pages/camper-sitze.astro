@@ -3,10 +3,11 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Blocks from '../components/Blocks.astro';
 import Facts from '../components/Facts.astro';
+import Galerie from '../components/Galerie.astro';
 import FotoCheck from '../components/FotoCheck.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
-import { fotos } from '../data/fotos';
+import { fotos, galerien } from '../data/fotos';
 import { site } from '../data/site';
 import { svc } from '../data/pages';
 import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
@@ -136,8 +137,16 @@ const faqs: Faq[] = [
     </div>
   </section>
 
-  <Blocks kind="faq" title="Häufige Fragen zu Camper und Transporter" items={faqs} soft />
-  <Blocks kind="related" title="Weitere Arbeiten im Innenraum" ids={['dachhimmel', 'teppich', 'neubezug', 'verkleidung']} />
+  <Galerie id="galerie" soft title="Camper und Wohnmobile aus unserer Werkstatt" items={galerien.camper}
+    lead="Fahrerhaussitze, Sitzgruppe und Wandpolster in Möbelstoff – oder das ganze Fahrerhaus in Leder und Alcantara." />
+  <Galerie id="ausbau" title="Innenausbau für den Toyota Land Cruiser GRJ 78" items={galerien.innenausbau}>
+    <Fragment slot="lead">Entwickelt und gebaut über unsere Firma <a href={site.sppOverlandUrl}>SPP Overland</a>: Küchenzeile mit Kochfeld und Spüle, Schränke, Schubladen und Sitzbank. Die Möbel entstehen zuerst in der Werkstatt und kommen dann ins Fahrzeug.</Fragment>
+  </Galerie>
+  <Galerie id="sonder" soft title="Sonderanfertigungen für Geländewagen" items={galerien.sonderanfertigung}>
+    <Fragment slot="lead">Taschen nach Maß aus Stoff oder Alcantara für Toyota Land Cruiser und Ineos Grenadier, befestigt mit Magneten statt mit Schrauben, und ein Schalterpanel für den Land Cruiser GRJ 78. Die Halterungen für Tablet, Handy und Funkgerät fertigen wir über unsere Firma <a href={site.sppOverlandUrl}>SPP Overland</a> – für den Grenadier per 3D-Scan und CAD-Konstruktion.</Fragment>
+  </Galerie>
+  <Blocks kind="faq" title="Häufige Fragen zu Camper und Transporter" items={faqs} />
+  <Blocks kind="related" title="Weitere Arbeiten im Innenraum" ids={['dachhimmel', 'teppich', 'neubezug', 'verkleidung']} soft />
   <Blocks kind="cta" title="Polster im Camper durch?" text={`Fotos schicken, Festpreis bekommen. Werkstatt in ${site.city} an der A7 – ${site.hoursShort}.`} {waText} />
 </Base>
 

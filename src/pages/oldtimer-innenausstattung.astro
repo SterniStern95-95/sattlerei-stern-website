@@ -3,10 +3,11 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Blocks from '../components/Blocks.astro';
 import Facts from '../components/Facts.astro';
+import Galerie from '../components/Galerie.astro';
 import FotoCheck from '../components/FotoCheck.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
-import { fotos } from '../data/fotos';
+import { fotos, galerien } from '../data/fotos';
 import { site } from '../data/site';
 import { svc } from '../data/pages';
 import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
@@ -137,8 +138,10 @@ const faqs: Faq[] = [
     </div>
   </section>
 
-  <Blocks kind="faq" title="Häufige Fragen zur Oldtimer-Innenausstattung" items={faqs} soft />
-  <Blocks kind="related" title="Weitere Leistungen für Ihren Oldtimer" ids={['dachhimmel', 'teppich', 'verkleidung', 'neubezug']} />
+  <Galerie id="galerie" soft title="Oldtimer aus unserer Werkstatt" items={galerien.oldtimer}
+    lead="Ein Mercedes SL 280 „Pagode“ mit neuem Armaturenbrett in Leder, ein klassisches Mercedes-Coupé in rotem Leder, zwei Lenkräder für den Porsche 924 und die Sitzbank einer BMW Isetta." />
+  <Blocks kind="faq" title="Häufige Fragen zur Oldtimer-Innenausstattung" items={faqs} />
+  <Blocks kind="related" title="Weitere Leistungen für Ihren Oldtimer" ids={['dachhimmel', 'teppich', 'verkleidung', 'neubezug']} soft />
   <Blocks kind="cta" title="Oldtimer-Innenraum erneuern?" text={`Schicken Sie uns Fotos – wir beraten Sie und nennen einen Festpreis. Werkstatt in ${site.city} – ${site.hoursShort}.`} {waText} />
 </Base>
 

@@ -3,9 +3,10 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Blocks from '../components/Blocks.astro';
 import Facts from '../components/Facts.astro';
+import Galerie from '../components/Galerie.astro';
 import FotoCheck from '../components/FotoCheck.astro';
 import Icon from '../components/Icon.astro';
-import { fotos } from '../data/fotos';
+import { fotos, galerien } from '../data/fotos';
 import { site, holBring } from '../data/site';
 import { svc } from '../data/pages';
 import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
@@ -132,8 +133,10 @@ const faqs: Faq[] = [
     </div>
   </section>
 
-  <Blocks kind="faq" title="Häufige Fragen zum Neubezug" items={faqs} soft />
-  <Blocks kind="related" title="Passt dazu" ids={['sitzheizung', 'lenkrad', 'verkleidung', 'ledersitz']} />
+  <Galerie id="galerie" soft title="Neu bezogene Sitze aus unserer Werkstatt" items={galerien.autositze}
+    lead="Leder, Alcantara oder Möbelstoff, mit Rauten- oder Wabensteppung – vom Coupé über den Oldtimer bis zum Wohnmobil." />
+  <Blocks kind="faq" title="Häufige Fragen zum Neubezug" items={faqs} />
+  <Blocks kind="related" title="Passt dazu" ids={['sitzheizung', 'lenkrad', 'verkleidung', 'ledersitz']} soft />
   <Blocks kind="cta" title="Sitze neu beziehen?" text={`Schicken Sie uns Fotos und Ihre Wünsche – Sie bekommen einen Festpreis. ${site.hoursShort}.`} {waText} />
 </Base>
 

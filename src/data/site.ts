@@ -11,6 +11,8 @@ export const site = {
   founded: '2017',
   teamSize: 3,
   url: 'https://www.sattlerei-stern.de',
+  /** Weitere Firma des Inhabers (Anfertigungen für Geländewagen) */
+  sppOverlandUrl: 'https://www.spp-overland.com',
   street: 'Carl-Zeiss-Straße 9a',
   zip: '24568',
   city: 'Kaltenkirchen',

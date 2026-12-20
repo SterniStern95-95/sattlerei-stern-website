@@ -24,9 +24,9 @@ const sections = [
     p: 'Abgegriffen, glänzend oder rissig? Wir beziehen den Kranz neu und nähen ihn von Hand – meist in einem Tag.',
     li: ['Glattleder, perforiertes Leder oder Alcantara', 'Ziernaht in Wunschfarbe, auf Wunsch 12-Uhr-Markierung', 'Auch für Lenkräder mit Multifunktionstasten'],
     wa: 'Hallo Sattlerei Stern, ich möchte mein Lenkrad neu beziehen lassen. Fahrzeug: ' },
-  { id: 'tuerverkleidung-armaturenbrett', h: 'Türverkleidung, Armaturenbrett & Mittelkonsole', icon: 'needle' as const,
-    p: 'Abgewetzte Armlehnen, eingerissene Türverkleidungen, ein rissiges Armaturenbrett oder ein ausgefranster Schaltsack: Wir beziehen die Teile neu – passend zu den Sitzen oder bewusst abgesetzt.',
-    li: ['Türverkleidungen und Armlehnen', 'Armaturenbrett und Mittelkonsole', 'Schalt- und Handbremssack'],
+  { id: 'tuerverkleidung-armaturenbrett', h: 'Innenraum veredeln', icon: 'needle' as const, href: svc('verkleidung').href,
+    p: 'Abgewetzte Armlehnen, eingerissene Türverkleidungen, ein rissiges Armaturenbrett oder ein ausgefranster Schaltsack – oder einfach der Wunsch nach mehr Leder und Alcantara: Wir beziehen die Teile neu, passend zu den Sitzen oder bewusst abgesetzt.',
+    li: ['Türverkleidungen, Armlehnen und Mittelkonsole', 'Armaturenbrett und Dachhimmel', 'Schalt- und Handbremssack, auch zum Einschicken'],
     wa: 'Hallo Sattlerei Stern, ich möchte Teile der Innenverkleidung neu beziehen lassen. Fahrzeug: ' },
   { id: 'autoteppich', h: 'Autoteppich erneuern', icon: 'needle' as const,
     p: 'Durchgetretene Stellen im Fußraum, Wasserschäden oder ein verblichener Teppich im Oldtimer: Wir fertigen neuen Fahrzeugteppich nach der Form des alten – mit sauber eingefassten Kanten.',
@@ -96,7 +96,7 @@ const itemList = {
       <p>Die meisten Anfragen lassen sich einer von vier Fragen zuordnen:</p>
       <ul>
         <li><strong>Etwas ist kaputt?</strong> Dann geht es um eine Reparatur: <a href="/sitzreparatur">Sitzreparatur</a> mit <a href={svc('seitenwange').href}>Seitenwange</a> und <a href={svc('ledersitz').href}>Ledersitz</a> (Sitzreparatur {priceText('sitzreparatur')}), ein durchhängender <a href={svc('dachhimmel').href}>Dachhimmel</a> oder eine defekte Sitzheizung.</li>
-        <li><strong>Alles soll neu aussehen?</strong> Dann ist ein Neubezug richtig: <a href={svc('neubezug').href}>Autositze</a>, <a href={svc('lenkrad').href}>Lenkrad</a>, Verkleidungen und Teppich.</li>
+        <li><strong>Alles soll neu aussehen?</strong> Dann ist ein Neubezug richtig: <a href={svc('neubezug').href}>Autositze</a>, <a href={svc('lenkrad').href}>Lenkrad</a>, Verkleidungen und Teppich. Soll der Innenraum hochwertiger wirken, beziehen wir Armlehne, Türen, Armaturenbrett und Dachhimmel in Leder oder Alcantara: <a href={svc('verkleidung').href}>Innenraum veredeln</a>.</li>
         <li><strong>Etwas soll dazukommen?</strong> Zum Beispiel eine <a href={svc('sitzheizung').href}>Sitzheizung</a>, die wir unsichtbar unter dem Bezug nachrüsten.</li>
         <li><strong>Besonderes Fahrzeug?</strong> Für <a href={svc('camper').href}>Camper und Transporter</a> und für <a href={svc('oldtimer').href}>Oldtimer</a> gibt es eigene Seiten, für Motorrad, Boot und Möbel die Abschnitte weiter unten.</li>
       </ul>
