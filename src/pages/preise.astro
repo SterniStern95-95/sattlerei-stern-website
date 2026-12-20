@@ -1,0 +1,98 @@
+---
+// Preise und Dauer an einem Ort. Zahlen kommen ausschließlich aus src/data/site.ts (prices, dauer).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import { site, prices, dauer, priceText } from '../data/site';
+import { faqSchema, abs, type Faq } from '../lib/schema';
+
+const path = '/preise';
+const url = abs(path);
+const title = 'Preise: Was kostet der Autosattler? | Sattlerei Stern';
+const description = `Ab-Preise inklusive Mehrwertsteuer: Seitenwange ab ${prices.seitenwange} €, Ledersitz ab ${prices.ledersitz} €, Dachhimmel ab ${prices.dachhimmel} €, Sitzheizung ab ${prices.sitzheizung} € pro Sitz.`;
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Preise', path }];
+const waText = 'Hallo Sattlerei Stern, ich möchte einen Festpreis anfragen. Fahrzeug: ';
+
+const zeilen = [
+  { l: 'Seitenwange reparieren', h: '/seitenwange-reparieren', p: priceText('seitenwange'), d: dauer.sitzreparatur },
+  { l: 'Ledersitz reparieren', h: '/ledersitz-reparieren', p: priceText('ledersitz'), d: dauer.sitzreparatur },
+  { l: 'Sitzreparatur: Stoff, Alcantara, Polster', h: '/sitzreparatur', p: priceText('sitzreparatur'), d: dauer.sitzreparatur },
+  { l: 'Dachhimmel neu beziehen', h: '/dachhimmel-reparieren', p: priceText('dachhimmel'), d: dauer.dachhimmel },
+  { l: 'Lenkrad neu beziehen', h: '/lenkrad-neu-beziehen', p: priceText('lenkrad'), d: dauer.lenkrad },
+  { l: 'Sitzheizung nachrüsten', h: '/sitzheizung-nachruesten', p: priceText('sitzheizung', ' pro Sitz'), d: dauer.sitzheizung },
+  { l: 'Autositze neu beziehen', h: '/autositze-neu-beziehen', p: 'Festpreis nach Foto', d: 'je nach Umfang' },
+  { l: 'Innenraum veredeln', h: '/innenraum-veredeln', p: 'Festpreis nach Foto', d: 'je nach Bauteil' },
+  { l: 'Camper, Oldtimer, Sonderanfertigungen', h: '/leistungen', p: 'Festpreis nach Foto', d: 'je nach Umfang' },
+];
+const faqs: Faq[] = [
+  { q: 'Sind die Preise inklusive Mehrwertsteuer?',
+    a: 'Ja. Alle Ab-Preise auf dieser Seite verstehen sich inklusive Mehrwertsteuer.' },
+  { q: 'Wie bekomme ich einen Festpreis?',
+    a: 'Schicken Sie uns ein Foto vom Schaden und nennen Sie Ihr Fahrzeug – per WhatsApp oder über das Formular. Sie bekommen den Festpreis, bevor wir anfangen.' },
+  { q: 'Warum steht bei manchen Arbeiten kein Ab-Preis?',
+    a: 'Bei einem Neubezug, einer Veredelung oder einer Sonderanfertigung hängt der Preis ganz von Umfang und Material ab. Dort nennen wir den Festpreis nach Fotos und Absprache.' },
+  { q: 'Kann ich auf die Reparatur warten?',
+    a: 'Eine Sitzreparatur dauert in der Regel rund zwei Stunden – in der Zeit können Sie bei uns im Warteraum warten. Für einen Dachhimmel oder ein Lenkrad rechnen Sie mit etwa einem Tag.' },
+  { q: 'Holen Sie das Fahrzeug ab?',
+    a: 'Ja, auf Wunsch holen wir Ihr Fahrzeug ab und bringen es zurück. Termin und mögliche Kosten vereinbaren wir vorher. Einen Ersatzwagen bieten wir nicht an.' },
+];
+---
+<Base {title} {description} {crumbs} {waText} schema={[faqSchema(faqs, url)]}>
+  <PageHero h1="Preise und Dauer in der Autosattlerei" {crumbs} {waText}>
+    <p>Hier stehen unsere Ab-Preise und die übliche Dauer auf einen Blick. Den genauen Festpreis nennen wir Ihnen nach einem Foto – bevor wir anfangen.</p>
+  </PageHero>
+
+  <section class="section" aria-labelledby="h-tabelle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-tabelle">Ab-Preise und Dauer</h2>
+        <p class="lead">Alle Preise inklusive Mehrwertsteuer. Der genaue Festpreis richtet sich nach Schaden, Material und Fahrzeug.</p>
+      </div>
+      <div class="tab-wrap" role="group" aria-label="Preistabelle" tabindex="0">
+        <table class="preise">
+          <thead><tr><th scope="col">Leistung</th><th scope="col">Preis</th><th scope="col">Übliche Dauer</th></tr></thead>
+          <tbody>
+            {zeilen.map((z) => (
+              <tr><th scope="row"><a href={z.h}>{z.l}</a></th><td class="p">{z.p}</td><td>{z.d}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="h-faktoren">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-faktoren">Wovon der Preis abhängt</h2>
+      </div>
+      <div class="grid-cards">
+        <div class="card"><h3>Schaden</h3><p>Ist nur die Seitenwange durchgescheuert, ersetzen wir in der Regel nur dieses Teilstück. Das ist deutlich günstiger als ein kompletter Neubezug.</p></div>
+        <div class="card"><h3>Material</h3><p>Stoff, Kunstleder, Leder oder Alcantara: Das Material bestimmt den Preis mit. Wir wählen es passend zu Farbe, Narbung und Naht Ihres Fahrzeugs.</p></div>
+        <div class="card"><h3>Fahrzeug</h3><p>Der Aufbau des Sitzes oder des Dachhimmels unterscheidet sich je nach Modell – zum Beispiel bei einem Schiebedach. Deshalb fragen wir nach Ihrem Fahrzeug.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <Blocks kind="steps" title="So bekommen Sie Ihren Festpreis" items={[
+    { t: 'Foto schicken', d: 'Per WhatsApp oder über das Formular: ein Foto vom Schaden und das Fahrzeugmodell genügen.' },
+    { t: 'Festpreis & Termin', d: `Sie bekommen einen verbindlichen Preis und einen Termin in unserer Werkstatt in ${site.city}.` },
+    { t: 'Repariert abholen', d: 'Sie holen Ihr Fahrzeug repariert wieder ab – ohne Überraschungen auf der Rechnung.' },
+  ]} />
+  <Blocks kind="faq" title="Häufige Fragen zu Preisen" items={faqs} soft />
+  <Blocks kind="cta" title="Was kostet es bei Ihrem Fahrzeug?" text={`Foto schicken, Festpreis bekommen. Werkstatt in ${site.city} an der A7 – ${site.hoursShort}.`} {waText} />
+</Base>
+
+<style>
+  .tab-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .preise { width: 100%; border-collapse: collapse; font-size: 17px; min-width: 520px; }
+  .preise th, .preise td { text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .preise thead th { font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; background: var(--bg-soft); }
+  .preise tbody tr:last-child th, .preise tbody tr:last-child td { border-bottom: 0; }
+  .preise tbody th { font-weight: 600; }
+  .preise tbody th a { color: var(--ink); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  .preise tbody th a:hover { color: var(--accent); }
+  .preise .p { font-family: var(--head); font-weight: 700; font-size: 21px; white-space: nowrap; color: var(--accent-dark); }
+  .card h3 { font-size: 23px; }
+  @media (max-width: 600px) { .preise { min-width: 0; font-size: 15px; } .preise th, .preise td { padding: 12px 10px; } .preise .p { font-size: 18px; white-space: normal; } .preise thead th { font-size: 12px; } }
+</style>

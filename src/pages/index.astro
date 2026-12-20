@@ -8,25 +8,44 @@ import BeforeAfter from '../components/BeforeAfter.astro';
 import Photo from '../components/Photo.astro';
 import Refs from '../components/Refs.astro';
 import OpenStatus from '../components/OpenStatus.astro';
-import { fotos, type Slot } from '../data/fotos';
-import { site, waLink, priceText } from '../data/site';
+import Galerie from '../components/Galerie.astro';
+import { fotos, galerien, type Slot, type GalerieBild } from '../data/fotos';
+import { site, waLink, priceText, dauer } from '../data/site';
 import { svc } from '../data/pages';
 import { faqSchema, type Faq } from '../lib/schema';
-import type { IconName } from '../components/icons';
 
-const cards: { title: string; href: string; icon: IconName; text: string; foot: string; photo: Slot }[] = [
-  { title: 'Sitzreparatur', href: '/sitzreparatur', icon: 'seat', photo: fotos['start-sitzreparatur'], foot: priceText('sitzreparatur'),
-    text: 'Seitenwangen, Risse im Leder, Brandlöcher, durchgesessene Polster – in Leder, Kunstleder, Stoff und Alcantara.' },
-  { title: 'Dachhimmel', href: '/dachhimmel-reparieren', icon: 'roof', photo: fotos['start-dachhimmel'], foot: priceText('dachhimmel'),
-    text: 'Der Himmel hängt durch oder löst sich? Wir beziehen ihn komplett neu – dauerhaft, auch mit Schiebedach.' },
-  { title: 'Sitzheizung nachrüsten', href: '/sitzheizung-nachruesten', icon: 'heat', photo: fotos['start-sitzheizung'], foot: priceText('sitzheizung', ' pro Sitz'),
-    text: 'Heizmatten unsichtbar unter dem Bezug, Schalter dort, wo Sie ihn haben möchten.' },
-  { title: 'Lenkrad neu beziehen', href: svc('lenkrad').href, icon: 'wheel', photo: fotos['start-lenkrad'], foot: priceText('lenkrad'),
-    text: 'Abgegriffenes Lenkrad in Leder oder Alcantara – auf Wunsch mit farbiger Ziernaht.' },
-  { title: 'Sitze & Innenraum neu beziehen', href: svc('neubezug').href, icon: 'needle', photo: fotos['start-neubezug'], foot: 'Preis nach Absprache',
-    text: 'Sitze, Türverkleidungen, Armaturenbrett und Teppich – für Alltagsauto, Camper und Oldtimer.' },
-  { title: 'Motorrad, Boot & Möbel', href: svc('motorrad').href, icon: 'moto', photo: fotos['start-motorrad'], foot: 'Preis nach Absprache',
-    text: 'Motorradsitzbänke beziehen und umbauen, Bootspolster, Sessel und Bänke.' },
+type Pillar = { kicker: string; title: string; href: string; photo: Slot; text: string; links: { label: string; href: string; price?: string }[] };
+const pillars: Pillar[] = [
+  { kicker: 'Zum Festpreis nach Foto', title: 'Reparieren', href: '/sitzreparatur', photo: fotos['start-sitzreparatur'],
+    text: 'Durchgescheuerte Seitenwange, Riss im Leder, hängender Dachhimmel: Wir ersetzen nur, was wirklich kaputt ist – passend in Material, Farbe und Naht.',
+    links: [
+      { label: 'Sitzreparatur', href: '/sitzreparatur', price: priceText('sitzreparatur') },
+      { label: 'Seitenwange', href: '/seitenwange-reparieren', price: priceText('seitenwange') },
+      { label: 'Ledersitz', href: '/ledersitz-reparieren', price: priceText('ledersitz') },
+      { label: 'Dachhimmel', href: '/dachhimmel-reparieren', price: priceText('dachhimmel') },
+      { label: 'Sitzheizung nachrüsten', href: '/sitzheizung-nachruesten', price: priceText('sitzheizung', ' pro Sitz') },
+    ] },
+  { kicker: 'Leder und Original-Alcantara', title: 'Veredeln', href: '/innenraum-veredeln', photo: fotos['veredelung-ref-cls'],
+    text: 'Lenkrad, Armaturenbrett, Türverkleidungen oder der ganze Innenraum – neu bezogen, mit Ziernaht in der Farbe Ihrer Wahl.',
+    links: [
+      { label: 'Innenraum veredeln', href: '/innenraum-veredeln' },
+      { label: 'Lenkrad neu beziehen', href: svc('lenkrad').href, price: priceText('lenkrad') },
+      { label: 'Autositze neu beziehen', href: svc('neubezug').href },
+      { label: 'Oldtimer', href: svc('oldtimer').href },
+    ] },
+  { kicker: 'Einzelstücke nach Maß', title: 'Anfertigen', href: '/offroad-sonderanfertigungen', photo: galerien.innenausbau[0].foto,
+    text: 'Polster für Camper und Wohnmobile, Taschen, Schalterpanels und Halterungen für Geländewagen – dazu Motorradsitzbänke, Bootspolster und Möbel.',
+    links: [
+      { label: 'Camper & Transporter', href: svc('camper').href },
+      { label: 'Offroad-Sonderanfertigungen', href: svc('offroad').href },
+      { label: 'Motorradsitze', href: svc('motorrad').href },
+      { label: 'Bootspolster & Möbel', href: svc('boot').href },
+    ] },
+];
+const zeig = (key: keyof typeof fotos, fahrzeug: string, titel: string): GalerieBild => ({ foto: fotos[key], fahrzeug, titel });
+const showcase: GalerieBild[] = [
+  galerien.lenkrad[0], galerien.dachhimmel[0], zeig('veredelung-ref-mustang', 'Ford Mustang GT', 'Mittelkonsole in schwarzem Alcantara, rote Doppelnaht'),
+  galerien.oldtimer[0], galerien.camper[1], galerien.innenausbau[1],
 ];
 
 const steps = [
@@ -57,8 +76,6 @@ const faqs: Faq[] = [
 const brands = ['VW', 'Audi', 'BMW', 'Mercedes-Benz', 'Porsche', 'Skoda', 'Seat', 'Opel', 'Ford', 'Toyota'];
 const url = `${site.url}/`;
 const hasRating = site.googleRating !== null && site.googleReviewCount !== null;
-const heroPhoto = (!!fotos['start-hero-vorher'].src && !!fotos['start-hero-nachher'].src) || site.showPhotoPlaceholders;
-const cardPhotos = site.showPhotoPlaceholders || cards.some((c) => !!c.photo.src);
 ---
 <Base
   title="Autosattlerei Kaltenkirchen & Hamburg | Sattlerei Stern"
@@ -66,26 +83,31 @@ const cardPhotos = site.showPhotoPlaceholders || cards.some((c) => !!c.photo.src
   schema={[faqSchema(faqs, url)]}>
 
   <section class="hero soft">
+    {/* Reihenfolge im Quelltext: Überschrift, Bild, Text. So steht das Bild auf dem Handy im ersten Bildschirm; am Desktop ordnet das Raster es rechts an. */}
     <div class="wrap hero-in">
+      <h1 class="hero-h1"><span class="h1-top">Autosattlerei in Kaltenkirchen bei&nbsp;Hamburg</span>{' '}<span class="h1-main">Repariert. Veredelt. Nach&nbsp;Maß gefertigt.</span></h1>
+      <div class="hero-vis">
+        <a class="hero-big" href="/innenraum-veredeln">
+          <Photo foto={fotos['veredelung-hero']} alt="Innenraum eines VW Golf 7 GTI in schwarzem Alcantara mit roten Akzenten" ratio="4 / 3" priority sizes="(max-width: 900px) calc(100vw - 48px), 600px" />
+          <span class="hero-cap"><strong>VW Golf 7 GTI</strong> – Innenraum in Alcantara</span>
+        </a>
+        <a class="hero-proof" href="/seitenwange-reparieren">
+          <BeforeAfter vorher={fotos['start-hero-vorher']} nachher={fotos['start-hero-nachher']} alt="Seitenwange am Fahrersitz" sizes="90px" />
+          <span class="hero-proof-text"><strong>Seitenwange: vorher und nachher</strong><span>{priceText('seitenwange')} · {dauer.sitzreparatur.replaceAll(' ', '\u00a0')}</span></span>
+        </a>
+      </div>
       <div class="hero-text">
-        <p class="kicker">Reparieren statt neu kaufen</p>
-        <h1>Autosattlerei in Kaltenkirchen bei&nbsp;Hamburg</h1>
-        <p class="lead">Durchgescheuerte Seitenwange, gerissener Ledersitz, hängender Dachhimmel: Wir reparieren Fahrzeuginnenräume in unserer Werkstatt in Kaltenkirchen – und ersetzen nur, was wirklich kaputt ist.</p>
+        <p class="lead">Vom durchgescheuerten Fahrersitz bis zum kompletten Innenraum in Alcantara: Wir arbeiten zu dritt in unserer Werkstatt an der A7 – und nennen Ihnen den Festpreis, bevor wir anfangen.</p>
         <div class="btns">
           <a class="btn btn-wa" href={waLink()} rel="noopener" data-event="whatsapp"><Icon name="chat" />Foto per WhatsApp senden</a>
           <a class="btn btn-outline" href={site.phoneLink} data-event="call"><Icon name="phone" />{site.phoneDisplay}</a>
         </div>
         <ul class="checks">
           <li><Icon name="check" />Festpreis vor Auftrag</li>
-          <li><Icon name="check" />Leder, Stoff &amp; Alcantara</li>
+          <li><Icon name="check" />Sitzreparatur meist in {dauer.sitzreparatur.replace('rund ', 'rund\u00a0')}</li>
           <li><Icon name="check" />Alle Marken</li>
         </ul>
-        {heroPhoto && <OpenStatus />}
-      </div>
-      <div class="hero-aside">
-        {heroPhoto
-          ? <BeforeAfter vorher={fotos['start-hero-vorher']} nachher={fotos['start-hero-nachher']} alt="Seitenwange am Fahrersitz" priority />
-          : <ContactCard />}
+        <OpenStatus />
       </div>
     </div>
   </section>
@@ -108,46 +130,51 @@ const cardPhotos = site.showPhotoPlaceholders || cards.some((c) => !!c.photo.src
     <div class="wrap">
       <div class="sec-head">
         <h2 id="h-leistungen">Leistungen unserer Autosattlerei</h2>
-        <p class="lead">Vom durchgesessenen Fahrersitz bis zum hängenden Dachhimmel – wir reparieren, statt teuer zu tauschen.</p>
+        <p class="lead">Was können wir für Sie tun? Drei Wege in unsere Werkstatt – vom Schaden am Fahrersitz bis zum Einzelstück.</p>
       </div>
-      <div class="grid-cards">
-        {cards.map((c) => (
-          <a class:list={['card', { 'has-photo': cardPhotos }]} href={c.href}>
-            {cardPhotos
-              ? <Photo foto={c.photo} alt={c.title} ratio="16 / 10" class="card-photo" sizes="(max-width: 760px) 100vw, 400px" />
-              : <span class="card-icon"><Icon name={c.icon} /></span>}
-            <h3>{c.title}</h3>
-            <p>{c.text}</p>
-            <span class="card-foot"><span>{c.foot}</span><Icon name="arrow" /></span>
-          </a>
+      <div class="pillars">
+        {pillars.map((p) => (
+          <article class="pillar">
+            <Photo foto={p.photo} alt={p.title} ratio="16 / 10" sizes="(max-width: 900px) 100vw, 400px" />
+            <div class="pillar-body">
+              <p class="pillar-kicker">{p.kicker}</p>
+              <h3><a href={p.href}>{p.title}</a></h3>
+              <p class="pillar-text">{p.text}</p>
+              <ul class="pillar-links">
+                {p.links.map((l) => <li><a href={l.href}><span>{l.label}</span>{l.price && <span class="pr">{l.price}</span>}<Icon name="arrow" /></a></li>)}
+              </ul>
+            </div>
+          </article>
         ))}
       </div>
       <p class="brands"><strong>Wir arbeiten an allen Marken</strong>, zum Beispiel {brands.join(', ')} – auch an Transportern wie VW T6.1 oder Crafter, an Campern und Oldtimern. Armlehne, Schaltsack, Türverkleidungen und Dachhimmel beziehen wir auf Wunsch in Leder oder Alcantara: <a href={svc('verkleidung').href}>Innenraum veredeln</a>. <a class="more" href="/leistungen">Alle Leistungen</a></p>
+      <p class="alle"><a class="more" href="/preise">Preise &amp; Dauer im Überblick <Icon name="arrow" /></a></p>
     </div>
   </section>
 
+  <Galerie id="werkstatt" dark title="Aus unserer Werkstatt" items={showcase}
+    lead="Eine Auswahl unserer Arbeiten – vom Lenkrad bis zum kompletten Innenraum."
+    more={{ href: '/referenzen', label: 'Alle Referenzen ansehen' }} />
+
+  <Refs title="Vorher / Nachher: reparierte Sitze und Dachhimmel" ohne={fotos['start-hero-vorher'].src} examples={['Seitenwange Fahrersitz, Leder', 'Dachhimmel neu bezogen', 'Lenkrad neu bezogen']} />
+
   <Blocks kind="steps" title="So einfach geht's" items={steps} soft />
 
-  <Refs title="Vorher / Nachher aus unserer Werkstatt" ohne={fotos['start-hero-vorher'].src} examples={['Seitenwange Fahrersitz, Leder', 'Dachhimmel neu bezogen', 'Lenkrad neu bezogen']} />
 
   <section class="section" aria-labelledby="h-ueber">
     <div class="wrap about">
+      <Photo foto={fotos['start-team']} alt={`${site.owner} und Team in der Werkstatt`} ratio="4 / 3" sizes="(max-width: 900px) 100vw, 560px" />
       <div class="stack">
-        <h2 id="h-ueber">Ihre Autosattlerei aus Kaltenkirchen</h2>
+        <div class="stitch"><h2 id="h-ueber">Ihre Autosattlerei aus Kaltenkirchen</h2></div>
         <p class="lead">{site.owner} hat die Sattlerei Stern {site.founded} gegründet. Heute arbeiten wir zu dritt in unserer Werkstatt in der {site.street} – vom Alltagsauto bis zum Oldtimer, vom Camper bis zum Sportwagen.</p>
         <p class="lead">Bei uns sprechen Sie direkt mit den Leuten, die Ihr Fahrzeug reparieren. Wir sagen Ihnen ehrlich, ob sich eine Reparatur lohnt – und was sie kostet, bevor wir anfangen.</p>
+        <dl class="facts">
+          <div><dt>Inhaber</dt><dd>{site.owner}</dd></div>
+          <div><dt>Gegründet</dt><dd>{site.founded}</dd></div>
+          <div><dt>Team</dt><dd>{site.teamSize} Personen</dd></div>
+          <div><dt>Geöffnet</dt><dd>{site.hoursShort}</dd></div>
+        </dl>
         <p class="btns"><a class="more" href="/ueber-uns">Mehr über uns <Icon name="arrow" /></a> <a class="more" href={site.googleProfile} rel="noopener">Bewertungen auf Google lesen <Icon name="arrow" /></a></p>
-      </div>
-      <div class="about-side">
-      <Photo foto={fotos['start-team']} alt={`${site.owner} und Team in der Werkstatt`} ratio="3 / 2" />
-      <dl class="facts">
-        <div><dt>Inhaber</dt><dd>{site.owner}</dd></div>
-        <div><dt>Gegründet</dt><dd>{site.founded}</dd></div>
-        <div><dt>Team</dt><dd>{site.teamSize} Personen</dd></div>
-        <div><dt>Werkstatt</dt><dd>{site.street}, {site.zip} {site.city}</dd></div>
-        <div><dt>Geöffnet</dt><dd>{site.hoursShort}</dd></div>
-        <div><dt>Kontakt</dt><dd><a href={site.phoneLink} data-event="call">{site.phoneDisplay}</a> · WhatsApp</dd></div>
-      </dl>
       </div>
     </div>
   </section>
@@ -190,10 +217,41 @@ const cardPhotos = site.showPhotoPlaceholders || cards.some((c) => !!c.photo.src
 </Base>
 
 <style>
-  .hero-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: clamp(40px, 6vw, 80px); }
-  .hero-text { display: flex; flex-direction: column; gap: 22px; }
-  .kicker { font-size: 14px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
-  h1 { font-size: clamp(40px, 4.8vw, 60px); }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: "h1 vis" "text vis"; gap: 22px 72px; padding-block: clamp(40px, 6vw, 80px) clamp(64px, 8vw, 112px); }
+  .hero-h1 { grid-area: h1; align-self: end; }
+  .hero-vis { grid-area: vis; align-self: center; }
+  .hero-text { grid-area: text; align-self: start; display: flex; flex-direction: column; gap: 22px; }
+  h1 { display: flex; flex-direction: column; gap: 14px; }
+  .h1-top { font: 600 15px/1.3 var(--body); color: var(--accent-dark); text-transform: uppercase; letter-spacing: .06em; }
+  .h1-main { font-size: clamp(42px, 5.4vw, 70px); line-height: 1; }
+  .hero-vis { position: relative; }
+  .hero-big { display: block; position: relative; text-decoration: none; color: inherit; }
+  .hero-big::after { content: ''; position: absolute; inset: 16px -16px -16px 16px; border: 2px dashed var(--accent); border-radius: 14px; pointer-events: none; }
+  .hero-big :global(.photo) { position: relative; z-index: 1; border-radius: 14px; box-shadow: 0 24px 60px rgb(0 0 0 / .18); }
+  .hero-cap { position: absolute; z-index: 2; left: 14px; top: 14px; background: rgb(28 31 35 / .85); color: #fff; font-size: 14px; padding: 5px 12px; border-radius: 6px; }
+  .hero-proof { position: absolute; z-index: 3; left: -40px; bottom: -44px; display: flex; gap: 14px; align-items: center; background: #fff; border-radius: 12px; padding: 10px 18px 10px 10px;
+    box-shadow: 0 12px 32px rgb(0 0 0 / .16); text-decoration: none; color: var(--ink); }
+  .hero-proof :global(.ba) { width: 132px; flex: none; }
+  .hero-proof :global(figcaption) { display: none; }
+  .hero-proof-text { display: flex; flex-direction: column; gap: 2px; font-size: 15px; color: var(--text); line-height: 1.35; }
+  .hero-proof-text strong { font-family: var(--head); font-size: 20px; line-height: 1.15; color: var(--ink); }
+  .hero-proof:hover strong { color: var(--accent); }
+  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .pillar { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+  .pillar :global(.photo) { border-radius: 0; }
+  .pillar-body { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 12px; flex: 1; }
+  .pillar-kicker { font-size: 13px; font-weight: 600; color: var(--accent-dark); text-transform: uppercase; letter-spacing: .06em; }
+  .pillar h3 { font-size: clamp(28px, 2.6vw, 34px); }
+  .pillar h3 a { text-decoration: none; }
+  .pillar h3 a:hover { color: var(--accent); }
+  .pillar-text { color: var(--text); font-size: 16px; line-height: 1.55; }
+  .pillar-links { list-style: none; margin: 10px 0 0; padding: 0; }
+  .pillar-links a { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); text-decoration: none; font-weight: 600; min-height: 48px; }
+  .pillar-links a span:first-child { flex: 1; }
+  .pillar-links .pr { color: var(--accent-dark); font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .pillar-links :global(svg) { width: 18px; height: 18px; color: var(--accent); flex: none; }
+  .pillar-links a:hover span:first-child { color: var(--accent); }
+  .alle { margin-top: 14px; }
   .checks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; color: var(--text); }
   .checks li { display: flex; align-items: center; gap: 6px; }
   .checks :global(svg) { width: 18px; height: 18px; color: var(--wa); }
@@ -202,11 +260,9 @@ const cardPhotos = site.showPhotoPlaceholders || cards.some((c) => !!c.photo.src
   .trust-in a { color: #fff; }
   .trust :global(svg) { width: 20px; height: 20px; color: #F0A27A; flex: none; }
   .brands { margin-top: 28px; color: var(--text); max-width: 80ch; }
-  .about-side { display: flex; flex-direction: column; gap: 20px; }
-  .about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: start; }
-  .facts { margin: 0; background: var(--bg-soft); border-radius: 12px; padding: 8px 24px; }
-  .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .facts div:last-child { border-bottom: 0; }
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+  .facts { margin: 4px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; border-top: 1px solid var(--line); }
+  .facts div { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .facts dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
   .facts dd { margin: 0; font-weight: 600; }
   .facts a { text-decoration: none; }
@@ -220,7 +276,11 @@ const cardPhotos = site.showPhotoPlaceholders || cards.some((c) => !!c.photo.src
   .contact { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 56px; align-items: start; }
   @media (max-width: 900px) {
     .hero-in, .about, .contact, .area-sec { grid-template-columns: 1fr; gap: 32px; }
-    .hero-aside :global(.ccard-cta) { display: none; }
+    .hero-in { grid-template-areas: "h1" "vis" "text"; gap: 24px; padding-block: 28px 40px; }
+    .pillars { grid-template-columns: 1fr; }
+    .hero-big::after { inset: 10px -8px -10px 10px; }
+    .hero-proof { position: static; margin-top: 26px; box-shadow: 0 6px 18px rgb(0 0 0 / .1); }
+    .hero-proof :global(.ba) { width: 112px; }
   }
   @media (max-width: 560px) { .btns .btn { width: 100%; } .towns { grid-template-columns: 1fr 1fr; font-size: 15px; } }
 </style>

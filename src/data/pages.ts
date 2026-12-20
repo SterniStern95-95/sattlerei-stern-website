@@ -39,6 +39,8 @@ export const services: Service[] = [
     short: 'Neuer Fahrzeugteppich – für Alltagsauto, Camper und Oldtimer.' },
   { id: 'camper', label: 'Camper & Transporter', href: '/camper-sitze', group: 'fahrzeug', icon: 'van',
     short: 'Sitze, Polster und Verkleidungen für Bulli, Crafter, Sprinter & Co.' },
+  { id: 'offroad', label: 'Offroad-Sonderanfertigungen', href: '/offroad-sonderanfertigungen', group: 'fahrzeug', icon: 'van',
+    short: 'Taschen, Schalterpanels, Halterungen und Innenausbau für Land Cruiser, Hilux und Grenadier.' },
   { id: 'oldtimer', label: 'Oldtimer', href: '/oldtimer-innenausstattung', group: 'fahrzeug', icon: 'car',
     short: 'Sitze, Himmel, Teppich und Verkleidungen originalgetreu erneuert.' },
   { id: 'motorrad', label: 'Motorradsitze', href: '/leistungen#motorradsitz', group: 'mehr', icon: 'moto',
@@ -56,30 +58,42 @@ export const svc = (id: string): Service => {
 };
 
 type NavChild = { label: string; href: string; note?: string };
-export type NavItem = { label: string; href: string; children?: NavChild[]; groups?: { title: string; items: NavChild[] }[] };
-
-const sitzNotes: Record<string, string> = {
-  seitenwange: 'Durchgescheuert, eingerissen', ledersitz: 'Risse, Brüche, Abrieb', stoff: 'Brandlöcher, Abrieb', polster: 'Eingesessene Sitzflächen',
-};
+export type NavItem = { label: string; href: string; children?: NavChild[]; groups?: { title: string; items: NavChild[] }[]; allLabel?: string; allHref?: string };
 
 export const nav: NavItem[] = [
   {
-    label: 'Sitzreparatur', href: '/sitzreparatur',
-    children: services.filter((s) => s.group === 'sitz').map((s) => ({ label: s.label, href: s.href, note: sitzNotes[s.id] })),
-  },
-  { label: 'Dachhimmel', href: '/dachhimmel-reparieren' },
-  {
-    label: 'Leistungen', href: '/leistungen',
+    label: 'Reparatur', href: '/sitzreparatur', allLabel: 'Alle Leistungen im Überblick', allHref: '/leistungen',
     groups: [
-      { title: 'Auto', items: services.filter((s) => s.group === 'auto' && s.id !== 'dachhimmel') },
-      { title: 'Fahrzeugtypen', items: services.filter((s) => s.group === 'fahrzeug') },
+      { title: 'Sitz', items: [{ label: 'Sitzreparatur im Überblick', href: '/sitzreparatur' }, ...services.filter((s) => s.group === 'sitz')] },
+      { title: 'Dach, Teppich & Komfort', items: [svc('dachhimmel'), svc('teppich'), svc('sitzheizung')] },
+    ],
+  },
+  {
+    label: 'Veredelung', href: '/innenraum-veredeln', allLabel: 'Referenzen ansehen', allHref: '/referenzen',
+    children: [
+      { label: 'Innenraum veredeln', href: '/innenraum-veredeln', note: 'Leder und Original-Alcantara' },
+      { label: 'Lenkrad neu beziehen', href: '/lenkrad-neu-beziehen', note: 'Von Hand genäht' },
+      { label: 'Autositze neu beziehen', href: '/autositze-neu-beziehen', note: 'Leder, Alcantara, Stoff' },
+      { label: 'Oldtimer', href: '/oldtimer-innenausstattung', note: 'Sitze, Himmel, Verkleidungen' },
+    ],
+  },
+  {
+    label: 'Camper & Offroad', href: '/camper-sitze', allLabel: 'Alle Leistungen im Überblick', allHref: '/leistungen',
+    groups: [
+      { title: 'Reisen & Gelände', items: [svc('camper'), svc('offroad')] },
       { title: 'Außerdem', items: services.filter((s) => s.group === 'mehr') },
     ],
   },
-  { label: 'Für Autohäuser', href: '/fuer-autohaeuser' },
-  { label: 'Ratgeber', href: '/ratgeber' },
+  { label: 'Referenzen', href: '/referenzen' },
+  { label: 'Preise', href: '/preise' },
   { label: 'Über uns', href: '/ueber-uns' },
   { label: 'Kontakt', href: '/kontakt' },
+];
+
+/** Zweite Ebene: oben in der dunklen Leiste (Desktop) und am Ende des Handy-Menüs */
+export const navSecondary: { label: string; href: string }[] = [
+  { label: 'Für Autohäuser', href: '/fuer-autohaeuser' },
+  { label: 'Ratgeber', href: '/ratgeber' },
 ];
 
 /** Seiten, die nicht in die Sitemap gehören (zusätzlich noindex) */
