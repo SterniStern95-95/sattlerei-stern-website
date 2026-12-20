@@ -31,9 +31,9 @@ export const site = {
   googleMapsUrl: null as string | null,
   /** TODO: Link „Rezension schreiben" aus dem Google-Unternehmensprofil eintragen */
   googleReviewUrl: null as string | null,
-  /** TODO: Echte Werte aus dem Google-Profil eintragen, dann erscheinen Sterne auf der Seite */
-  googleRating: null as number | null,
-  googleReviewCount: null as number | null,
+  /** Werte aus dem Google-Profil (Startseite, Leiste unter dem Einstieg). Bei neuen Bewertungen hier nachziehen. Nicht ins Schema übernehmen (kein aggregateRating). */
+  googleRating: 4.5 as number | null, // vom Inhaber am 20.12.2026 genannt
+  googleReviewCount: 18 as number | null, // vom Inhaber am 20.12.2026 genannt
   /** TODO: Koordinaten aus Google Maps (Rechtsklick auf den Standort) */
   geo: null as { lat: number; lng: number } | null,
   hoursShort: 'Mo–Fr 8–17 Uhr · Sa nach Absprache', // vom Inhaber am 19.12.2026 bestätigt

@@ -130,7 +130,7 @@ const faqs: Faq[] = [
         <h2 id="h-bauteile">Diese Teile beziehen wir neu</h2>
         <p class="lead">Vom einzelnen Schaltsack bis zum kompletten Cockpit – Sie entscheiden, wie weit Sie gehen möchten.</p>
       </div>
-      <div class="grid-cards">
+      <div class="grid-cards swipe-m" role="group" aria-label="Beispiele zum Blättern" tabindex="0">
         {bauteile.map((b) => (
           <InfoCard icon={b.icon} title={b.title} text={b.text} photo={cardPhotos ? b.photo : undefined} href={b.href} foot={b.foot} />
         ))}
@@ -156,7 +156,7 @@ const faqs: Faq[] = [
         <h3>Weitere Arbeiten</h3>
         <p>Es muss nicht immer der ganze Innenraum sein. Oft sind es die Teile, die man bei jeder Fahrt anfasst – Lenkrad, Schaltsack und Armlehne –, die den Unterschied machen.</p>
       </div>
-      <div class="grid-cards">
+      <div class="grid-cards swipe-m" role="group" aria-label="Beispiele zum Blättern" tabindex="0">
         {referenzen.map((r) => <InfoCard icon="car" title={r.title} text={r.text} photo={r.photo} href={r.href} foot={r.foot} />)}
       </div>
     </div>

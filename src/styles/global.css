@@ -76,6 +76,14 @@ strong { font-weight: 600; }
 
 /* Sektionskopf, Karten, Raster */
 .sec-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; max-width: 72ch; }
+/* Markenelement „Ziernaht“: kurze Doppelnaht über Abschnittstiteln, sparsam eingesetzt */
+.sec-head::before, .stitch::before { content: ''; display: block; width: 64px; height: 8px; margin-bottom: 6px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 9px, transparent 9px 14px) top / 100% 2px no-repeat,
+              repeating-linear-gradient(90deg, var(--accent) 0 9px, transparent 9px 14px) bottom / 100% 2px no-repeat; }
+h2.sec-head::before { margin-bottom: 14px; }
+.dark .sec-head::before, .dark .stitch::before { background: repeating-linear-gradient(90deg, #F0A27A 0 9px, transparent 9px 14px) top / 100% 2px no-repeat,
+              repeating-linear-gradient(90deg, #F0A27A 0 9px, transparent 9px 14px) bottom / 100% 2px no-repeat; }
+.dark .sec-head h2, .dark h2 { color: #fff; }
 .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
 .card { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 24px; background: #fff; text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
 a.card:hover { border-color: var(--line-strong); box-shadow: 0 8px 24px rgb(0 0 0 / .07); }
@@ -87,6 +95,12 @@ a.card:hover h3 { color: var(--accent); }
 .card .photo.card-photo { margin: 0 -24px 8px; border-radius: 0; }
 .card-foot svg { width: 18px; height: 18px; }
 .card-foot { font-weight: 600; color: var(--accent); font-size: 15px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+/* Auf dem Handy nebeneinander zum Wischen (für lange Referenz-Raster) */
+@media (max-width: 700px) {
+  .grid-cards.swipe-m { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; margin-inline: -24px; padding-inline: 24px; padding-bottom: 8px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .grid-cards.swipe-m::-webkit-scrollbar { display: none; }
+  .grid-cards.swipe-m > * { flex: 0 0 84%; scroll-snap-align: start; }
+}
 .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .checklist li { display: flex; gap: 10px; align-items: flex-start; }
 .checklist svg { width: 20px; height: 20px; color: var(--wa); flex: none; margin-top: 3px; }

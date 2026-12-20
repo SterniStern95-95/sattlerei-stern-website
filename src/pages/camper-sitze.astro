@@ -139,18 +139,24 @@ const faqs: Faq[] = [
 
   <Galerie id="galerie" soft title="Camper und Wohnmobile aus unserer Werkstatt" items={galerien.camper}
     lead="Fahrerhaussitze, Sitzgruppe und Wandpolster in Möbelstoff – oder das ganze Fahrerhaus in Leder und Alcantara." />
-  <Galerie id="ausbau" title="Innenausbau für den Toyota Land Cruiser GRJ 78" items={galerien.innenausbau}>
-    <Fragment slot="lead">Entwickelt und gebaut über unsere Firma <a href={site.sppOverlandUrl}>SPP Overland</a>: Küchenzeile mit Kochfeld und Spüle, Schränke, Schubladen und Sitzbank. Die Möbel entstehen zuerst in der Werkstatt und kommen dann ins Fahrzeug.</Fragment>
-  </Galerie>
-  <Galerie id="sonder" soft title="Sonderanfertigungen für Geländewagen" items={galerien.sonderanfertigung}>
-    <Fragment slot="lead">Taschen nach Maß aus Stoff oder Alcantara für Toyota Land Cruiser und Ineos Grenadier, befestigt mit Magneten statt mit Schrauben, und ein Schalterpanel für den Land Cruiser GRJ 78. Die Halterungen für Tablet, Handy und Funkgerät fertigen wir über unsere Firma <a href={site.sppOverlandUrl}>SPP Overland</a> – für den Grenadier per 3D-Scan und CAD-Konstruktion.</Fragment>
-  </Galerie>
-  <Blocks kind="faq" title="Häufige Fragen zu Camper und Transporter" items={faqs} />
-  <Blocks kind="related" title="Weitere Arbeiten im Innenraum" ids={['dachhimmel', 'teppich', 'neubezug', 'verkleidung']} soft />
+  <section class="section" aria-labelledby="h-offroad">
+    <div class="wrap offroad-teaser">
+      <Photo foto={galerien.innenausbau[0].foto} alt="Toyota Land Cruiser GRJ 78 mit Aufstelldach unterwegs" ratio="4 / 3" sizes="(max-width: 900px) 100vw, 520px" />
+      <div class="stack">
+        <h2 id="h-offroad">Geländewagen und Overlander</h2>
+        <p class="lead">Taschen nach Maß, Schalterpanels, Halterungen und der komplette Innenausbau für Toyota Land Cruiser, Hilux und Ineos Grenadier haben eine eigene Seite.</p>
+        <p><a class="more" href="/offroad-sonderanfertigungen">Zu den Offroad-Sonderanfertigungen <Icon name="arrow" /></a></p>
+      </div>
+    </div>
+  </section>
+  <Blocks kind="faq" title="Häufige Fragen zu Camper und Transporter" items={faqs} soft />
+  <Blocks kind="related" title="Weitere Arbeiten im Innenraum" ids={['dachhimmel', 'teppich', 'neubezug', 'verkleidung']} />
   <Blocks kind="cta" title="Polster im Camper durch?" text={`Fotos schicken, Festpreis bekommen. Werkstatt in ${site.city} an der A7 – ${site.hoursShort}.`} {waText} />
 </Base>
 
 <style>
+  .offroad-teaser { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
+  @media (max-width: 900px) { .offroad-teaser { grid-template-columns: 1fr; gap: 24px; } }
   .two-col { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: start; }
   .two-col > :global(.fcheck) { position: sticky; top: 100px; }
   @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .two-col > :global(.fcheck) { position: static; } }

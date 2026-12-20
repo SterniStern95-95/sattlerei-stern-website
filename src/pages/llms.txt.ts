@@ -35,6 +35,8 @@ ${services.map((s) => `- [${s.label}](${abs(s.href)}): ${s.short}`).join('\n')}
 - [Startseite](${abs('/')})
 - [Sitzreparatur](${abs('/sitzreparatur')})
 - [Alle Leistungen](${abs('/leistungen')})
+- [Preise und Dauer](${abs('/preise')})
+- [Referenzen und Vorher-Nachher-Fotos](${abs('/referenzen')})
 - [Für Autohäuser und Werkstätten](${abs('/fuer-autohaeuser')})
 - [Über uns](${abs('/ueber-uns')})
 - [Kontakt und Anfahrt](${abs('/kontakt')})

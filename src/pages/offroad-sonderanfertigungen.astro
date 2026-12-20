@@ -1,0 +1,86 @@
+---
+// Sonderanfertigungen für Geländewagen. Alle Angaben vom Inhaber am 20.12.2026 (siehe README.md); nichts ergänzen, was dort nicht steht.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Facts from '../components/Facts.astro';
+import Galerie from '../components/Galerie.astro';
+import InfoCard from '../components/InfoCard.astro';
+import { galerien } from '../data/fotos';
+import { site } from '../data/site';
+import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
+
+const path = '/offroad-sonderanfertigungen';
+const url = abs(path);
+const title = 'Sonderanfertigungen für Geländewagen | Sattlerei Stern';
+const description = 'Taschen nach Maß, Schalterpanels, Halterungen und Innenausbau für Toyota Land Cruiser, Hilux und Ineos Grenadier. Werkstatt in Kaltenkirchen bei Hamburg.';
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Leistungen', path: '/leistungen' }, { name: 'Offroad-Sonderanfertigungen', path }];
+const waText = 'Hallo Sattlerei Stern, es geht um eine Sonderanfertigung für meinen Geländewagen. Fahrzeug: ';
+const s = galerien.sonderanfertigung;
+const a = galerien.innenausbau;
+
+const facts = [
+  { k: 'Fahrzeuge', v: 'Toyota Land Cruiser GRJ 78, Toyota Hilux, Ineos Grenadier – weitere auf Anfrage' },
+  { k: 'Taschen', v: 'Nach Maß aus Stoff oder Alcantara, mit Magneten befestigt' },
+  { k: 'Schalterpanel', v: 'Für Seilwinde, Kompressor und Beleuchtung' },
+  { k: 'Halterungen', v: 'Für Tablet, Handy und Funkgerät – über SPP Overland' },
+  { k: 'Innenausbau', v: 'Entwicklung und Bau über SPP Overland' },
+  { k: 'Preis', v: 'Angebot nach Ihren Angaben und Fotos' },
+];
+const karten = [
+  { title: 'Taschen nach Maß', photo: s[2].foto, text: 'Für Hecktür, Säule oder den Platz unter dem Dach: Taschen aus Stoff oder Alcantara, mit Klappen, Reißverschluss- und Netzfächern. Befestigt werden sie mit Magneten statt mit Schrauben.' },
+  { title: 'Schalterpanel', photo: s[4].foto, text: 'Ein Panel mit acht Tastern für den Toyota Land Cruiser GRJ 78 – für Seilwinde, Kompressor, Beleuchtung und mehr. Es sitzt passend in der Verkleidung unter den Lüftungsdüsen.' },
+  { title: 'Halterungen für Tablet, Handy und Funk', photo: s[6].foto, text: 'Für den Ineos Grenadier und den Toyota Hilux. Die Halterungen entstehen über unsere Firma SPP Overland, für den Grenadier per 3D-Scan und CAD-Konstruktion.' },
+  { title: 'Innenausbau', photo: a[1].foto, text: 'Küchenzeile mit Kochfeld und Spüle, Schränke, Schubladen und Sitzbank für den Toyota Land Cruiser GRJ 78 – entwickelt und gebaut über SPP Overland.' },
+];
+const steps = [
+  { t: 'Idee und Fotos schicken', d: 'Beschreiben Sie, was Sie brauchen, und schicken Sie Fotos vom Fahrzeug und von der Stelle – per WhatsApp oder über das Formular.' },
+  { t: 'Vorschlag und Preis', d: 'Wir melden uns mit einem Vorschlag zu Ausführung und Material und nennen Ihnen den Preis, bevor wir anfangen.' },
+  { t: 'Anfertigung und Einbau', d: 'Wir fertigen das Teil für Ihr Fahrzeug an. Den Termin für Einbau oder Abholung stimmen wir mit Ihnen ab.' },
+];
+const faqs: Faq[] = [
+  { q: 'Für welche Geländewagen fertigen Sie an?',
+    a: 'Bisher unter anderem für den Toyota Land Cruiser GRJ 78, den Toyota Hilux und den Ineos Grenadier. Für andere Fahrzeuge fragen Sie uns einfach mit ein paar Fotos an.' },
+  { q: 'Wie werden die Taschen befestigt?',
+    a: 'Mit Magneten statt mit Schrauben. Die Taschen fertigen wir nach Maß für die jeweilige Stelle, zum Beispiel für die Hecktür, eine Säule oder den Platz unter dem Dach.' },
+  { q: 'Aus welchem Material sind die Taschen?',
+    a: 'Aus Stoff oder Alcantara. Welche Ausführung zu Ihrem Fahrzeug und zur Nutzung passt, besprechen wir mit Ihnen.' },
+  { q: 'Was hat SPP Overland damit zu tun?',
+    a: 'SPP Overland ist eine weitere Firma des Inhabers. Darüber entstehen die Halterungen für Tablet, Handy und Funkgerät und der Innenausbau – bei den Halterungen für den Ineos Grenadier per 3D-Scan und CAD-Konstruktion.' },
+];
+---
+<Base {title} {description} {crumbs} {waText}
+  schema={[serviceSchema(url, 'Sonderanfertigungen für Geländewagen', description, 'Fahrzeuginnenausstattung'), faqSchema(faqs, url)]}>
+  <PageHero h1="Sonderanfertigungen für Geländewagen und Overlander" {crumbs} {waText}
+    photo={{ single: a[0].foto, alt: 'Toyota Land Cruiser GRJ 78 mit Aufstelldach unterwegs' }}
+    chips={['Toyota Land Cruiser', 'Toyota Hilux', 'Ineos Grenadier']}>
+    <p>Wer mit dem Geländewagen reist, braucht Stauraum, Schalter und Halterungen, die genau zum Fahrzeug passen.</p>
+    <p>Taschen nach Maß und Schalterpanels fertigen wir in unserer Werkstatt in {site.city}. Halterungen und den kompletten Innenausbau entwickeln wir über unsere Firma <a href={site.sppOverlandUrl}>SPP Overland</a>.</p>
+  </PageHero>
+
+  <Facts title="Offroad-Sonderanfertigungen auf einen Blick" items={facts} />
+
+  <section class="section soft" aria-labelledby="h-was">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-was">Was wir für Geländewagen anfertigen</h2>
+        <p class="lead">Vier Beispiele aus Fahrzeugen, die bei uns waren.</p>
+      </div>
+      <div class="grid-cards">
+        {karten.map((k) => <InfoCard icon="needle" title={k.title} text={k.text} photo={k.photo} />)}
+      </div>
+    </div>
+  </section>
+
+  <Galerie id="ausbau" title="Innenausbau für den Toyota Land Cruiser GRJ 78" items={a}>
+    <Fragment slot="lead">Entwickelt und gebaut über unsere Firma <a href={site.sppOverlandUrl}>SPP Overland</a>: Küchenzeile mit Kochfeld und Spüle, Schränke, Schubladen und Sitzbank. Die Möbel entstehen zuerst in der Werkstatt und kommen dann ins Fahrzeug.</Fragment>
+  </Galerie>
+  <Galerie id="sonder" soft title="Taschen, Schalterpanel und Halterungen" items={s}>
+    <Fragment slot="lead">Taschen nach Maß aus Stoff oder Alcantara für Toyota Land Cruiser und Ineos Grenadier, befestigt mit Magneten statt mit Schrauben, und ein Schalterpanel für den Land Cruiser GRJ 78. Die Halterungen für Tablet, Handy und Funkgerät fertigen wir über unsere Firma <a href={site.sppOverlandUrl}>SPP Overland</a> – für den Grenadier per 3D-Scan und CAD-Konstruktion.</Fragment>
+  </Galerie>
+
+  <Blocks kind="steps" title="So entsteht Ihre Sonderanfertigung" items={steps} />
+  <Blocks kind="faq" title="Häufige Fragen zu Offroad-Sonderanfertigungen" items={faqs} soft />
+  <Blocks kind="related" title="Passt dazu" ids={['camper', 'verkleidung', 'neubezug']} />
+  <Blocks kind="cta" title="Eine Idee für Ihren Geländewagen?" text={`Fotos und kurze Beschreibung schicken, Vorschlag und Preis bekommen. Werkstatt in ${site.city} an der A7 – ${site.hoursShort}.`} {waText} />
+</Base>

@@ -1,0 +1,106 @@
+---
+// Referenzen: alle Projektfotos an einem Ort, nach Arbeit gegliedert. Nur echte Arbeiten, keine Symbolbilder.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Galerie from '../components/Galerie.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Icon from '../components/Icon.astro';
+import { fotos, galerien, type GalerieBild } from '../data/fotos';
+import { referenzen } from '../data/referenzen';
+import { site } from '../data/site';
+
+const path = '/referenzen';
+const title = 'Referenzen & Vorher-Nachher | Sattlerei Stern';
+const description = 'Arbeiten aus unserer Autosattlerei bei Hamburg: Sitzreparaturen im Vorher-Nachher-Vergleich, Innenräume in Alcantara, Lenkräder, Dachhimmel und Camper.';
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Referenzen', path }];
+const waText = 'Hallo Sattlerei Stern, ich habe Ihre Referenzen gesehen und möchte etwas Ähnliches anfragen. Fahrzeug: ';
+
+const paare = referenzen.filter((r) => !r.symbolbild);
+const v = (key: keyof typeof fotos, fahrzeug: string, titel: string): GalerieBild => ({ foto: fotos[key], fahrzeug, titel });
+const veredelung: GalerieBild[] = [
+  v('veredelung-hero', 'VW Golf 7 GTI', 'Innenraum in schwarzem Alcantara mit roten Akzenten'),
+  v('veredelung-ref-cls', 'Mercedes CLS 500', 'Innenraum in rotem Leder und rotem Alcantara'),
+  v('veredelung-ref-s3', 'Audi S3 8P', 'Mittelkonsole, Schaltsack und Handbremse in Alcantara, gelbe Ziernaht'),
+  v('veredelung-ref-i30n', 'Hyundai i30 N', 'Lenkrad in Alcantara und gelochtem Leder, hellblaue Markierung'),
+  v('veredelung-ref-arteon', 'VW Arteon', 'Schaltsack in schwarzem Alcantara mit blauer Ziernaht'),
+  v('veredelung-ref-focus', 'Ford Focus ST', 'Mittelkonsole und Armlehne in Alcantara, helle Doppelnaht'),
+  v('veredelung-ref-mustang', 'Ford Mustang GT', 'Mittelkonsole in schwarzem Alcantara, rote Doppelnaht'),
+  v('veredelung-ref-abarth', 'Abarth 595 Competizione', 'Armaturenbrett in grauem Alcantara'),
+  v('veredelung-ref-rs6', 'Audi RS6', 'Schaltsack und Mittelarmlehne in grauem Alcantara'),
+];
+const sprung = [
+  { id: 'vorher-nachher', label: 'Vorher / Nachher' }, { id: 'veredelung', label: 'Veredelung' }, { id: 'lenkrad', label: 'Lenkräder' },
+  { id: 'dachhimmel', label: 'Dachhimmel' }, { id: 'sitze', label: 'Sitze' }, { id: 'camper', label: 'Camper' },
+  { id: 'oldtimer', label: 'Oldtimer' }, { id: 'offroad', label: 'Offroad' },
+];
+---
+<Base {title} {description} {crumbs} {waText} pageType="CollectionPage">
+  <PageHero h1="Referenzen: Arbeiten aus unserer Werkstatt" {crumbs} {waText}
+    photo={{ single: fotos['veredelung-hero'], alt: 'Innenraum eines VW Golf 7 GTI in schwarzem Alcantara' }}>
+    <p>Hier sehen Sie, was unsere Werkstatt in {site.city} verlässt: reparierte Sitze im Vorher-Nachher-Vergleich, neu bezogene Lenkräder und Dachhimmel, komplette Innenräume in Leder und Alcantara.</p>
+    <p>Jedes Foto auf dieser Seite zeigt eine eigene Arbeit. Ist etwas Ähnliches wie Ihr Vorhaben dabei, schicken Sie uns einfach ein Foto von Ihrem Fahrzeug.</p>
+  </PageHero>
+
+  <nav class="sprung" aria-label="Referenzen nach Arbeit">
+    <ul class="wrap">
+      {sprung.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}
+    </ul>
+  </nav>
+
+  <section class="section" aria-labelledby="vorher-nachher-h" id="vorher-nachher">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="vorher-nachher-h">Reparaturen im Vorher-Nachher-Vergleich</h2>
+        <p class="lead">Links der Schaden, rechts derselbe Sitz oder Dachhimmel nach der Reparatur.</p>
+      </div>
+      <div class="paare" role="group" aria-label={`Vorher-Nachher – ${paare.length} Reparaturen`} tabindex="0">
+        {paare.map((r) => (
+          <figure class="paar">
+            <BeforeAfter vorher={{ src: r.vorher, hint: '' }} nachher={{ src: r.nachher, hint: '' }} alt={[r.fahrzeug, r.titel].filter(Boolean).join(': ')} />
+            <figcaption>{r.fahrzeug && <><strong>{r.fahrzeug}</strong> – </>}{r.titel}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="mehr"><a class="more" href="/sitzreparatur">Mehr zur Sitzreparatur <Icon name="arrow" /></a> <a class="more" href="/dachhimmel-reparieren">Mehr zum Dachhimmel <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <Galerie id="veredelung" dark title="Innenraum veredeln mit Leder und Alcantara" items={veredelung}
+    lead="Vom einzelnen Schaltsack bis zum kompletten Innenraum – mit Ziernaht in der Farbe, die zum Fahrzeug passt."
+    more={{ href: '/innenraum-veredeln', label: 'Mehr zur Veredelung' }} />
+  <Galerie id="lenkrad" title="Lenkräder neu bezogen" items={galerien.lenkrad}
+    lead="In Leder, gelochtem Leder oder Alcantara, von Hand genäht." more={{ href: '/lenkrad-neu-beziehen', label: 'Mehr zum Lenkrad' }} />
+  <Galerie id="dachhimmel" soft title="Dachhimmel neu bezogen" items={galerien.dachhimmel}
+    lead="Neuer Himmel in Alcantara – auch mit Säulen und Sonnenblenden." more={{ href: '/dachhimmel-reparieren', label: 'Mehr zum Dachhimmel' }} />
+  <Galerie id="sitze" title="Autositze neu bezogen" items={galerien.autositze}
+    lead="Komplette Sitzbezüge in Leder, Kunstleder und Alcantara." more={{ href: '/autositze-neu-beziehen', label: 'Mehr zum Neubezug' }} />
+  <Galerie id="camper" soft title="Camper und Wohnmobile" items={galerien.camper}
+    lead="Fahrerhaussitze, Sitzgruppen und Polster für unterwegs." more={{ href: '/camper-sitze', label: 'Mehr zu Camper und Transporter' }} />
+  <Galerie id="oldtimer" title="Oldtimer" items={galerien.oldtimer}
+    lead="Armaturenbrett, Sitze und Lenkräder für klassische Fahrzeuge." more={{ href: '/oldtimer-innenausstattung', label: 'Mehr zu Oldtimern' }} />
+  <Galerie id="offroad" soft title="Geländewagen und Overlander" items={[...galerien.innenausbau.slice(0, 3), ...galerien.sonderanfertigung.slice(0, 6)]}
+    lead="Innenausbau, Taschen nach Maß, Schalterpanel und Halterungen für Land Cruiser und Grenadier."
+    more={{ href: '/offroad-sonderanfertigungen', label: 'Mehr zu Offroad-Sonderanfertigungen' }} />
+
+  <Blocks kind="cta" title="Etwas Ähnliches für Ihr Fahrzeug?" text={`Fotos schicken, Festpreis bekommen. Werkstatt in ${site.city} an der A7 – ${site.hoursShort}.`} {waText} />
+</Base>
+
+<style>
+  .sprung { position: sticky; top: 71px; z-index: 40; background: #fff; border-bottom: 1px solid var(--line); }
+  .sprung ul { list-style: none; margin: 0 auto; display: flex; gap: 8px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+  .sprung ul::-webkit-scrollbar { display: none; }
+  .sprung li { flex: none; }
+  .sprung a { display: block; white-space: nowrap; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; color: var(--ink); }
+  .sprung a:hover { border-color: var(--ink); background: var(--bg-soft); }
+  .paare { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 28px; }
+  .paar { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .mehr { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  :global(section[id]) { scroll-margin-top: 130px; }
+  @media (max-width: 1180px) { .sprung { top: 57px; } }
+  @media (max-width: 700px) {
+    .paare { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; margin-inline: -24px; padding-inline: 24px; padding-bottom: 6px; scrollbar-width: none; }
+    .paare::-webkit-scrollbar { display: none; }
+    .paar { flex: 0 0 86%; scroll-snap-align: start; }
+  }
+</style>

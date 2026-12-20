@@ -1,6 +1,6 @@
 ---
 import { site, waLink } from '../data/site';
-import { nav } from '../data/pages';
+import { nav, navSecondary } from '../data/pages';
 import Icon from './Icon.astro';
 interface Props { current: string }
 const { current } = Astro.props;
@@ -10,6 +10,7 @@ const isActive = (href: string) => base(href) === current;
 <aside class="topbar" aria-label="Öffnungszeiten und Kontakt">
   <div class="wrap topbar-in">
     <span>{site.hoursShort}</span>
+    <span class="topbar-links">{navSecondary.map((l) => <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}</span>
     <span class="topbar-addr">{site.street} · {site.zip} {site.city} · <a href={site.phoneLink} data-event="call">{site.phoneDisplay}</a></span>
   </div>
 </aside>
@@ -42,7 +43,7 @@ const isActive = (href: string) => base(href) === current;
                   {item.children.map((c) => (
                     <li><a href={c.href} aria-current={isActive(c.href) && !c.href.includes('#') ? 'page' : undefined}><strong>{c.label}</strong>{c.note && <span>{c.note}</span>}</a></li>
                   ))}
-                  <li class="sub-all"><a href={item.href}>Alle Sitzreparaturen</a></li>
+                  <li class="sub-all"><a href={item.allHref ?? item.href}>{item.allLabel ?? `Alles zu ${item.label}`}</a></li>
                 </ul>
               )}
               {item.groups && (
@@ -53,13 +54,14 @@ const isActive = (href: string) => base(href) === current;
                       <ul>{g.items.map((c) => <li><a href={c.href} aria-current={isActive(c.href) && !c.href.includes('#') ? 'page' : undefined}>{c.label}</a></li>)}</ul>
                     </div>
                   ))}
-                  <p class="sub-all sub-all-mega"><a href={item.href}>Alle Leistungen im Überblick</a></p>
+                  <p class="sub-all sub-all-mega"><a href={item.allHref ?? item.href}>{item.allLabel ?? 'Alle Leistungen im Überblick'}</a></p>
                 </div>
               )}
             </li>
           );
         })}
       </ul>
+      <ul class="nav-second">{navSecondary.map((l) => <li><a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a></li>)}</ul>
       <p class="nav-info">{site.hoursShort}<br />{site.street}, {site.city}<br /><a href={site.phoneLink} data-event="call">{site.phoneDisplay}</a></p>
     </nav>
 
@@ -74,6 +76,10 @@ const isActive = (href: string) => base(href) === current;
   .topbar { background: var(--ink); color: #E9E7E3; font-size: 13px; }
   .topbar-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 8px; }
   .topbar a { color: #fff; font-weight: 600; text-decoration: none; }
+  .topbar-links { display: flex; gap: 18px; margin-right: auto; margin-left: 28px; }
+  .topbar-links a { font-weight: 400; color: #E9E7E3; }
+  .topbar-links a:hover, .topbar-links a[aria-current] { color: #fff; text-decoration: underline; }
+  .nav-second { display: none; }
   .header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
   .header-in { display: flex; align-items: center; gap: 24px; padding-block: 14px; }
   .logo { display: flex; flex-direction: column; line-height: 1.1; text-decoration: none; flex: none; }
@@ -94,7 +100,7 @@ const isActive = (href: string) => base(href) === current;
   .sub a span { display: block; font-size: 13px; color: var(--muted); }
   .sub-all { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; list-style: none; }
   .sub-all a { color: var(--accent); font-weight: 600; }
-  .sub-mega { grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 8px 16px; padding: 20px; min-width: 660px; left: -200px; }
+  .sub-mega { grid-template-columns: repeat(2, minmax(200px, 1fr)); gap: 8px 16px; padding: 20px; min-width: 500px; left: -12px; }
   .sub-mega ul { list-style: none; margin: 0; padding: 0; }
   .sub-all-mega { grid-column: 1 / -1; }
   .sub-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 0 12px 6px; }
@@ -128,6 +134,9 @@ const isActive = (href: string) => base(href) === current;
     .sub a { padding: 11px 0; font-size: 16px; }
     .sub a span { display: none; }
     .sub-title { padding: 8px 0 2px; }
+    .nav-second { display: block; list-style: none; margin: 8px 0 0; padding: 4px 24px 0; border-top: 1px solid var(--line); }
+    .nav-second a { display: block; padding: 12px 0; font-weight: 600; text-decoration: none; color: var(--ink); }
+    .topbar-links { display: none; }
     .nav-info { display: block; padding: 16px 24px 20px; font-size: 14px; color: var(--muted); line-height: 1.7; }
     .nav-info a { color: var(--ink); font-weight: 600; text-decoration: none; }
   }
