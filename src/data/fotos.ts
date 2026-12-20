@@ -24,7 +24,7 @@ import i30nArmlehne from '../assets/fotos/hyundai-i30n-armlehne-alcantara.jpg';
 import s3SchaltHand from '../assets/fotos/audi-s3-schaltsack-handbremse.jpg';
 import s3Innenraum from '../assets/fotos/audi-s3-innenraum-alcantara.jpg';
 import i30nLenkrad from '../assets/fotos/hyundai-i30n-lenkrad-alcantara.jpg';
-import arteonKonsole from '../assets/fotos/vw-arteon-armlehne-schaltsack.jpg';
+import arteonSchaltsack from '../assets/fotos/vw-arteon-schaltsack-alcantara.jpg';
 import clsDachhimmel from '../assets/fotos/mercedes-cls-dachhimmel-alcantara.jpg';
 import clsCockpit from '../assets/fotos/mercedes-cls-cockpit-alcantara.jpg';
 import sprinterTuer from '../assets/fotos/mercedes-sprinter-tuerverkleidung-leder.jpg';
@@ -212,8 +212,8 @@ export const fotos = {
     'Mittelkonsole, Schaltknauf und Schaltsack eines Audi S3 8P in schwarzem Alcantara mit gelber Ziernaht'),
   'veredelung-ref-i30n': p('Referenz Hyundai i30 N', i30nLenkrad,
     'Lenkrad eines Hyundai i30 N in schwarzem Alcantara und gelochtem Leder mit hellblauer Markierung oben'),
-  'veredelung-ref-arteon': p('Referenz VW Arteon', arteonKonsole,
-    'Armlehne und Schaltsack eines VW Arteon in schwarzem Alcantara mit blauer Ziernaht'),
+  'veredelung-ref-arteon': p('Referenz VW Arteon', arteonSchaltsack,
+    'Schaltsack eines VW Arteon in schwarzem Alcantara mit vier blauen Ziernähten'),
   'veredelung-ref-cls': p('Referenz Mercedes CLS 500', clsCockpit,
     'Cockpit eines Mercedes CLS 500: Lenkrad und Mittelkonsole in rotem Alcantara und Leder, Armaturenbrett mit grauem Alcantara, Sitze und Türen in rotem Leder mit Rautensteppung'),
   'veredelung-ref-focus': p('Referenz Ford Focus ST', focusKonsole,
