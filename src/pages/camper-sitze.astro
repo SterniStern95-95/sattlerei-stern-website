@@ -139,10 +139,12 @@ const faqs: Faq[] = [
 
   <Galerie id="galerie" soft title="Camper und Wohnmobile aus unserer Werkstatt" items={galerien.camper}
     lead="Fahrerhaussitze, Sitzgruppe und Wandpolster in Möbelstoff – oder das ganze Fahrerhaus in Leder und Alcantara." />
-  <Galerie id="ausbau" title="Innenausbau für den Toyota Land Cruiser GRJ 78" items={galerien.innenausbau}
-    lead="Von uns entwickelt und gebaut: Küchenzeile mit Kochfeld und Spüle, Schränke, Schubladen und Sitzbank. Die Möbel entstehen zuerst in der Werkstatt und kommen dann ins Fahrzeug." />
-  <Galerie id="sonder" soft title="Sonderanfertigungen für Geländewagen" items={galerien.sonderanfertigung}
-    lead="Taschen nach Maß für Toyota Land Cruiser und Ineos Grenadier, befestigt mit Magneten statt mit Schrauben, und ein Schalterpanel für den Land Cruiser GRJ 78. Die Halterungen für Tablet, Handy und Funkgerät fertigen wir über unsere Firma SPP Overland – für den Grenadier per 3D-Scan und CAD-Konstruktion." />
+  <Galerie id="ausbau" title="Innenausbau für den Toyota Land Cruiser GRJ 78" items={galerien.innenausbau}>
+    <Fragment slot="lead">Entwickelt und gebaut über unsere Firma <a href={site.sppOverlandUrl}>SPP Overland</a>: Küchenzeile mit Kochfeld und Spüle, Schränke, Schubladen und Sitzbank. Die Möbel entstehen zuerst in der Werkstatt und kommen dann ins Fahrzeug.</Fragment>
+  </Galerie>
+  <Galerie id="sonder" soft title="Sonderanfertigungen für Geländewagen" items={galerien.sonderanfertigung}>
+    <Fragment slot="lead">Taschen nach Maß aus Stoff oder Alcantara für Toyota Land Cruiser und Ineos Grenadier, befestigt mit Magneten statt mit Schrauben, und ein Schalterpanel für den Land Cruiser GRJ 78. Die Halterungen für Tablet, Handy und Funkgerät fertigen wir über unsere Firma <a href={site.sppOverlandUrl}>SPP Overland</a> – für den Grenadier per 3D-Scan und CAD-Konstruktion.</Fragment>
+  </Galerie>
   <Blocks kind="faq" title="Häufige Fragen zu Camper und Transporter" items={faqs} />
   <Blocks kind="related" title="Weitere Arbeiten im Innenraum" ids={['dachhimmel', 'teppich', 'neubezug', 'verkleidung']} soft />
   <Blocks kind="cta" title="Polster im Camper durch?" text={`Fotos schicken, Festpreis bekommen. Werkstatt in ${site.city} an der A7 – ${site.hoursShort}.`} {waText} />

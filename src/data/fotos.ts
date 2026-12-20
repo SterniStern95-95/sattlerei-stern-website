@@ -343,10 +343,10 @@ export const galerien = {
       'Klassisches Mercedes-Coupé mit Vordersitzen, Rückbank und Türverkleidungen in rotem Leder mit Längspfeifen'),
     g('Porsche 924', 'zwei Lenkräder in Glattleder, schwarze und rote Kreuznaht', galPorschePaar,
       'Zwei Lenkräder eines Porsche 924, neu bezogen in schwarzem Glattleder, eines mit schwarzer, eines mit roter Kreuznaht'),
-    g('BMW Isetta', 'Sitzbank in Orange und Creme mit Längspfeifen', galIsettaBank,
-      'Neu bezogene Sitzbank einer BMW Isetta in Orange und Creme mit Längspfeifen'),
+    g('BMW Isetta', 'Sitzbank in Kunstleder, Orange und Creme mit Längspfeifen', galIsettaBank,
+      'Neu bezogene Sitzbank einer BMW Isetta in orangem und cremefarbenem Kunstleder mit Längspfeifen'),
     g('BMW Isetta', 'die Pfeifen im Detail', galIsettaPfeifen,
-      'Nahaufnahme der cremefarbenen Längspfeifen und der orangen Einfassung an der Sitzbank einer BMW Isetta'),
+      'Nahaufnahme der cremefarbenen Längspfeifen und der orangen Einfassung an der Kunstleder-Sitzbank einer BMW Isetta'),
   ],
   autositze: [
     g('Mercedes CLS 500', 'rotes Leder mit Rautensteppung und Keder', galSitzeClsVorn,
@@ -359,7 +359,7 @@ export const galerien = {
       'Klassisches Mercedes-Coupé mit Vordersitzen und Rückbank in rotem Leder mit Längspfeifen'),
     g('VW Crafter 4Motion Wohnmobil', 'helles Leder mit Steppmuster', galCamperCrafterSitze,
       'Fahrerhaussitze eines VW Crafter 4Motion Wohnmobils in hellem Leder mit Steppmuster'),
-    g('BMW Isetta', 'Sitzbank in Orange und Creme mit Längspfeifen', galIsettaBank,
-      'Neu bezogene Sitzbank einer BMW Isetta in Orange und Creme mit Längspfeifen'),
+    g('BMW Isetta', 'Sitzbank in Kunstleder, Orange und Creme mit Längspfeifen', galIsettaBank,
+      'Neu bezogene Sitzbank einer BMW Isetta in orangem und cremefarbenem Kunstleder mit Längspfeifen'),
   ],
 } satisfies Record<string, GalerieBild[]>;

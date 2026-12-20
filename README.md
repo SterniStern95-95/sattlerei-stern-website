@@ -53,6 +53,6 @@ Am 17.12.2026 vom Inhaber bestätigt bzw. entschieden:
 - Hol- und Bringservice ja, Ersatzwagen nein; keine Garantie über die gesetzliche Gewährleistung hinaus; kein Meistertitel (nicht erwähnen); Kunden aus rund 50 km Umkreis
 - Am 19.12.2026 (Seite Innenraum veredeln): Dachhimmel, Armlehnen, Schaltsack, Handbremshebel, Türverkleidungen, Armaturenbrett und Säulenverkleidungen mit Leder oder Alcantara (Airbag nicht erwähnen); ausschließlich echtes Alcantara; Echtleder und Kunstleder; sehr viele Muster vor Ort; Festpreis nach Foto; Dauer je nach Bauteil; Teile ausgebaut bringen oder per Post schicken möglich
 - Am 20.12.2026 (Sonderanfertigungen): Taschen nach Maß für Toyota Land Cruiser und Ineos Grenadier, befestigt mit Magneten statt Schrauben; Schalterpanel für Toyota Land Cruiser GRJ 78 (Seilwinde, Kompressor, Beleuchtung u. a.); Halterungen für Tablet, Handy und Funkgerät über die weitere Firma SPP Overland (Ineos Grenadier per 3D-Scan und CAD-Konstruktion, Toyota Hilux)
-- Am 20.12.2026: Entwicklung und Bau eines Innenausbaus für einen Toyota Land Cruiser GRJ 78
+- Am 20.12.2026: Entwicklung und Bau eines Innenausbaus für einen Toyota Land Cruiser GRJ 78 über SPP Overland; SPP Overland ist ebenfalls Firma des Inhabers, Website https://www.spp-overland.com; Geländewagen-Taschen aus Stoff und/oder Alcantara; Sitzbank BMW Isetta in Kunstleder; Modell des Wohnmobils unbekannt
 - Impressum überarbeitet, Datenschutzerklärung vom Inhaber freigegeben (`legalReviewed: true`), AGB neu unter `/agb` (alle ohne anwaltliche Prüfung)
 

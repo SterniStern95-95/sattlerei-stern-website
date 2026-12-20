@@ -1,6 +1,6 @@
 ---
 // Fotos eigener Arbeiten zu einer Leistung, mit Bildunterschrift „Fahrzeug – Arbeit“.
-// Die Einträge stehen in src/data/fotos.ts unter `galerien`. Einträge ohne Foto werden ausgelassen.
+// Die Einträge stehen in src/data/fotos.ts unter `galerien`. Einleitung als Text (lead) oder mit Links über den Slot „lead“. Einträge ohne Foto werden ausgelassen.
 import Photo from './Photo.astro';
 import type { GalerieBild } from '../data/fotos';
 interface Props { title: string; lead?: string; items: GalerieBild[]; soft?: boolean; id: string }
@@ -12,7 +12,7 @@ const bilder = items.filter((b) => !!b.foto.src);
     <div class="wrap">
       <div class="sec-head">
         <h2 id={`${id}-h`}>{title}</h2>
-        {lead && <p class="lead">{lead}</p>}
+        {Astro.slots.has('lead') ? <p class="lead"><slot name="lead" /></p> : lead && <p class="lead">{lead}</p>}
       </div>
       <div class:list={['galerie', { zwei: bilder.length === 4 }]}>
         {bilder.map((b) => (
