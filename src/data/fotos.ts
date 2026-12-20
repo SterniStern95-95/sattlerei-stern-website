@@ -20,7 +20,7 @@ import golfInnenraum from '../assets/fotos/golf7-gti-innenraum.jpg';
 import golfEinbau from '../assets/fotos/golf7-gti-armaturenbrett-einbau.jpg';
 import golfSitz from '../assets/fotos/golf7-gti-sitz.jpg';
 // Weitere eigene Projekte, vom Inhaber am 20.12.2026 geschickt
-import s3Konsole from '../assets/fotos/audi-s3-mittelkonsole-alcantara.jpg';
+import i30nArmlehne from '../assets/fotos/hyundai-i30n-armlehne-alcantara.jpg';
 import s3SchaltHand from '../assets/fotos/audi-s3-schaltsack-handbremse.jpg';
 import s3Innenraum from '../assets/fotos/audi-s3-innenraum-alcantara.jpg';
 import i30nLenkrad from '../assets/fotos/hyundai-i30n-lenkrad-alcantara.jpg';
@@ -187,8 +187,8 @@ export const fotos = {
     'Cockpit eines VW Golf 7 GTI mit Armaturenbrett, Türverkleidung, Mittelkonsole und Sitzen in schwarzem Alcantara mit roten Akzenten'),
   'veredelung-dachhimmel': p('Dachhimmel in Alcantara oder Leder', clsDachhimmel,
     'Dachhimmel mit Schiebedachblende und Säulen in rotem Alcantara in einem Mercedes CLS 500'),
-  'veredelung-armlehne': p('Armlehne oder Mittelkonsole in Leder oder Alcantara', s3Konsole,
-    'Seitenteil der Mittelkonsole und Schaltsack in schwarzem Alcantara mit gelber Ziernaht in einem Audi S3 8P'),
+  'veredelung-armlehne': p('Armlehne oder Mittelkonsole in Leder oder Alcantara', i30nArmlehne,
+    'Mittelarmlehne eines Hyundai i30 N in schwarzem Alcantara mit hellblauer Alcantara-Seite und heller Ziernaht'),
   'veredelung-schaltsack': p('Schaltsack und Handbremse in Leder oder Alcantara', s3SchaltHand,
     'Schaltsack und Handbremsgriff in schwarzem Alcantara mit gelber Ziernaht in einem Audi S3 8P'),
   'veredelung-tuerverkleidung': p('Türverkleidung mit Einleger in Leder oder Alcantara', sprinterTuer,
