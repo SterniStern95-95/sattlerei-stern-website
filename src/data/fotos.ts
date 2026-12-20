@@ -28,6 +28,28 @@ import arteonKonsole from '../assets/fotos/vw-arteon-armlehne-schaltsack.jpg';
 import clsDachhimmel from '../assets/fotos/mercedes-cls-dachhimmel-alcantara.jpg';
 import clsCockpit from '../assets/fotos/mercedes-cls-cockpit-alcantara.jpg';
 import sprinterTuer from '../assets/fotos/mercedes-sprinter-tuerverkleidung-leder.jpg';
+// Galerien auf den Leistungsseiten (eigene Arbeiten, vom Inhaber am 20.12.2026 geschickt)
+import galLenkradI30n from '../assets/fotos/lenkrad-hyundai-i30n.jpg';
+import galLenkradT61 from '../assets/fotos/lenkrad-vw-t61.jpg';
+import galLenkradRs6 from '../assets/fotos/lenkrad-audi-rs6.jpg';
+import galLenkradA4 from '../assets/fotos/lenkrad-audi-a4.jpg';
+import galLenkradCls from '../assets/fotos/lenkrad-mercedes-cls.jpg';
+import galLenkradCrafter from '../assets/fotos/lenkrad-vw-crafter.jpg';
+import galCamperFahrerhaus from '../assets/fotos/camper-wohnmobil-fahrerhaussitze.jpg';
+import galCamperSitzgruppe from '../assets/fotos/camper-wohnmobil-sitzgruppe.jpg';
+import galCamperWandpolster from '../assets/fotos/camper-wohnmobil-wandpolster.jpg';
+import galCamperRueckenpolster from '../assets/fotos/camper-wohnmobil-rueckenpolster.jpg';
+import galCamperCrafterSitze from '../assets/fotos/camper-crafter-sitze.jpg';
+import galCamperCrafterTuer from '../assets/fotos/camper-crafter-tuerverkleidung.jpg';
+import galHimmelClsVorn from '../assets/fotos/dachhimmel-mercedes-cls-vorn.jpg';
+import galHimmelClsHinten from '../assets/fotos/dachhimmel-mercedes-cls-hinten.jpg';
+import galPagodeArmaturenbrett from '../assets/fotos/oldtimer-pagode-armaturenbrett.jpg';
+import galPagodeFahrt from '../assets/fotos/oldtimer-pagode-fahrt.jpg';
+import galPagodeCockpit from '../assets/fotos/oldtimer-pagode-cockpit.jpg';
+import galCoupeSitze from '../assets/fotos/oldtimer-mercedes-coupe-sitze.jpg';
+import galSitzeClsVorn from '../assets/fotos/autositze-mercedes-cls-vorn.jpg';
+import galSitzeClsRueckbank from '../assets/fotos/autositze-mercedes-cls-rueckbank.jpg';
+import galSitzeGolf from '../assets/fotos/autositze-golf7-gti.jpg';
 import mercedesArmaturenbrett from '../assets/fotos/mercedes-oldtimer-armaturenbrett-leder.jpg';
 import mercedesCockpit from '../assets/fotos/mercedes-oldtimer-cockpit-leder.jpg';
 import crafterCockpit from '../assets/fotos/vw-crafter-wohnmobil-cockpit.jpg';
@@ -172,7 +194,7 @@ export const fotos = {
   'veredelung-tuerverkleidung': p('Türverkleidung mit Einleger in Leder oder Alcantara', sprinterTuer,
     'Ausgebaute Türverkleidung eines Mercedes Sprinter 4x4 in dunklem und orangem Leder mit Rautensteppung und oranger Ziernaht'),
   'veredelung-armaturenbrett': p('Armaturenbrett in Leder oder Alcantara', mercedesArmaturenbrett,
-    'Gepolstertes Armaturenbrett eines Mercedes-Oldtimers in bordeauxrotem Leder mit heller Doppelnaht'),
+    'Gepolstertes Armaturenbrett eines Mercedes SL 280 „Pagode“ in bordeauxrotem Leder mit heller Doppelnaht'),
   'veredelung-fussmatten': p('Fußmatten in Alcantara', golfFussmatte,
     'Fußmatte in schwarzem Alcantara mit Wabensteppung und roter Naht in einem VW Golf 7 GTI'),
   'veredelung-material': p('Beispiel für Material (quer, 4:3)', cockpitVerkleidung,
@@ -192,11 +214,11 @@ export const fotos = {
   'veredelung-ref-arteon': p('Referenz VW Arteon', arteonKonsole,
     'Armlehne und Schaltsack eines VW Arteon in schwarzem Alcantara mit blauer Ziernaht'),
   'veredelung-ref-cls': p('Referenz Mercedes CLS 500', clsCockpit,
-    'Cockpit eines Mercedes CLS 500 mit Lenkrad und Mittelkonsole in rotem Alcantara und Leder, Armaturenbrett mit grauem Alcantara'),
+    'Cockpit eines Mercedes CLS 500: Lenkrad und Mittelkonsole in rotem Alcantara und Leder, Armaturenbrett mit grauem Alcantara, Sitze und Türen in rotem Leder mit Rautensteppung'),
   'veredelung-ref-crafter': p('Referenz VW Crafter Wohnmobil', crafterCockpit,
     'Cockpit eines VW Crafter Wohnmobils: Armaturenbrett, Verkleidungen und Lenkrad in hellem Leder, untere Verkleidungen in dunklem Alcantara'),
-  'veredelung-ref-mercedes': p('Referenz Mercedes-Oldtimer', mercedesCockpit,
-    'Blick aus einem fahrenden Mercedes-Oldtimer auf das Armaturenbrett in bordeauxrotem Leder mit heller Doppelnaht'),
+  'veredelung-ref-mercedes': p('Referenz Mercedes SL 280 Pagode', mercedesCockpit,
+    'Blick aus einem fahrenden Mercedes SL 280 „Pagode“ auf das Armaturenbrett in bordeauxrotem Leder mit heller Doppelnaht'),
 
   // Über uns, Kontakt
   'ueber-team': p('René Stern und Team', team,
@@ -208,3 +230,69 @@ export const fotos = {
 } satisfies Record<string, Slot>;
 
 export type SlotId = keyof typeof fotos;
+
+/** Galerien eigener Arbeiten auf den Leistungsseiten (Komponente Galerie.astro). Bildformat 4:3. */
+export type GalerieBild = { foto: Slot; fahrzeug: string; titel: string };
+const g = (fahrzeug: string, titel: string, src: ImageMetadata, alt: string): GalerieBild => ({ foto: p(titel, src, alt), fahrzeug, titel });
+export const galerien = {
+  lenkrad: [
+    g('Hyundai i30 N', 'Alcantara und gelochtes Leder, hellblaue Markierung', galLenkradI30n,
+      'Lenkrad eines Hyundai i30 N in schwarzem Alcantara und gelochtem Leder mit hellblauer Markierung oben'),
+    g('VW T6.1', 'Alcantara und gelochtes Leder mit Kreuznaht', galLenkradT61,
+      'Lenkrad eines VW T6.1 in schwarzem Alcantara und gelochtem Leder mit Kreuznaht'),
+    g('Audi RS6', 'komplett in Alcantara mit heller Kreuznaht', galLenkradRs6,
+      'Ausgebautes Lenkrad eines Audi RS6 auf der Werkbank, komplett in grauem Alcantara mit heller Kreuznaht'),
+    g('Audi A4', 'Alcantara und gelochtes Leder, rote Naht und Markierung', galLenkradA4,
+      'Lenkrad eines Audi A4 in schwarzem Alcantara und gelochtem Leder mit roter Naht und roter Markierung oben'),
+    g('Mercedes CLS 500', 'rotes Alcantara und schwarzes Leder', galLenkradCls,
+      'Lenkrad eines Mercedes CLS 500 in rotem Alcantara mit schwarzem Leder oben und unten'),
+    g('VW Crafter Wohnmobil', 'helles Glattleder, passend zum Cockpit', galLenkradCrafter,
+      'Lenkrad eines VW Crafter Wohnmobils in hellem Glattleder, dahinter Armaturenbrett und Türverkleidung in passendem Leder'),
+  ],
+  camper: [
+    g('Wohnmobil', 'Fahrerhaussitze in hellem Möbelstoff neu bezogen', galCamperFahrerhaus,
+      'Neu bezogene Fahrer- und Beifahrersitze eines Wohnmobils in hellem Möbelstoff'),
+    g('Wohnmobil', 'Sitzgruppe mit Rückenpolstern und Kissen', galCamperSitzgruppe,
+      'Sitzgruppe eines Wohnmobils mit neu bezogenen Sitz- und Rückenpolstern und passenden Kissen in hellem Stoff'),
+    g('Wohnmobil', 'Rückenpolster und Kopfstützen mit Knopfheftung', galCamperRueckenpolster,
+      'Neu bezogene Rückenpolster und Kopfstützen einer Wohnmobil-Sitzbank in hellem Stoff mit Knopfheftung'),
+    g('Wohnmobil', 'Wandpolster passend zur Sitzgruppe', galCamperWandpolster,
+      'Neu bezogenes Wandpolster mit Knopfheftung in einem Wohnmobil, passend zur Sitzgruppe'),
+    g('VW Crafter 4Motion Wohnmobil', 'Sitze in hellem Leder mit Steppmuster', galCamperCrafterSitze,
+      'Fahrerhaussitze eines VW Crafter 4Motion Wohnmobils in hellem Leder mit Steppmuster, im Wohnraum Wandpolster mit Rautensteppung'),
+    g('VW Crafter 4Motion Wohnmobil', 'Türverkleidung in hellem Leder, Griff in Alcantara', galCamperCrafterTuer,
+      'Türverkleidung eines VW Crafter Wohnmobils in hellem Leder mit Griffleiste in dunklem Alcantara'),
+  ],
+  dachhimmel: [
+    g('Mercedes CLS 500', 'Dachhimmel in rotem Alcantara mit Schiebedachblende', galHimmelClsVorn,
+      'Dachhimmel eines Mercedes CLS 500 in rotem Alcantara mit Schiebedachblende und Haltegriffen'),
+    g('Mercedes CLS 500', 'hinterer Himmel und C-Säulen in Alcantara', galHimmelClsHinten,
+      'Hinterer Bereich des Dachhimmels und C-Säulen eines Mercedes CLS 500 in rotem Alcantara'),
+    g('BMW', 'Dachhimmel und Sonnenblenden in grauem Alcantara', startDachhimmelBmw,
+      'Neu bezogener Dachhimmel mit Sonnenblenden in grauem Alcantara in einem BMW'),
+  ],
+  oldtimer: [
+    g('Mercedes SL 280 „Pagode“', 'Armaturenbrett in bordeauxrotem Leder mit heller Doppelnaht', galPagodeArmaturenbrett,
+      'Gepolstertes Armaturenbrett eines Mercedes SL 280 „Pagode“ in bordeauxrotem Leder mit heller Doppelnaht'),
+    g('Mercedes SL 280 „Pagode“', 'das neue Leder im Alltag', galPagodeFahrt,
+      'Blick aus einem fahrenden Mercedes SL 280 „Pagode“ auf Lenkrad und Armaturenbrett in bordeauxrotem Leder'),
+    g('Mercedes SL 280 „Pagode“', 'Cockpit nach dem Einbau in der Werkstatt', galPagodeCockpit,
+      'Cockpit eines Mercedes SL 280 „Pagode“ in der Werkstatt mit Armaturenbrett und Türverkleidung in rotem Leder'),
+    g('Mercedes-Coupé', 'Sitze, Rückbank und Türen in rotem Leder', galCoupeSitze,
+      'Klassisches Mercedes-Coupé mit Vordersitzen, Rückbank und Türverkleidungen in rotem Leder mit Längspfeifen'),
+  ],
+  autositze: [
+    g('Mercedes CLS 500', 'rotes Leder mit Rautensteppung und Keder', galSitzeClsVorn,
+      'Vordersitze eines Mercedes CLS 500 in rotem Leder mit Rautensteppung und schwarzem Keder'),
+    g('Mercedes CLS 500', 'Rückbank passend zu den Vordersitzen', galSitzeClsRueckbank,
+      'Rückbank eines Mercedes CLS 500 in rotem Leder mit Rautensteppung, daneben die Türverkleidung im selben Muster'),
+    g('VW Golf 7 GTI', 'Alcantara mit Wabensteppung und roter Naht', galSitzeGolf,
+      'Sitz eines VW Golf 7 GTI in schwarzem Alcantara mit Wabensteppung und roter Naht'),
+    g('Mercedes-Coupé', 'klassische Sitze in rotem Leder', galCoupeSitze,
+      'Klassisches Mercedes-Coupé mit Vordersitzen und Rückbank in rotem Leder mit Längspfeifen'),
+    g('VW Crafter 4Motion Wohnmobil', 'helles Leder mit Steppmuster', galCamperCrafterSitze,
+      'Fahrerhaussitze eines VW Crafter 4Motion Wohnmobils in hellem Leder mit Steppmuster'),
+    g('Wohnmobil', 'Fahrerhaussitze in hellem Möbelstoff', galCamperFahrerhaus,
+      'Neu bezogene Fahrer- und Beifahrersitze eines Wohnmobils in hellem Möbelstoff'),
+  ],
+} satisfies Record<string, GalerieBild[]>;

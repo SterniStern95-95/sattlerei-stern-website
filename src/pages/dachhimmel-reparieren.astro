@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Blocks from '../components/Blocks.astro';
 import Facts from '../components/Facts.astro';
+import Galerie from '../components/Galerie.astro';
 import FotoCheck from '../components/FotoCheck.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import Refs from '../components/Refs.astro';
-import { fotos } from '../data/fotos';
+import { fotos, galerien } from '../data/fotos';
 import { site, prices, priceText, preisSatz, dauer, holBring } from '../data/site';
 import { svc } from '../data/pages';
 import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
@@ -140,8 +141,10 @@ const faqs: Faq[] = [
   </section>
 
   <Refs title="Referenzen: Dachhimmel" leistung={['dachhimmel']} ohne={fotos['dachhimmel-hero-vorher'].src} examples={['Dachhimmel Kombi, Grau', 'Dachhimmel mit Schiebedach', 'Dachhimmel Transporter']} />
-  <Blocks kind="faq" title="Häufige Fragen zum Dachhimmel" items={faqs} soft />
-  <Blocks kind="related" title="Weitere Arbeiten im Innenraum" ids={['seitenwange', 'teppich', 'camper', 'oldtimer']} />
+  <Galerie id="galerie" soft title="Dachhimmel in Alcantara: Beispiele aus unserer Werkstatt" items={galerien.dachhimmel}
+    lead="Neben klassischem Himmelstoff beziehen wir den Dachhimmel auch in Alcantara – auf Wunsch mit Säulen und Sonnenblenden passend dazu." />
+  <Blocks kind="faq" title="Häufige Fragen zum Dachhimmel" items={faqs} />
+  <Blocks kind="related" title="Weitere Arbeiten im Innenraum" ids={['seitenwange', 'teppich', 'camper', 'oldtimer']} soft />
   <Blocks kind="cta" title="Ihr Dachhimmel hängt?" text={`Foto schicken, Festpreis bekommen. Werkstatt in ${site.city} – ${site.hoursShort}.`} {waText} />
 </Base>
 

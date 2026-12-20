@@ -6,8 +6,8 @@ import Facts from '../components/Facts.astro';
 import FotoCheck from '../components/FotoCheck.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
-import Refs from '../components/Refs.astro';
-import { fotos } from '../data/fotos';
+import Galerie from '../components/Galerie.astro';
+import { fotos, galerien } from '../data/fotos';
 import { site, prices, priceText, preisSatz, dauer, holBring } from '../data/site';
 import { svc } from '../data/pages';
 import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
@@ -128,7 +128,8 @@ const faqs: Faq[] = [
     </div>
   </section>
 
-  <Refs title="Referenzen: Lenkräder" leistung={['lenkrad']} ohne={fotos['leistungen-lenkrad'].src} examples={['Lenkrad in Alcantara', 'Lenkrad in Glattleder', 'Lenkrad mit Ziernaht']} />
+  <Galerie id="galerie" title="Lenkräder aus unserer Werkstatt" items={galerien.lenkrad}
+    lead="Alcantara, gelochtes Leder oder Glattleder – jedes Lenkrad wird von Hand genäht, Naht und Markierung nach Ihrem Wunsch." />
   <Blocks kind="faq" title="Häufige Fragen zum Lenkrad" items={faqs} soft />
   <Blocks kind="related" title="Das könnte Sie auch interessieren" ids={['neubezug', 'verkleidung', 'sitzheizung', 'ledersitz']} />
   <Blocks kind="cta" title="Lenkrad abgegriffen?" text={`Foto schicken, Festpreis bekommen. Werkstatt in ${site.city} – ${site.hoursShort}.`} {waText} />
