@@ -18,7 +18,7 @@ import golfArmaturenbrett from '../assets/fotos/golf7-gti-armaturenbrett.jpg';
 import golfFussmatte from '../assets/fotos/golf7-gti-fussmatte.jpg';
 import golfInnenraum from '../assets/fotos/golf7-gti-innenraum.jpg';
 import golfEinbau from '../assets/fotos/golf7-gti-armaturenbrett-einbau.jpg';
-import golfSitz from '../assets/fotos/golf7-gti-sitz.jpg';
+import golfTuerWaben from '../assets/fotos/golf7-gti-tuerverkleidung-waben.jpg';
 // Weitere eigene Projekte, vom Inhaber am 20.12.2026 geschickt
 import i30nArmlehne from '../assets/fotos/hyundai-i30n-armlehne-alcantara.jpg';
 import s3SchaltHand from '../assets/fotos/audi-s3-schaltsack-handbremse.jpg';
@@ -51,8 +51,9 @@ import galSitzeClsVorn from '../assets/fotos/autositze-mercedes-cls-vorn.jpg';
 import galSitzeClsRueckbank from '../assets/fotos/autositze-mercedes-cls-rueckbank.jpg';
 import galSitzeGolf from '../assets/fotos/autositze-golf7-gti.jpg';
 import mercedesArmaturenbrett from '../assets/fotos/mercedes-oldtimer-armaturenbrett-leder.jpg';
-import mercedesCockpit from '../assets/fotos/mercedes-oldtimer-cockpit-leder.jpg';
-import crafterCockpit from '../assets/fotos/vw-crafter-wohnmobil-cockpit.jpg';
+import mustangKonsole from '../assets/fotos/ford-mustang-gt-mittelkonsole-alcantara.jpg';
+import focusKonsole from '../assets/fotos/ford-focus-st-mittelkonsole-alcantara.jpg';
+import focusEinzelteile from '../assets/fotos/ford-focus-st-einzelteile-alcantara.jpg';
 import startSeitenwangeVorher from '../assets/fotos/start-seitenwange-vorher.jpg';
 import startSeitenwangeNachher from '../assets/fotos/start-seitenwange-nachher.jpg';
 import seitenwangeVorher from '../assets/fotos/seitenwange-vorher.jpg';
@@ -204,8 +205,8 @@ export const fotos = {
     'Innenraum eines VW Golf 7 GTI: Armaturenbrett, Mittelkonsole, Sitze und Fußmatten in schwarzem Alcantara mit roten Akzenten und Wabensteppung'),
   'veredelung-projekt-2': p('Projekt: Arbeit am Fahrzeug (hochkant)', golfEinbau,
     'Armaturenbrett eines VW Golf 7 GTI in schwarzem Alcantara mit roten Streifen und roter Ziernaht beim Einbau'),
-  'veredelung-projekt-3': p('Projekt: Detail (hochkant)', golfSitz,
-    'Sitzfläche und Seitenverkleidung eines Sitzes in schwarzem Alcantara mit Wabensteppung und roter Naht'),
+  'veredelung-projekt-3': p('Projekt: Detail (hochkant)', golfTuerWaben,
+    'Eingebaute Türverkleidung eines VW Golf 7 GTI in schwarzem Alcantara mit Wabensteppung, roter Naht und rotem Alcantara-Streifen an der Armauflage'),
   // Weitere Arbeiten (Karten 16:10)
   'veredelung-ref-s3': p('Referenz Audi S3 8P', s3Innenraum,
     'Mittelkonsole, Schaltknauf und Schaltsack eines Audi S3 8P in schwarzem Alcantara mit gelber Ziernaht'),
@@ -215,10 +216,12 @@ export const fotos = {
     'Armlehne und Schaltsack eines VW Arteon in schwarzem Alcantara mit blauer Ziernaht'),
   'veredelung-ref-cls': p('Referenz Mercedes CLS 500', clsCockpit,
     'Cockpit eines Mercedes CLS 500: Lenkrad und Mittelkonsole in rotem Alcantara und Leder, Armaturenbrett mit grauem Alcantara, Sitze und Türen in rotem Leder mit Rautensteppung'),
-  'veredelung-ref-crafter': p('Referenz VW Crafter Wohnmobil', crafterCockpit,
-    'Cockpit eines VW Crafter Wohnmobils: Armaturenbrett, Verkleidungen und Lenkrad in hellem Leder, untere Verkleidungen in dunklem Alcantara'),
-  'veredelung-ref-mercedes': p('Referenz Mercedes SL 280 Pagode', mercedesCockpit,
-    'Blick aus einem fahrenden Mercedes SL 280 „Pagode“ auf das Armaturenbrett in bordeauxrotem Leder mit heller Doppelnaht'),
+  'veredelung-ref-focus': p('Referenz Ford Focus ST', focusKonsole,
+    'Schaltsack und Seitenteil der Mittelkonsole eines Ford Focus ST in schwarzem Alcantara mit heller Doppelnaht'),
+  'veredelung-einzelteile': p('Ausgebaute Teile nach dem Beziehen (quer, 4:3)', focusEinzelteile,
+    'Schaltsack, Mittelarmlehne und zwei Seitenteile der Mittelkonsole eines Ford Focus ST, ausgebaut und neu in schwarzem Alcantara mit heller Doppelnaht bezogen'),
+  'veredelung-ref-mustang': p('Referenz Ford Mustang GT', mustangKonsole,
+    'Ausgebaute Mittelkonsole eines Ford Mustang GT, komplett in schwarzem Alcantara mit roter Doppelnaht bezogen, mit Schaltsack'),
 
   // Über uns, Kontakt
   'ueber-team': p('René Stern und Team', team,
