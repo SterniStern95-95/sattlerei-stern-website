@@ -16,12 +16,20 @@ import camperInnenraum from '../assets/fotos/camper-innenraum.jpg';
 import golfCockpit from '../assets/fotos/golf7-gti-cockpit.jpg';
 import golfArmaturenbrett from '../assets/fotos/golf7-gti-armaturenbrett.jpg';
 import golfTuer from '../assets/fotos/golf7-gti-tuerverkleidung.jpg';
-import golfArmlehne from '../assets/fotos/golf7-gti-armlehne.jpg';
-import golfSchaltsack from '../assets/fotos/golf7-gti-schaltsack.jpg';
 import golfFussmatte from '../assets/fotos/golf7-gti-fussmatte.jpg';
 import golfInnenraum from '../assets/fotos/golf7-gti-innenraum.jpg';
 import golfEinbau from '../assets/fotos/golf7-gti-armaturenbrett-einbau.jpg';
 import golfSitz from '../assets/fotos/golf7-gti-sitz.jpg';
+// Weitere eigene Projekte, vom Inhaber am 20.12.2026 geschickt
+import s3Konsole from '../assets/fotos/audi-s3-mittelkonsole-alcantara.jpg';
+import s3SchaltHand from '../assets/fotos/audi-s3-schaltsack-handbremse.jpg';
+import s3Innenraum from '../assets/fotos/audi-s3-innenraum-alcantara.jpg';
+import i30nLenkrad from '../assets/fotos/hyundai-i30n-lenkrad-alcantara.jpg';
+import arteonKonsole from '../assets/fotos/vw-arteon-armlehne-schaltsack.jpg';
+import audiLenkradSchaltsack from '../assets/fotos/audi-lenkrad-schaltsack-alcantara.jpg';
+import mercedesArmaturenbrett from '../assets/fotos/mercedes-oldtimer-armaturenbrett-leder.jpg';
+import mercedesCockpit from '../assets/fotos/mercedes-oldtimer-cockpit-leder.jpg';
+import crafterCockpit from '../assets/fotos/vw-crafter-wohnmobil-cockpit.jpg';
 import startSeitenwangeVorher from '../assets/fotos/start-seitenwange-vorher.jpg';
 import startSeitenwangeNachher from '../assets/fotos/start-seitenwange-nachher.jpg';
 import seitenwangeVorher from '../assets/fotos/seitenwange-vorher.jpg';
@@ -156,14 +164,14 @@ export const fotos = {
     'Cockpit eines VW Golf 7 GTI mit Armaturenbrett, Türverkleidung, Mittelkonsole und Sitzen in schwarzem Alcantara mit roten Akzenten'),
   'veredelung-dachhimmel': p('Dachhimmel in Alcantara oder Leder', startDachhimmelBmw,
     'Neu bezogener Dachhimmel mit Sonnenblenden in grauem Alcantara in einem BMW'),
-  'veredelung-armlehne': p('Armlehne oder Mittelkonsole in Leder oder Alcantara', golfArmlehne,
-    'Mittelarmlehne in schwarzem Alcantara mit roter Ziernaht in einem VW Golf 7 GTI'),
-  'veredelung-schaltsack': p('Schaltsack (und Handbremse) in Leder oder Alcantara', golfSchaltsack,
-    'Schaltsack in schwarzem und rotem Alcantara mit roter Naht in einem VW Golf 7 GTI'),
+  'veredelung-armlehne': p('Armlehne oder Mittelkonsole in Leder oder Alcantara', s3Konsole,
+    'Seitenteil der Mittelkonsole und Schaltsack in schwarzem Alcantara mit gelber Ziernaht in einem Audi S3 8P'),
+  'veredelung-schaltsack': p('Schaltsack und Handbremse in Leder oder Alcantara', s3SchaltHand,
+    'Schaltsack und Handbremsgriff in schwarzem Alcantara mit gelber Ziernaht in einem Audi S3 8P'),
   'veredelung-tuerverkleidung': p('Türverkleidung mit Einleger in Leder oder Alcantara', golfTuer,
     'Ausgebaute Türverkleidung eines VW Golf 7 GTI in schwarzem Alcantara mit Wabensteppung und rotem Einleger'),
-  'veredelung-armaturenbrett': p('Armaturenbrett in Leder oder Alcantara', golfArmaturenbrett,
-    'Armaturenbrett eines VW Golf 7 GTI in schwarzem Alcantara mit roten Akzenten und roter Ziernaht'),
+  'veredelung-armaturenbrett': p('Armaturenbrett in Leder oder Alcantara', mercedesArmaturenbrett,
+    'Gepolstertes Armaturenbrett eines Mercedes-Oldtimers in bordeauxrotem Leder mit heller Doppelnaht'),
   'veredelung-fussmatten': p('Fußmatten in Alcantara', golfFussmatte,
     'Fußmatte in schwarzem Alcantara mit Wabensteppung und roter Naht in einem VW Golf 7 GTI'),
   'veredelung-material': p('Beispiel für Material (quer, 4:3)', cockpitVerkleidung,
@@ -175,6 +183,19 @@ export const fotos = {
     'Armaturenbrett eines VW Golf 7 GTI in schwarzem Alcantara mit roten Streifen und roter Ziernaht beim Einbau'),
   'veredelung-projekt-3': p('Projekt: Detail (hochkant)', golfSitz,
     'Sitzfläche und Seitenverkleidung eines Sitzes in schwarzem Alcantara mit Wabensteppung und roter Naht'),
+  // Weitere Arbeiten (Karten 16:10)
+  'veredelung-ref-s3': p('Referenz Audi S3 8P', s3Innenraum,
+    'Mittelkonsole, Schaltknauf und Schaltsack eines Audi S3 8P in schwarzem Alcantara mit gelber Ziernaht'),
+  'veredelung-ref-i30n': p('Referenz Hyundai i30 N', i30nLenkrad,
+    'Lenkrad eines Hyundai i30 N in schwarzem Alcantara und gelochtem Leder mit hellblauer Markierung oben'),
+  'veredelung-ref-arteon': p('Referenz VW Arteon', arteonKonsole,
+    'Armlehne und Schaltsack eines VW Arteon in schwarzem Alcantara mit blauer Ziernaht'),
+  'veredelung-ref-audi': p('Referenz Audi', audiLenkradSchaltsack,
+    'Lenkrad und Schaltsack eines Audi in schwarzem Alcantara mit roter Ziernaht, das Lenkrad an den Seiten in gelochtem Leder'),
+  'veredelung-ref-crafter': p('Referenz VW Crafter Wohnmobil', crafterCockpit,
+    'Cockpit eines VW Crafter Wohnmobils: Armaturenbrett, Verkleidungen und Lenkrad in hellem Leder, untere Verkleidungen in dunklem Alcantara'),
+  'veredelung-ref-mercedes': p('Referenz Mercedes-Oldtimer', mercedesCockpit,
+    'Blick aus einem fahrenden Mercedes-Oldtimer auf das Armaturenbrett in bordeauxrotem Leder mit heller Doppelnaht'),
 
   // Über uns, Kontakt
   'ueber-team': p('René Stern und Team', team,

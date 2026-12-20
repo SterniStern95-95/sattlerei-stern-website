@@ -41,7 +41,7 @@ const bauteile: { icon: IconName; title: string; text: string; photo: Slot; href
   { icon: 'roof', title: 'Dachhimmel, Säulen und Sonnenblenden', photo: fotos['veredelung-dachhimmel'], href: svc('dachhimmel').href, foot: 'Mehr zum Dachhimmel',
     text: 'Statt Standardstoff ein Himmel in Alcantara oder Leder, Säulenverkleidungen und Sonnenblenden passend dazu. Der Himmel wird dafür ausgebaut und komplett neu bezogen.' },
   { icon: 'seat', title: 'Armlehne und Mittelkonsole', photo: fotos['veredelung-armlehne'],
-    text: 'Auf der Mittelarmlehne liegt der Arm bei jeder Fahrt. Sie ist deshalb oft als Erstes abgegriffen. Wir beziehen Deckel und Konsole neu, gern passend zu den Sitzen.' },
+    text: 'Auf der Mittelarmlehne liegt der Arm bei jeder Fahrt, an der Konsole lehnt das Knie. Beides ist oft als Erstes abgegriffen. Wir beziehen Armlehne und Seitenteile der Konsole neu, gern passend zu den Sitzen.' },
   { icon: 'needle', title: 'Schaltsack und Handbremse', photo: fotos['veredelung-schaltsack'],
     text: 'Ein ausgefranster Schaltsack fällt bei jedem Gangwechsel auf. Wir nähen ihn neu in Leder oder Alcantara, Handbremsgriff und -sack auf Wunsch passend dazu – auch zum Einschicken.' },
   { icon: 'car', title: 'Türverkleidungen', photo: fotos['veredelung-tuerverkleidung'],
@@ -51,7 +51,21 @@ const bauteile: { icon: IconName; title: string; text: string; photo: Slot; href
   { icon: 'car', title: 'Fußmatten', photo: fotos['veredelung-fussmatten'],
     text: 'Fußmatten in Alcantara, auf Wunsch mit Steppung und Ziernaht. Passend gemacht, greifen sie Muster und Farben von Sitzen und Türen auf.' },
 ];
-const projekt = [fotos['veredelung-projekt-1'], fotos['veredelung-projekt-2'], fotos['veredelung-projekt-3']];
+const projektGolf = [fotos['veredelung-projekt-1'], fotos['veredelung-projekt-2'], fotos['veredelung-projekt-3']];
+const referenzen: { title: string; text: string; photo: Slot; href?: string; foot?: string }[] = [
+  { title: 'Audi S3 8P', photo: fotos['veredelung-ref-s3'],
+    text: 'Mittelkonsole, Schaltsack und Schaltknauf, Handbremse, Armlehne, Türverkleidungen, Lenkrad und Fußmatten in schwarzem Alcantara – durchgehend mit gelber Ziernaht.' },
+  { title: 'Hyundai i30 N', photo: fotos['veredelung-ref-i30n'], href: svc('lenkrad').href, foot: 'Mehr zum Lenkrad',
+    text: 'Lenkrad in Alcantara und gelochtem Leder mit hellblauer Markierung, dazu Schaltsack und Armlehne in Alcantara mit hellblauem Akzent und heller Naht.' },
+  { title: 'VW Arteon', photo: fotos['veredelung-ref-arteon'],
+    text: 'Lenkrad, Schaltsack und Armlehne in schwarzem Alcantara mit blauer Ziernaht, am Lenkrad oben eine blaue Markierung.' },
+  { title: 'Audi', photo: fotos['veredelung-ref-audi'],
+    text: 'Lenkrad in Alcantara und gelochtem Leder mit roter Markierung, Schaltsack und Armlehne in Alcantara – alles mit roter Ziernaht.' },
+  { title: 'VW Crafter 4Motion Wohnmobil', photo: fotos['veredelung-ref-crafter'], href: svc('camper').href, foot: 'Mehr zu Campern',
+    text: 'Das Cockpit in hellem Leder und dunklem Alcantara: Armaturenbrett, Ablagen, Türverkleidungen, Säulen und Lenkrad, dazu Fußmatten mit Alcantara-Einfassung.' },
+  { title: 'Mercedes-Oldtimer', photo: fotos['veredelung-ref-mercedes'], href: svc('oldtimer').href, foot: 'Mehr zu Oldtimern',
+    text: 'Gepolstertes Armaturenbrett in bordeauxrotem Leder mit heller Doppelnaht – passend zum klassischen Innenraum.' },
+];
 const cardPhotos = bauteile.every((b) => !!b.photo.src);
 
 const steps = [
@@ -122,11 +136,22 @@ const faqs: Faq[] = [
   <section class="section soft" aria-labelledby="h-projekt">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="h-projekt">Beispiel aus unserer Werkstatt: VW Golf 7 GTI</h2>
-        <p class="lead">Bei diesem Golf haben wir den Innenraum durchgehend in schwarzem Alcantara gestaltet, mit roten Akzenten und roter Ziernaht: Armaturenbrett, Mittelkonsole, Armlehne, Schaltsack, Türverkleidungen, Sitze und Fußmatten. Türen, Sitze und Fußmatten tragen dieselbe Wabensteppung, so wirkt das Auto wie aus einem Guss. Dafür wurden die Teile ausgebaut, einzeln bezogen und wieder eingebaut – das mittlere Foto zeigt das Armaturenbrett beim Einbau.</p>
+        <h2 id="h-projekt">Beispiele aus unserer Werkstatt</h2>
+        <p class="lead">Ob ein paar ausgewählte Teile oder der komplette Innenraum – diese Arbeiten zeigen, wie unterschiedlich das Ergebnis aussehen kann.</p>
+      </div>
+      <div class="projekt-text">
+        <h3>VW Golf 7 GTI: der komplette Innenraum</h3>
+        <p>Bei diesem Golf haben wir den Innenraum durchgehend in schwarzem Alcantara gestaltet, mit roten Akzenten und roter Ziernaht: Armaturenbrett, Mittelkonsole, Armlehne, Schaltsack, Türverkleidungen, Sitze und Fußmatten. Türen, Sitze und Fußmatten tragen dieselbe Wabensteppung, so wirkt das Auto wie aus einem Guss. Dafür wurden die Teile ausgebaut, einzeln bezogen und wieder eingebaut – das mittlere Foto zeigt das Armaturenbrett beim Einbau.</p>
       </div>
       <div class="projekt">
-        {projekt.map((f) => <Photo foto={f} ratio="3 / 4" sizes="(max-width: 700px) 100vw, 380px" />)}
+        {projektGolf.map((f) => <Photo foto={f} alt={f.alt ?? ''} ratio="3 / 4" sizes="(max-width: 700px) 100vw, 380px" />)}
+      </div>
+      <div class="projekt-text">
+        <h3>Weitere Arbeiten</h3>
+        <p>Es muss nicht immer der ganze Innenraum sein. Oft sind es die Teile, die man bei jeder Fahrt anfasst – Lenkrad, Schaltsack und Armlehne –, die den Unterschied machen.</p>
+      </div>
+      <div class="grid-cards">
+        {referenzen.map((r) => <InfoCard icon="car" title={r.title} text={r.text} photo={r.photo} href={r.href} foot={r.foot} />)}
       </div>
     </div>
   </section>
@@ -203,6 +228,9 @@ const faqs: Faq[] = [
   .two-col > :global(.fcheck) { position: sticky; top: 100px; }
   .more-line { margin-top: 28px; max-width: 80ch; }
   .projekt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .projekt-text { max-width: 80ch; margin: 8px 0 20px; }
+  .projekt + .projekt-text { margin-top: 48px; }
+  .projekt-text h3 { margin-bottom: 8px; }
   @media (max-width: 700px) { .projekt { grid-template-columns: 1fr; } }
   @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .two-col > :global(.fcheck) { position: static; } }
 </style>
