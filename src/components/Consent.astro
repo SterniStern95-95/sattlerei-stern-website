@@ -1,0 +1,107 @@
+---
+// Einwilligungsbanner + Google-Ads-Conversion-Messung.
+// Wird nur ausgegeben, wenn in src/data/tracking.ts eine Google-Ads-ID steht.
+// Ohne Einwilligung wird kein Google-Skript geladen.
+import { tracking, trackingAktiv } from '../data/tracking';
+const aktiv = trackingAktiv();
+const config = JSON.stringify({ id: tracking.googleAdsId, labels: tracking.labels, nurAnzeige: tracking.bannerNurBeiAnzeigenbesuch });
+---
+{aktiv && (
+  <div id="consent" class="consent" role="dialog" aria-modal="false" aria-labelledby="consent-h" data-config={config} hidden>
+    <p id="consent-h" class="consent-h">Darf Google Ads messen, ob unsere Anzeige zu Ihrer Anfrage geführt hat?</p>
+    <p class="consent-t">
+      Wenn Sie zustimmen, setzt Google ein Cookie und erfährt, dass Sie über eine Anzeige gekommen sind und uns
+      per Formular, WhatsApp, Telefon oder E-Mail kontaktiert haben. Ihre Nachricht, Ihr Name und Ihre Telefonnummer
+      werden dabei nicht übertragen. Ohne Zustimmung wird nichts geladen.
+      Details: <a href="/datenschutz">Datenschutzerklärung</a>.
+    </p>
+    <div class="consent-b">
+      <button type="button" class="btn btn-outline" data-consent="deny">Ablehnen</button>
+      <button type="button" class="btn btn-outline" data-consent="grant">Zustimmen</button>
+    </div>
+  </div>
+)}
+
+<style>
+  .consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 80; max-width: 560px; margin-inline: auto; background: #fff; color: var(--ink); border: 1px solid var(--line-strong); border-radius: 12px; padding: 20px; box-shadow: 0 12px 32px rgb(0 0 0 / .18); }
+  .consent[hidden] { display: none; }
+  .consent-h { font-weight: 600; margin: 0 0 8px; }
+  .consent-t { font-size: 15px; margin: 0 0 16px; }
+  .consent-t a { color: var(--ink); font-weight: 600; }
+  .consent-b { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .consent-b .btn { min-height: 48px; padding: 10px 16px; font-size: 16px; }
+  @media (max-width: 760px) { .consent { bottom: calc(72px + env(safe-area-inset-bottom)); } }
+</style>
+
+<script>
+  type Cfg = { id: string; labels: Record<string, string | null>; nurAnzeige: boolean };
+  const box = document.getElementById('consent');
+  if (box) {
+    const cfg: Cfg = JSON.parse(box.dataset.config || '{}');
+    const KEY = 'sattlerei-stern-einwilligung-v1';
+    const w = window as unknown as { dataLayer: unknown[] };
+    w.dataLayer = w.dataLayer || [];
+    // eslint-disable-next-line prefer-rest-params
+    function gtag(..._args: unknown[]) { w.dataLayer.push(arguments); }
+
+    let geladen = false;
+    const gesendet = new Set<string>();
+
+    const lesen = (): string | null => { try { return localStorage.getItem(KEY); } catch { return null; } };
+    const speichern = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* Speicher nicht verfügbar */ } };
+
+    // Google-Tag erst NACH Einwilligung laden (einfache Consent-Mode-Umsetzung)
+    const laden = () => {
+      if (geladen || !cfg.id) return;
+      geladen = true;
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+      gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted' });
+      gtag('js', new Date());
+      gtag('config', cfg.id, { allow_ad_personalization_signals: false });
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.id);
+      document.head.appendChild(s);
+    };
+
+    // Conversion senden – je Seitenaufruf jede Aktion höchstens einmal;
+    // nach einem gesendeten Formular zählt ein WhatsApp-Klick nicht zusätzlich.
+    const conversion = (art: string) => {
+      const label = cfg.labels?.[art];
+      if (!geladen || !label || gesendet.has(art)) return;
+      if (art === 'whatsapp' && gesendet.has('form')) return;
+      gesendet.add(art);
+      gtag('event', 'conversion', { send_to: `${cfg.id}/${label}`, transport_type: 'beacon' });
+    };
+
+    const zeigen = () => { box.hidden = false; };
+    const schliessen = () => { box.hidden = true; };
+
+    const wahl = lesen();
+    const vonAnzeige = /[?&](gclid|gbraid|wbraid)=/.test(location.search);
+    if (wahl === 'grant') laden();
+    else if (wahl === null && (!cfg.nurAnzeige || vonAnzeige)) zeigen();
+
+    box.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-consent]');
+      if (!b) return;
+      const v = b.dataset.consent === 'grant' ? 'grant' : 'deny';
+      speichern(v);
+      schliessen();
+      if (v === 'grant') laden();
+      else if (geladen) gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied' });
+    });
+
+    // „Cookie-Einstellungen“ im Footer öffnet das Banner erneut
+    document.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('[data-consent-open]')) { e.preventDefault(); zeigen(); return; }
+      const a = t.closest<HTMLElement>('[data-event]');
+      if (!a || a.dataset.event === 'form') return; // Formular zählt nur bei erfolgreichem Versand
+      conversion(a.dataset.event || '');
+    });
+
+    // Wird vom Anfrageformular nach erfolgreichem Versand ausgelöst
+    document.addEventListener('anfrage:gesendet', () => conversion('form'));
+  }
+</script>

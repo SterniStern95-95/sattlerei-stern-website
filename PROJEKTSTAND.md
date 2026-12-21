@@ -37,7 +37,7 @@ Alle Firmendaten stehen in `src/data/site.ts`.
 - **Kontaktformular** `anfrage` läuft über Netlify Forms. Die Formularerkennung ist eingeschaltet, Benachrichtigungen gehen an info@sattlerei-stern.de, ein Test hat funktioniert.
   - Netlify erlaubt nur eine Datei pro Feld, deshalb gibt es die Felder `foto1`–`foto5`. Die Fotos werden im Browser auf 1600 px verkleinert, weil Netlify höchstens 8 MB pro Anfrage annimmt.
   - Das Spamschutz-Feld heißt `bot-field`. Unter dem alten Namen `firma` hat der Browser es automatisch ausgefüllt, und alle Anfragen wurden verworfen.
-- **Sicherheit:** strenge Content-Security-Policy in `public/_headers`. Die Hashes für Inline-Skripte trägt der Build automatisch ein (eigene Integration in `astro.config.mjs`). Es gibt keine externen Dienste, keine Cookies und kein Tracking. Die Schriften sind lokal eingebunden.
+- **Sicherheit:** strenge Content-Security-Policy in `public/_headers`. Die Hashes für Inline-Skripte trägt der Build automatisch ein (eigene Integration in `astro.config.mjs`). Es gibt keine externen Dienste, keine Cookies und kein Tracking – Ausnahme nach dem Zusammenführen von PR #9: das Google-Ads-Conversion-Tag, nur nach Einwilligung (siehe Abschnitt „Google Ads“). Die Schriften sind lokal eingebunden.
 - **SEO:**
   - zentrales Seitenregister `src/data/pages.ts` (Menü, Footer, Karten, Sitemap, Schema)
   - Schema.org-Graph: AutoRepair, Service, FAQ, Breadcrumbs, ohne selbst ausgestellte Bewertungen
@@ -187,3 +187,10 @@ Gebaut am 11.12.2026 (Pull Request „Ratgeber mit Schreib-Oberfläche“).
   - Der Schlüssel liegt nur im Browser, in dem er eingegeben wurde. Für einen anderen Browser oder ein anderes Gerät dort erneut eingeben.
 - Die Anmeldung über den OAuth-Dienst von Netlify hat nicht funktioniert: Netlify meldete nach der GitHub-Freigabe immer „We couldn't reach your sign-in provider“, und GitHub zeigte bei beiden Client Secrets „Never used“. Das passierte mit der Vorschau-Adresse und mit der normalen Adresse, auch nach dem Abschalten der Token-Ablaufzeit. Die GitHub-OAuth-App „Sattlerei Stern Ratgeber“ und der Anbieter GitHub in Netlify (Network → Access → OAuth) sind noch eingerichtet. Sie können gelöscht werden oder für einen späteren Versuch bleiben (dann `auth_methods` wieder um `'oauth'` ergänzen).
 - Wer schreiben soll, braucht ein GitHub-Konto mit Schreibrecht auf das Repository.
+
+## Google Ads (Dezember 2026)
+
+- Am 19.12.2026 vorbereitet: zwei pausierte Suchkampagnen – „Reparaturen“ (Sitze, Seitenwange, Ledersitz, Dachhimmel, Sitzheizung reparieren) und „Alcantara & Innenraum“ (echtes Alcantara: Himmel, Säulen, Türverkleidung, Armaturenbrett, Mittelkonsole, Sitze), beide vorerst mit 35 km Umkreis. Lenkrad, Sitzheizung-Nachrüstung und Sitz-Neubezug in Leder oder Stoff werden auf Wunsch des Inhabers nicht beworben. Dazu Importdateien für den Google Ads Editor und eine Excel-Planung. Nichts davon ist aktiv; Werbekosten entstehen erst nach Freigabe.
+- Conversion-Tracking im Zweig `google-ads-tracking` (PR #9): Einwilligungsbanner, Google-Ads-Tag erst nach Zustimmung, Formular zählt nur nach erfolgreichem Versand. Am 21.12.2026 fertiggestellt: Conversion-Aktionen im Konto angelegt, Tag-ID `AW-18645129182` und Labels in `src/data/tracking.ts` eingetragen, Datenschutzerklärung um Abschnitt 7 (Google Ads) ergänzt, in der Netlify-Vorschau getestet. **Wird erst mit dem Zusammenführen von PR #9 aktiv.** Notschalter: `googleAdsId` auf `null` setzen. Details: `docs/google-ads-tracking.md`.
+- Der Google-Ads-Assistent „Google-Tag einrichten“ schlägt für sattlerei-stern.de einen Tag des Kontos Bodenbeschichtung Nord (AW-11260660676) vor. Auf der Website ist dieser Tag nicht eingebaut (geprüft 21.12.2026). Diesen Vorschlag nicht übernehmen – die Sattlerei nutzt nur `AW-18645129182`.
+- Offen: Öffnungszeiten im Google-Profil auf Mo–Fr 8–17 Uhr prüfen.

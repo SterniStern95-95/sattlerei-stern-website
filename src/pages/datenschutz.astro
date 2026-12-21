@@ -1,5 +1,6 @@
 ---
 // Passend zur tatsächlich eingesetzten Technik verfasst. Vom Inhaber am 17.12.2026 freigegeben (ohne anwaltliche Prüfung).
+// 21.12.2026: Abschnitt 7 (Google Ads, nur mit Einwilligung) und Kurzfassung ergänzt – passend zu src/components/Consent.astro, ohne anwaltliche Prüfung.
 // Bei neuer Technik (z. B. Analyse-Tool, Karten, Chat) muss dieser Text angepasst werden.
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
@@ -16,8 +17,9 @@ const crumbs = [{ name: 'Start', path: '/' }, { name: 'Datenschutz', path: '/dat
 
       <h2>2. Das Wichtigste in Kürze</h2>
       <ul>
-        <li>Diese Website setzt <strong>keine Cookies</strong> und verwendet <strong>keine Analyse- oder Tracking-Dienste</strong>.</li>
-        <li>Schriftarten werden von unserem eigenen Server geladen; beim Seitenaufruf werden <strong>keine Daten an Google oder andere Dritte</strong> übertragen.</li>
+        <li>Ohne Ihre Einwilligung setzt diese Website <strong>keine Cookies</strong> und lädt <strong>keine Analyse- oder Tracking-Dienste</strong>.</li>
+        <li>Schriftarten werden von unserem eigenen Server geladen; ohne Ihre Einwilligung werden beim Seitenaufruf <strong>keine Daten an Google oder andere Dritte</strong> übertragen.</li>
+        <li>Nur wenn Sie einwilligen, misst Google Ads, ob unsere Anzeige zu Ihrer Anfrage geführt hat (Abschnitt 7). Sie können die Einwilligung jederzeit über „Cookie-Einstellungen“ im Seitenfuß widerrufen.</li>
         <li>Daten, die Sie uns über das Formular, per WhatsApp, Telefon oder E-Mail schicken, nutzen wir ausschließlich zur Bearbeitung Ihrer Anfrage.</li>
       </ul>
 
@@ -33,10 +35,16 @@ const crumbs = [{ name: 'Start', path: '/' }, { name: 'Datenschutz', path: '/dat
       <h2>6. Aufträge</h2>
       <p>Erteilen Sie uns einen Auftrag, verarbeiten wir Ihre Kontaktdaten, Angaben zum Fahrzeug und zum Auftrag sowie Rechnungsdaten, um den Auftrag auszuführen und abzurechnen (Art. 6 Abs. 1 lit. b DSGVO). Rechnungen und Buchungsbelege bewahren wir so lange auf, wie es das Handels- und Steuerrecht vorschreibt (Art. 6 Abs. 1 lit. c DSGVO).</p>
 
-      <h2>7. Links zu Google Maps, Google-Bewertungen und Instagram</h2>
+      <h2>7. Google Ads Conversion-Tracking (nur mit Ihrer Einwilligung)</h2>
+      <p>Wir schalten Anzeigen über Google Ads (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Wenn Sie über eine unserer Anzeigen auf diese Website kommen, fragen wir Sie in einem Hinweisfenster, ob Google Ads messen darf, ob die Anzeige zu einer Anfrage geführt hat. Nur wenn Sie zustimmen, lädt die Website das Google-Ads-Tag. Google setzt dann ein Cookie und erfährt, dass Sie über eine Anzeige gekommen sind und ob Sie uns anschließend per Formular, WhatsApp, Telefon oder E-Mail kontaktieren. Dabei verarbeitet Google unter anderem Ihre IP-Adresse, Angaben zu Browser und Gerät, die aufgerufene Seite und eine Kennung des Anzeigenklicks.</p>
+      <p>So erfahren wir, welche Anzeigen und Suchbegriffe zu Anfragen führen. Wir erhalten dabei nur zusammengefasste Zahlen, keine Angaben, die Sie persönlich identifizieren. Inhalte Ihrer Anfrage, Ihr Name, Ihre Telefonnummer oder E-Mail-Adresse werden nicht an Google übertragen. Wir nutzen die Messung nicht für personalisierte Werbung (kein Remarketing).</p>
+      <p>Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Sie können sie jederzeit mit Wirkung für die Zukunft über den Link „Cookie-Einstellungen“ im Seitenfuß widerrufen. Ohne Einwilligung wird das Google-Skript nicht geladen. Google kann Daten in die USA übermitteln; Google LLC ist nach dem EU-U.S. Data Privacy Framework zertifiziert, die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Weitere Informationen: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> und <a href="https://business.safety.google/privacy/" rel="noopener">business.safety.google/privacy</a>.</p>
+      <p>Ihre Auswahl im Hinweisfenster („Zustimmen“ oder „Ablehnen“) speichern wir in Ihrem Browser (Local Storage), damit das Fenster nicht erneut erscheint. Diese Speicherung ist für die Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); Sie können sie jederzeit in Ihrem Browser löschen.</p>
+
+      <h2>8. Links zu Google Maps, Google-Bewertungen und Instagram</h2>
       <p>Wir binden keine Karten oder Social-Media-Inhalte ein. Erst wenn Sie einen entsprechenden Link anklicken, werden Sie auf die Seite des jeweiligen Anbieters weitergeleitet; dort gelten dessen Datenschutzbestimmungen.</p>
 
-      <h2>8. Ihre Rechte</h2>
+      <h2>9. Ihre Rechte</h2>
       <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21). Wenden Sie sich dazu an die oben genannten Kontaktdaten.</p>
       <p>Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Unabhängigen Landeszentrum für Datenschutz Schleswig-Holstein (ULD), Kiel.</p>
 
