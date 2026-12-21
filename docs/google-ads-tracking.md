@@ -52,6 +52,19 @@ Schutz vor Doppelzählung:
 
 **Achtung:** Der Google-Ads-Assistent „Google-Tag einrichten“ zeigt für sattlerei-stern.de einen „auf der Website gefundenen“ Tag des Kontos **Bodenbeschichtung Nord** (AW-11260660676) an. Dieser Tag ist auf der Website nicht eingebaut (geprüft 21.12.2026). Den Vorschlag nicht übernehmen, sonst würden die Konten vermischt.
 
+## Getestet in der Netlify-Vorschau (21.12.2026, echte IDs)
+
+Vorschau: https://deploy-preview-9--sattlerei-stern-website.netlify.app (nur für angemeldete Netlify-Teammitglieder sichtbar).
+
+- Ohne `gclid`: kein Banner, keine Anfrage an Google, keine Cookies.
+- Mit `?gclid=…` → Banner erscheint. „Ablehnen“: kein Google-Skript, keine Cookies, Auswahl gespeichert.
+- Mit `?gclid=…` → „Zustimmen“: `gtag.js?id=AW-18645129182` lädt, Google setzt `_gcl_au` und `_gcl_aw` (mit der Klick-ID). Auf Folgeseiten lädt das Tag ohne erneute Frage.
+- Klick auf Telefon, WhatsApp und E-Mail (simuliert, ohne wirklich zu wählen) → je eine Conversion mit dem richtigen Label an `googleadservices.com/pagead/conversion/18645129182`. Ein zweiter Telefon-Klick auf derselben Seite zählt nicht.
+- Formular: Das Ereignis „anfrage:gesendet“ (wird nur nach erfolgreichem Versand ausgelöst) → genau eine Conversion „Anfrage Formular“, auch bei doppeltem Auslösen; ein WhatsApp-Klick danach zählt nicht zusätzlich. Eine echte Testanfrage über das Formular wurde **nicht** abgeschickt (sie würde als echte Anfrage bei Netlify ankommen).
+- „Cookie-Einstellungen“ im Seitenfuß öffnet das Banner; „Ablehnen“ widerruft die Einwilligung (Consent-Update „denied“).
+- Keine CSP-Verstöße durch die eigenen Skripte oder das Google-Tag. Die Konsole zeigt nur Meldungen der Netlify-Leiste für angemeldete Teammitglieder (gleich auf der Live-Seite, nicht vom Tracking).
+- Mit einer Test-Klick-ID werden in Google Ads keine Conversions gezählt; Google sieht nur, dass das Tag sendet.
+
 ## Getestet (19.12.2026, lokaler Build mit Test-ID `AW-TEST123`)
 
 - Ohne gclid: kein Banner, keine Anfrage an Google.
