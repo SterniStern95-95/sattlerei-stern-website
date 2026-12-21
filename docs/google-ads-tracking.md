@@ -1,6 +1,6 @@
 # Google-Ads-Conversion-Tracking – Konzept und Inbetriebnahme
 
-Stand: 19.12.2026. Vorbereitet im Zweig `google-ads-tracking`. **Nicht veröffentlicht.** Solange in `src/data/tracking.ts` keine Google-Ads-ID steht, ändert sich auf der Website nichts Sichtbares: kein Banner, kein Google-Skript, keine Cookies.
+Stand: 21.12.2026. Im Zweig `google-ads-tracking` (PR #9) **fertig zum Veröffentlichen**: Conversion-Aktionen im Konto angelegt, Tag-ID und Labels in `src/data/tracking.ts` eingetragen, Datenschutzerklärung ergänzt. Aktiv wird es erst mit dem Zusammenführen von PR #9. Notschalter: `googleAdsId` in `src/data/tracking.ts` auf `null` setzen – dann gibt es kein Banner, kein Google-Skript und keine Cookies.
 
 ## Was gemessen wird
 
@@ -27,22 +27,30 @@ Schutz vor Doppelzählung:
 - Die Content-Security-Policy bleibt streng: Ergänzt wurden nur die Google-Domains aus der offiziellen Liste (https://developers.google.com/tag-platform/security/guides/csp).
 
 **Rechtlich nicht geprüft.** Zu klären (am besten mit einem Datenschutz-Generator oder Anwalt):
-1. Ergänzung der Datenschutzerklärung (Vorschlag unten).
+1. Ergänzung der Datenschutzerklärung (umgesetzt in Abschnitt 7, nicht anwaltlich geprüft).
 2. Ob die gewählte Lösung (Banner nur für Anzeigenbesucher) für Ihren Fall ausreicht.
 3. Später: Offline-Conversions mit gespeicherter gclid brauchen eine eigene Rechtsgrundlage und einen Hinweis in der Datenschutzerklärung.
 
 ## Inbetriebnahme (Reihenfolge)
 
-1. In Google Ads unter **Ziele → Conversions** die Aktionen „Anfrage Formular“, „WhatsApp-Klick“, „Telefon-Klick“, „E-Mail-Klick“ anlegen (Kategorie, Wert und Zählung „Eine“ wie oben).
-2. Beim Einrichten „Google-Tag selbst installieren“ wählen. Dort stehen die **Tag-ID** (`AW-…`) und je Aktion das **Conversion-Label** (Teil nach dem `/`).
-3. Werte in `src/data/tracking.ts` eintragen.
-4. Datenschutzerklärung ergänzen (`src/pages/datenschutz.astro`, nur nach Ihrer Freigabe).
-5. Pull Request öffnen, Netlify-Vorschau prüfen:
-   - Vorschau-Adresse mit `?gclid=test` aufrufen → Banner erscheint.
-   - „Ablehnen“ → in den Entwicklertools (Netzwerk) keine Anfrage an `googletagmanager.com`.
-   - Neu laden mit `?gclid=test2` in einem privaten Fenster → „Zustimmen“ → Google Tag Assistant (tagassistant.google.com) zeigt das Tag.
-   - Testanfrage senden → genau eine Conversion „Anfrage Formular“.
-6. Erst danach zusammenführen (veröffentlichen).
+1. ✅ 21.12.2026: In Google Ads (Konto „Sattlerei Stern“, 629-621-4250) unter **Ziele → Conversions** angelegt:
+
+   | Aktion | Zielvorhaben | Primär/Sekundär | Wert | Zählung | Zeitraum | Label |
+   |---|---|---|---|---|---|---|
+   | Anfrage Formular | Lead-Formular senden | Primär | 60 € | Eine | 30 Tage | `yA1QCMvTvdEdEN6v2LpF` |
+   | WhatsApp-Klick | Kontakt | Primär | 30 € | Eine | 30 Tage | `frBlCM7TvdEdEN6v2LpF` |
+   | Telefon-Klick | Kontakt | Sekundär | 10 € | Eine | 30 Tage | `Ro_LCNHTvdEdEN6v2LpF` |
+   | E-Mail-Klick | Kontakt | Sekundär | 5 € | Eine | 30 Tage | `COyzCNTTvdEdEN6v2LpF` |
+   | KI-qualifizierte Anruf-Leads (Anruf-Asset, ab 60 Sek.) | Anruf-Leads | Primär | 60 € | Eine | 30 Tage | – (ohne Website-Code) |
+
+   Tag-ID: `AW-18645129182`. Die Werte sind Annahmen (relativ zueinander), keine echten Auftragswerte. **Erweiterte Conversions sind nicht aktiviert** (Google schlägt sie im Assistenten vor; dafür wäre eine Zustimmung zu weiteren Bedingungen nötig, und es würden gehashte Kundendaten übertragen).
+2. ✅ Tag-ID und Labels in `src/data/tracking.ts` eingetragen.
+3. ✅ Datenschutzerklärung ergänzt (`src/pages/datenschutz.astro`, Abschnitt 7 und Kurzfassung) – ohne anwaltliche Prüfung.
+4. ✅ Netlify-Vorschau geprüft (siehe unten).
+5. **Offen: Zusammenführen von PR #9 durch den Inhaber** – erst damit wird das Tracking live.
+6. Nach dem Veröffentlichen: In Google Ads unter Ziele → Conversions prüfen, dass der Status der vier Website-Aktionen innerhalb von 1–2 Tagen von „Inaktiv“ auf „Keine kürzlich erfassten Conversions“ bzw. „Aktiv“ wechselt. Das passiert erst, wenn ein Besucher zugestimmt hat.
+
+**Achtung:** Der Google-Ads-Assistent „Google-Tag einrichten“ zeigt für sattlerei-stern.de einen „auf der Website gefundenen“ Tag des Kontos **Bodenbeschichtung Nord** (AW-11260660676) an. Dieser Tag ist auf der Website nicht eingebaut (geprüft 21.12.2026). Den Vorschlag nicht übernehmen, sonst würden die Konten vermischt.
 
 ## Getestet (19.12.2026, lokaler Build mit Test-ID `AW-TEST123`)
 
@@ -53,7 +61,7 @@ Schutz vor Doppelzählung:
 - Telefon-Klick → Conversion „call“. WhatsApp-Klick nach Formular → nicht zusätzlich gezählt.
 - Keine CSP-Verstöße der eigenen Skripte. Das Laden von `gtag.js` selbst ließ sich in der Testumgebung nicht prüfen (kein Internetzugang) → mit Tag Assistant in der Netlify-Vorschau prüfen.
 
-## Vorschlag für die Datenschutzerklärung (Entwurf, nicht anwaltlich geprüft)
+## Ursprünglicher Vorschlag für die Datenschutzerklärung (umgesetzt und erweitert in `src/pages/datenschutz.astro`, Abschnitt 7 – nicht anwaltlich geprüft)
 
 > **Google Ads Conversion-Tracking**
 >

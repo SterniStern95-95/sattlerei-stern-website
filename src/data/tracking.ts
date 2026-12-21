@@ -1,31 +1,33 @@
 // ─────────────────────────────────────────────────────────────
-// Google-Ads-Conversion-Tracking (vorbereitet, Stand 19.12.2026)
+// Google-Ads-Conversion-Tracking (IDs eingetragen am 21.12.2026)
 //
-// Solange `googleAdsId` null ist, passiert NICHTS: kein Banner, kein
-// Google-Skript, keine Cookies. Erst wenn ID und Labels aus dem
-// Google-Ads-Konto eingetragen sind, wird das Einwilligungsbanner aktiv.
+// Konto: Google Ads „Sattlerei Stern“ (629-621-4250). Die Conversion-Aktionen
+// heißen dort „Anfrage Formular“, „WhatsApp-Klick“, „Telefon-Klick“ und
+// „E-Mail-Klick“ (Ziele → Conversions). Werte, Zählung „Eine“ und
+// primär/sekundär werden im Konto eingestellt, nicht hier.
+//
+// Steht `googleAdsId` auf null, passiert NICHTS: kein Banner, kein
+// Google-Skript, keine Cookies (Notschalter).
 //
 // Ohne Einwilligung lädt die Seite nie ein Google-Skript (Consent Mode v2,
 // Grundeinstellung „verweigert“). Formularinhalte, Namen oder Telefonnummern
-// werden nie an Google übertragen.
-//
-// Vor dem Einschalten: Datenschutzerklärung ergänzen (Vorschlag in
-// docs/google-ads-tracking.md) und Ablauf im Tag Assistant testen.
+// werden nie an Google übertragen (keine erweiterten Conversions).
+// Der Abschnitt „Google Ads“ in src/pages/datenschutz.astro gehört dazu.
 // ─────────────────────────────────────────────────────────────
 
 export const tracking = {
-  /** Google-Ads-Konto-Tag, z. B. 'AW-123456789' (Google Ads → Ziele → Conversions → Tag einrichten) */
-  googleAdsId: null as string | null,
-  /** Conversion-Labels (Teil nach dem Schrägstrich, z. B. 'AbC-dEfGhIjK'). Leer = wird nicht gemessen. */
+  /** Google-Ads-Konto-Tag (Google Ads → Ziele → Conversions → Ereignis-Snippet) */
+  googleAdsId: 'AW-18645129182' as string | null,
+  /** Conversion-Labels (Teil nach dem Schrägstrich). null = wird nicht gemessen. */
   labels: {
-    /** Primär: Formular erfolgreich gesendet (zählt nur nach erfolgreichem Versand) */
-    form: null as string | null,
-    /** Primär (vorläufig): Klick auf WhatsApp-Link */
-    whatsapp: null as string | null,
-    /** Sekundär: Klick auf Telefonnummer */
-    call: null as string | null,
-    /** Sekundär: Klick auf E-Mail-Adresse */
-    mail: null as string | null,
+    /** Primär, Wert 60: Formular erfolgreich gesendet (zählt nur nach erfolgreichem Versand) */
+    form: 'yA1QCMvTvdEdEN6v2LpF' as string | null,
+    /** Primär, Wert 30: Klick auf WhatsApp-Link */
+    whatsapp: 'frBlCM7TvdEdEN6v2LpF' as string | null,
+    /** Sekundär, Wert 10: Klick auf Telefonnummer */
+    call: 'Ro_LCNHTvdEdEN6v2LpF' as string | null,
+    /** Sekundär, Wert 5: Klick auf E-Mail-Adresse */
+    mail: 'COyzCNTTvdEdEN6v2LpF' as string | null,
   },
   /**
    * true = Banner erscheint nur bei Besuchern, die über eine Google-Anzeige kommen
