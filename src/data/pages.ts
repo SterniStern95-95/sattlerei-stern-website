@@ -29,17 +29,19 @@ export const services: Service[] = [
     short: 'Himmel hängt durch? Komplett neu bezogen – auch mit Schiebedach.' },
   { id: 'sitzheizung', label: 'Sitzheizung nachrüsten', href: '/sitzheizung-nachruesten', group: 'auto', icon: 'heat', price: 'sitzheizung',
     short: 'Heizmatten unter dem Bezug, Schalter nach Wunsch – unsichtbar eingebaut.' },
-  { id: 'neubezug', label: 'Autositze neu beziehen', href: '/leistungen#autositze-neu-beziehen', group: 'auto', icon: 'needle',
+  { id: 'neubezug', label: 'Autositze neu beziehen', href: '/autositze-neu-beziehen', group: 'auto', icon: 'needle',
     short: 'Komplett neue Bezüge in Leder, Alcantara oder Stoff – Naht und Farbe nach Wunsch.' },
-  { id: 'lenkrad', label: 'Lenkrad neu beziehen', href: '/leistungen#lenkrad', group: 'auto', icon: 'wheel', price: 'lenkrad',
+  { id: 'lenkrad', label: 'Lenkrad neu beziehen', href: '/lenkrad-neu-beziehen', group: 'auto', icon: 'wheel', price: 'lenkrad',
     short: 'Abgegriffenes Lenkrad in Leder oder Alcantara, auf Wunsch mit Ziernaht.' },
-  { id: 'verkleidung', label: 'Türverkleidung & Armaturenbrett', href: '/leistungen#tuerverkleidung-armaturenbrett', group: 'auto', icon: 'needle',
-    short: 'Türverkleidungen, Armlehnen, Mittelkonsole und Armaturenbrett neu bezogen.' },
+  { id: 'verkleidung', label: 'Innenraum veredeln', href: '/innenraum-veredeln', group: 'auto', icon: 'needle',
+    short: 'Armlehne, Schaltsack, Türverkleidungen, Armaturenbrett und Dachhimmel in Leder oder Alcantara.' },
   { id: 'teppich', label: 'Autoteppich erneuern', href: '/leistungen#autoteppich', group: 'auto', icon: 'needle',
     short: 'Neuer Fahrzeugteppich – für Alltagsauto, Camper und Oldtimer.' },
-  { id: 'camper', label: 'Camper & Transporter', href: '/leistungen#camper', group: 'fahrzeug', icon: 'van',
+  { id: 'camper', label: 'Camper & Transporter', href: '/camper-sitze', group: 'fahrzeug', icon: 'van',
     short: 'Sitze, Polster und Verkleidungen für Bulli, Crafter, Sprinter & Co.' },
-  { id: 'oldtimer', label: 'Oldtimer', href: '/leistungen#oldtimer', group: 'fahrzeug', icon: 'car',
+  { id: 'offroad', label: 'Offroad-Sonderanfertigungen', href: '/offroad-sonderanfertigungen', group: 'fahrzeug', icon: 'van',
+    short: 'Taschen, Schalterpanels, Halterungen und Innenausbau für Land Cruiser, Hilux und Grenadier.' },
+  { id: 'oldtimer', label: 'Oldtimer', href: '/oldtimer-innenausstattung', group: 'fahrzeug', icon: 'car',
     short: 'Sitze, Himmel, Teppich und Verkleidungen originalgetreu erneuert.' },
   { id: 'motorrad', label: 'Motorradsitze', href: '/leistungen#motorradsitz', group: 'mehr', icon: 'moto',
     short: 'Sitzbank neu beziehen oder umbauen – bequemer, höher oder tiefer.' },
@@ -56,33 +58,46 @@ export const svc = (id: string): Service => {
 };
 
 type NavChild = { label: string; href: string; note?: string };
-export type NavItem = { label: string; href: string; children?: NavChild[]; groups?: { title: string; items: NavChild[] }[] };
-
-const sitzNotes: Record<string, string> = {
-  seitenwange: 'Durchgescheuert, eingerissen', ledersitz: 'Risse, Brüche, Abrieb', stoff: 'Brandlöcher, Abrieb', polster: 'Eingesessene Sitzflächen',
-};
+export type NavItem = { label: string; href: string; children?: NavChild[]; groups?: { title: string; items: NavChild[] }[]; allLabel?: string; allHref?: string };
 
 export const nav: NavItem[] = [
   {
-    label: 'Sitzreparatur', href: '/sitzreparatur',
-    children: services.filter((s) => s.group === 'sitz').map((s) => ({ label: s.label, href: s.href, note: sitzNotes[s.id] })),
-  },
-  { label: 'Dachhimmel', href: '/dachhimmel-reparieren' },
-  {
-    label: 'Leistungen', href: '/leistungen',
+    label: 'Reparatur', href: '/sitzreparatur', allLabel: 'Alle Leistungen im Überblick', allHref: '/leistungen',
     groups: [
-      { title: 'Auto', items: services.filter((s) => s.group === 'auto' && s.id !== 'dachhimmel') },
-      { title: 'Fahrzeugtypen', items: services.filter((s) => s.group === 'fahrzeug') },
+      { title: 'Sitz', items: [{ label: 'Sitzreparatur im Überblick', href: '/sitzreparatur' }, ...services.filter((s) => s.group === 'sitz')] },
+      { title: 'Dach, Teppich & Komfort', items: [svc('dachhimmel'), svc('teppich'), svc('sitzheizung')] },
+    ],
+  },
+  {
+    label: 'Veredelung', href: '/innenraum-veredeln', allLabel: 'Referenzen ansehen', allHref: '/referenzen',
+    children: [
+      { label: 'Innenraum veredeln', href: '/innenraum-veredeln', note: 'Leder und Original-Alcantara' },
+      { label: 'Lenkrad neu beziehen', href: '/lenkrad-neu-beziehen', note: 'Von Hand genäht' },
+      { label: 'Autositze neu beziehen', href: '/autositze-neu-beziehen', note: 'Leder, Alcantara, Stoff' },
+      { label: 'Oldtimer', href: '/oldtimer-innenausstattung', note: 'Sitze, Himmel, Verkleidungen' },
+    ],
+  },
+  {
+    label: 'Camper & Offroad', href: '/camper-sitze', allLabel: 'Alle Leistungen im Überblick', allHref: '/leistungen',
+    groups: [
+      { title: 'Reisen & Gelände', items: [svc('camper'), svc('offroad')] },
       { title: 'Außerdem', items: services.filter((s) => s.group === 'mehr') },
     ],
   },
-  { label: 'Für Autohäuser', href: '/fuer-autohaeuser' },
+  { label: 'Referenzen', href: '/referenzen' },
+  { label: 'Preise', href: '/preise' },
   { label: 'Über uns', href: '/ueber-uns' },
   { label: 'Kontakt', href: '/kontakt' },
+];
+
+/** Zweite Ebene: oben in der dunklen Leiste (Desktop) und am Ende des Handy-Menüs */
+export const navSecondary: { label: string; href: string }[] = [
+  { label: 'Für Autohäuser', href: '/fuer-autohaeuser' },
+  { label: 'Ratgeber', href: '/ratgeber' },
 ];
 
 /** Seiten, die nicht in die Sitemap gehören (zusätzlich noindex) */
 export const noindexPaths = ['/danke', '/datenschutz', '/404', '/admin'];
 
-/** Ratgeber: Übersicht unter /ratgeber, Artikel in src/content/ratgeber/ (Link im Footer, Spalte „Sattlerei Stern“) */
+/** Ratgeber: Übersicht unter /ratgeber, Artikel in src/content/ratgeber/ (im Hauptmenü seit SEO-Step 5 und im Footer, Spalte „Sattlerei Stern“) */
 export const ratgeberHref = '/ratgeber';

@@ -10,7 +10,7 @@ const reparatur = [
   { label: 'Sitzreparatur', href: '/sitzreparatur' },
   ...services.filter((s) => ['seitenwange', 'ledersitz', 'dachhimmel', 'sitzheizung'].includes(s.id)),
 ];
-const neu = services.filter((s) => ['neubezug', 'lenkrad', 'verkleidung', 'camper', 'oldtimer', 'motorrad', 'boot', 'moebel'].includes(s.id));
+const neu = services.filter((s) => ['neubezug', 'lenkrad', 'verkleidung', 'camper', 'offroad', 'oldtimer', 'motorrad', 'boot', 'moebel'].includes(s.id));
 ---
 <footer class="footer">
   <div class="wrap footer-grid">
@@ -33,6 +33,8 @@ const neu = services.filter((s) => ['neubezug', 'lenkrad', 'verkleidung', 'campe
       <p class="f-title">Sattlerei Stern</p>
       <ul>
         <li><a href="/leistungen">Alle Leistungen</a></li>
+        <li><a href="/referenzen">Referenzen</a></li>
+        <li><a href="/preise">Preise &amp; Dauer</a></li>
         <li><a href="/fuer-autohaeuser">Für Autohäuser &amp; Werkstätten</a></li>
         <li><a href={ratgeberHref}>Ratgeber</a></li>
         <li><a href="/ueber-uns">Über uns</a></li>

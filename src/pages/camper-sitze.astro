@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Facts from '../components/Facts.astro';
+import Galerie from '../components/Galerie.astro';
+import FotoCheck from '../components/FotoCheck.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import { fotos, galerien } from '../data/fotos';
+import { site } from '../data/site';
+import { svc } from '../data/pages';
+import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
+
+// Eigene Leistungsseite (SEO-Step 3). Fakten: Leistungen-Seite (Sitze, Sitzbänke, Polster für Sitzgruppen und
+// Liegeflächen, Dachhimmel und Verkleidungen; VW T5/T6/T6.1, Crafter, Sprinter), Dachhimmel-Seite (Transporter,
+// Busse, Wohnmobile), Fotos des Inhabers (VW Crafter). Kein Ab-Preis hinterlegt.
+const path = '/camper-sitze';
+const url = abs(path);
+const title = 'Camper- & Transportersitze neu beziehen | Sattlerei Stern';
+const description = 'Sitze, Sitzbänke und Polster für Camper und Transporter neu beziehen – VW T5, T6, T6.1, Crafter, Sprinter. Festpreis nach Foto, Kaltenkirchen bei Hamburg.';
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Leistungen', path: '/leistungen' }, { name: 'Camper & Transporter', path }];
+const waText = 'Hallo Sattlerei Stern, es geht um Sitze und Polster in meinem Camper/Transporter. Fahrzeug: ';
+
+const facts = [
+  { k: 'Fahrzeuge', v: 'VW T5, T6, T6.1, Crafter, Sprinter, Busse und Wohnmobile' },
+  { k: 'Sitze', v: 'Fahrer- und Beifahrersitze, Sitzbänke' },
+  { k: 'Polster', v: 'Polster für Sitzgruppen und Liegeflächen' },
+  { k: 'Außerdem', v: 'Dachhimmel, Verkleidungen und Teppich' },
+  { k: 'Material', v: 'Leder, Kunstleder, Stoff oder Alcantara' },
+  { k: 'Preis', v: 'Festpreis nach Fotos und Absprache' },
+];
+
+const steps = [
+  { t: 'Fotos & Fahrzeug', d: 'Schicken Sie Fotos von Sitzen und Polstern und nennen Sie Fahrzeug, Baujahr und Ausbau.' },
+  { t: 'Umfang & Festpreis', d: 'Wir klären, was neu bezogen oder aufgepolstert werden soll, welches Material passt, und nennen einen Festpreis.' },
+  { t: 'Arbeit in der Werkstatt', d: 'Sitze und Polster werden ausgebaut, neu bezogen und bei Bedarf mit neuem Schaumstoff aufgebaut.' },
+  { t: 'Einbau & Abholung', d: 'Alles wird wieder eingebaut und geprüft. Wann Sie Ihr Fahrzeug abholen, stimmen wir vorher mit Ihnen ab.' },
+];
+
+const faqs: Faq[] = [
+  { q: 'Für welche Camper und Transporter arbeiten Sie?',
+    a: 'Zum Beispiel für VW T5, T6 und T6.1, Crafter und Sprinter, aber auch für andere Transporter, Busse und Wohnmobile. Schicken Sie uns Fotos, dann sagen wir Ihnen, was bei Ihrem Fahrzeug möglich ist.' },
+  { q: 'Was kostet es, die Sitze im Camper neu zu beziehen?',
+    a: 'Das hängt davon ab, wie viele Sitze und Polster es sind, welches Material Sie wählen und ob der Schaumstoff erneuert werden muss. Nach Fotos und einer kurzen Absprache bekommen Sie einen Festpreis, bevor wir anfangen.' },
+  { q: 'Können Sie auch die Polster der Sitzgruppe und Liegefläche machen?',
+    a: 'Ja. Wir beziehen Polster für Sitzgruppen und Liegeflächen neu. Ist der Schaumstoff durchgelegen, bauen wir ihn neu auf, damit Sie wieder bequem sitzen und liegen.' },
+  { q: 'Machen Sie auch den Dachhimmel im Transporter?',
+    a: 'Ja, auch in Transportern, Bussen und Wohnmobilen. Welche Teile bezogen werden sollen, klären wir anhand von Fotos.' },
+  { q: 'Muss ich das ganze Fahrzeug bringen?',
+    a: 'Das hängt davon ab, was gemacht werden soll. Ob wir am Fahrzeug arbeiten oder ob Sie ausgebaute Polster vorbeibringen können, besprechen wir vorher mit Ihnen.' },
+  { q: 'Wie lange dauert es?',
+    a: 'Das hängt vom Umfang ab. Wie lange wir Ihr Fahrzeug oder Ihre Polster brauchen, sagen wir Ihnen zusammen mit dem Festpreis.' },
+  { q: 'Welches Material ist im Camper am praktischsten?',
+    a: 'Kunstleder lässt sich leicht abwischen und ist unempfindlich gegen Sand und Feuchtigkeit. Leder ist sehr langlebig, Stoff wirkt wohnlicher und ist angenehm zum Liegen. Wir beraten Sie, was zu Ihrer Nutzung passt.' },
+];
+---
+<Base {title} {description} {crumbs} {waText}
+  schema={[serviceSchema(url, 'Sitze und Polster für Camper und Transporter', description, 'Fahrzeuginnenausstattung'), faqSchema(faqs, url)]}>
+  <PageHero h1="Sitze und Polster für Camper und Transporter" {crumbs} {waText}
+    photo={{ single: fotos['leistungen-camper'], alt: 'Camper-Innenraum mit neu bezogenen Sitzen' }}
+    chips={['VW T5 / T6 / T6.1', 'Crafter', 'Sprinter', 'Wohnmobile']}>
+    <p>Im Camper wird gefahren, gesessen, gegessen und geschlafen. Das sieht man den Sitzen und Polstern nach ein paar Jahren an.</p>
+    <p>Wir beziehen Fahrer- und Beifahrersitze, Sitzbänke und die Polster von Sitzgruppen und Liegeflächen neu – auch mit neuem Schaumstoff, wenn er durchgelegen ist.</p>
+  </PageHero>
+
+  <Facts title="Camper und Transporter auf einen Blick" items={facts} />
+
+  <section class="section soft" aria-labelledby="h-beansprucht">
+    <div class="wrap prose">
+      <h2 id="h-beansprucht">Was im Camper besonders beansprucht wird</h2>
+      <p>Ein Wohnmobil oder ausgebauter Bus wird anders genutzt als ein Pkw. Die Sitze im Fahrerhaus sind oft gedreht und dienen als Teil der Sitzgruppe. Die Sitzbank wird zum Bett, auf den Polstern wird gesessen, gelegen und manchmal auch gegessen. Sand, Sonnencreme und nasse Kleidung kommen dazu, und im Winter sammelt sich Feuchtigkeit im Innenraum.</p>
+      <p>Typische Folgen sind Bezüge mit abgewetzten Kanten und Flecken, aufgeplatzte Nähte und Polster, die so durchgelegen sind, dass man die Unterlage spürt. Bei den Fahrersitzen ist wie im Pkw meist die Wange an der Einstiegsseite zuerst durch.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-was">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-was">Was wir im Camper und Transporter machen</h2>
+        <p class="lead">Vom einzelnen Fahrersitz bis zum kompletten Wohnbereich – Sie entscheiden, was erneuert wird.</p>
+      </div>
+      <div class="grid-cards">
+        <div class="card"><span class="card-icon"><Icon name="seat" /></span><h3>Fahrerhaus</h3><p>Fahrer- und Beifahrersitze neu beziehen oder reparieren, zum Beispiel eine durchgescheuerte Seitenwange.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="van" /></span><h3>Sitzbank & Sitzgruppe</h3><p>Sitzbänke und Polster der Sitzgruppe neu beziehen, auf Wunsch passend zu den Fahrerhaussitzen.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="check" /></span><h3>Liegeflächen</h3><p>Polster für Bett und Liegeflächen neu beziehen und durchgelegenen Schaumstoff ersetzen.</p></div>
+        <a class="card" href={svc('dachhimmel').href}><span class="card-icon"><Icon name="roof" /></span><h3>Himmel, Verkleidung, Teppich</h3><p>Dachhimmel, Verkleidungen und Fahrzeugteppich erneuern – damit der ganze Innenraum zusammenpasst.</p><span class="card-foot"><span>Zum Dachhimmel</span><Icon name="arrow" /></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="h-material">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 id="h-material">Das richtige Material für unterwegs</h2>
+        <p>Im Camper kommt es weniger auf Glanz als auf Alltagstauglichkeit an. Welches Material passt, hängt davon ab, wie Sie Ihr Fahrzeug nutzen:</p>
+        <ul>
+          <li><strong>Kunstleder</strong> ist abwischbar und unempfindlich gegen Sand, Feuchtigkeit und Hundehaare.</li>
+          <li><strong>Leder</strong> ist sehr langlebig und wertig, braucht aber regelmäßige Pflege.</li>
+          <li><strong>Stoff</strong> wirkt wohnlich und ist zum Liegen angenehm, nimmt aber eher Flecken auf.</li>
+          <li><strong>Alcantara</strong> ist weich und griffig, etwa für die Mittelbahnen der Sitze.</li>
+        </ul>
+        <p>Auch Kombinationen sind möglich, etwa robuste Seiten und eine weichere Sitzfläche. In einem VW Crafter haben wir zum Beispiel die Sitze in beigem Leder mit Steppmuster und das Lenkrad passend dazu neu bezogen, zu sehen auf dem Foto oben. Das Foto in diesem Abschnitt zeigt das Fahrerhaus eines Crafter mit Armaturenbrett und Verkleidungen in hellem Leder.</p>
+      </div>
+      <Photo foto={fotos['leistungen-tuerverkleidung-armaturenbrett']} alt="Cockpit eines VW Crafter mit neu bezogenem Armaturenbrett" ratio="4 / 3" sizes="(max-width: 900px) 100vw, 440px" caption="VW Crafter: Armaturenbrett, Verkleidungen und Lenkrad in hellem Leder" />
+    </div>
+  </section>
+
+  <Blocks kind="steps" title="So läuft es ab" items={steps} />
+
+  <section class="section soft" aria-labelledby="h-preis">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 id="h-preis">Was kostet es, Camper-Sitze und Polster neu zu beziehen?</h2>
+        <p>Jeder Ausbau ist anders, deshalb nennen wir den Preis nach Fotos als Festpreis – bevor wir anfangen und ohne Überraschungen auf der Rechnung. Den größten Einfluss haben</p>
+        <ul>
+          <li>die <strong>Anzahl</strong> der Sitze und Polster,</li>
+          <li>die <strong>Größe und Form</strong> der Polster, etwa bei Liegeflächen und Eckbänken,</li>
+          <li>das <strong>Material</strong>,</li>
+          <li>ob der <strong>Schaumstoff</strong> erneuert werden muss,</li>
+          <li>die <strong>Gestaltung</strong>, zum Beispiel Steppmuster oder Ziernähte.</li>
+        </ul>
+        <h3>Tipp: vor der Saison planen</h3>
+        <p>Wer im Frühjahr losfahren möchte, meldet sich am besten schon im Winter. Dann bleibt genug Zeit für Beratung, Material und Termin, ohne dass die Reiseplanung leidet.</p>
+      </div>
+      <FotoCheck {waText}
+        items={['Fotos aller Sitze und Polster, die erneuert werden sollen', 'Fahrzeug, Baujahr und Art des Ausbaus', 'Wenn möglich: ungefähre Maße der Polster', 'Ihr Wunsch für Material und Farbe']}
+        note="Über das Formular können Sie bis zu fünf Fotos auf einmal schicken." />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-region">
+    <div class="wrap prose">
+      <h2 id="h-region">Camper und Transporter – Werkstatt in Kaltenkirchen bei Hamburg</h2>
+      <p>Unsere Werkstatt in der {site.street} in {site.city} liegt nahe der A7, gut erreichbar aus Hamburg, Norderstedt, Neumünster oder Bad Segeberg. Den Termin stimmen wir so ab, dass Ihr Fahrzeug nicht länger als nötig stillsteht.</p>
+      <p>Hängt bei Ihrem Fahrzeug auch der Himmel durch, lesen Sie weiter unter <a href={svc('dachhimmel').href}>Dachhimmel reparieren</a>. Neue Böden fertigen wir unter <a href={svc('teppich').href}>Autoteppich erneuern</a>, und wenn nur die Wange am Fahrersitz durch ist, hilft unsere Seite zur <a href={svc('seitenwange').href}>Reparatur der Seitenwange</a>.</p>
+    </div>
+  </section>
+
+  <Galerie id="galerie" soft title="Camper und Wohnmobile aus unserer Werkstatt" items={galerien.camper}
+    lead="Fahrerhaussitze, Sitzgruppe und Wandpolster in Möbelstoff – oder das ganze Fahrerhaus in Leder und Alcantara." />
+  <section class="section" aria-labelledby="h-offroad">
+    <div class="wrap offroad-teaser">
+      <Photo foto={galerien.innenausbau[0].foto} alt="Toyota Land Cruiser GRJ 78 mit Aufstelldach unterwegs" ratio="4 / 3" sizes="(max-width: 900px) 100vw, 520px" />
+      <div class="stack">
+        <h2 id="h-offroad">Geländewagen und Overlander</h2>
+        <p class="lead">Taschen nach Maß, Schalterpanels, Halterungen und der komplette Innenausbau für Toyota Land Cruiser, Hilux und Ineos Grenadier haben eine eigene Seite.</p>
+        <p><a class="more" href="/offroad-sonderanfertigungen">Zu den Offroad-Sonderanfertigungen <Icon name="arrow" /></a></p>
+      </div>
+    </div>
+  </section>
+  <Blocks kind="faq" title="Häufige Fragen zu Camper und Transporter" items={faqs} soft />
+  <Blocks kind="related" title="Weitere Arbeiten im Innenraum" ids={['dachhimmel', 'teppich', 'neubezug', 'verkleidung']} />
+  <Blocks kind="cta" title="Polster im Camper durch?" text={`Fotos schicken, Festpreis bekommen. Werkstatt in ${site.city} an der A7 – ${site.hoursShort}.`} {waText} />
+</Base>
+
+<style>
+  .offroad-teaser { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
+  @media (max-width: 900px) { .offroad-teaser { grid-template-columns: 1fr; gap: 24px; } }
+  .two-col { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .two-col > :global(.fcheck) { position: sticky; top: 100px; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .two-col > :global(.fcheck) { position: static; } }
+</style>

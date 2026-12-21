@@ -2,11 +2,14 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Blocks from '../components/Blocks.astro';
+import Facts from '../components/Facts.astro';
+import FotoCheck from '../components/FotoCheck.astro';
 import Icon from '../components/Icon.astro';
 import InfoCard from '../components/InfoCard.astro';
 import Refs from '../components/Refs.astro';
 import { fotos } from '../data/fotos';
-import { site, priceText, preisSatz } from '../data/site';
+import { site, prices, priceText, preisSatz, dauer } from '../data/site';
+import { svc } from '../data/pages';
 import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
 
 const path = '/seitenwange-reparieren';
@@ -15,6 +18,16 @@ const title = 'Seitenwange am Autositz reparieren | Sattlerei Stern';
 const description = 'Seitenwange am Fahrersitz durchgescheuert oder eingerissen? Wir ersetzen nur das kaputte Teil – Leder, Stoff oder Alcantara. Kaltenkirchen bei Hamburg.';
 const crumbs = [{ name: 'Start', path: '/' }, { name: 'Sitzreparatur', path: '/sitzreparatur' }, { name: 'Seitenwange', path }];
 const waText = 'Hallo Sattlerei Stern, die Seitenwange an meinem Autositz ist beschädigt. Ich schicke Ihnen Fotos – Fahrzeug: ';
+const ratgeberSeitenwange = '/ratgeber/seitenwange-eingerissen-reparieren-oder-neu-beziehen';
+
+const facts = [
+  { k: 'Preis', v: `${priceText('seitenwange')} – Festpreis nach Foto` },
+  { k: 'Dauer', v: `In der Regel ${dauer.sitzreparatur}, Sie können bei uns warten` },
+  { k: 'Was erneuert wird', v: 'Nur die Seitenwange, bei Bedarf mit dem Polster darunter' },
+  { k: 'Materialien', v: 'Glattleder, Nappa, perforiertes Leder, Kunstleder, Stoff, Alcantara' },
+  { k: 'Typischer Sitz', v: 'Fahrersitz, äußere Wange der Sitzfläche – oft bei Sportsitzen' },
+  { k: 'Termin', v: `Nach Vereinbarung, ${site.hoursShort}` },
+];
 
 const steps = [
   { t: 'Foto & Festpreis', d: 'Sie schicken ein Foto der Wange und nennen Fahrzeug und Material. Sie bekommen einen Festpreis und einen Termin.' },
@@ -25,39 +38,53 @@ const steps = [
 
 const faqs: Faq[] = [
   { q: 'Wie lange dauert die Reparatur einer Seitenwange?',
-    a: 'In der Regel rund zwei Stunden. In der Zeit können Sie bei uns im Warteraum warten. Damit Material und Zeit bereitstehen, vereinbaren wir vorher einen Termin.' },
-  { q: 'Sieht man hinterher, dass repariert wurde?',
-    a: 'Bei Stoff, Alcantara und neuerem Leder ist das neue Teil meist kaum vom Rest zu unterscheiden. Bei älterem Leder, das nachgedunkelt oder verblichen ist, kann ein Farbunterschied bleiben – das sagen wir Ihnen vorher ehrlich und zeigen Ihnen die Materialprobe.' },
-  { q: 'Mein Sitz hat eine Sitzheizung – geht das trotzdem?',
-    a: 'Ja. Heizmatten und Sensoren bleiben erhalten.' },
-  { q: 'Lohnt sich die Reparatur vor der Leasingrückgabe?',
-    a: 'Häufig ja: Schäden am Sitz werden bei der Rückgabe in Rechnung gestellt. Eine fachgerechte Teilreparatur ist in vielen Fällen günstiger. Ob die Stelle später auffällt, hängt vor allem vom Zustand des übrigen Bezugs ab – das sagen wir Ihnen vorher ehrlich. Schicken Sie uns ein Foto, dann können Sie vergleichen.' },
+    a: 'Meist ist die neue Wange in rund zwei Stunden fertig. Wenn Sie möchten, warten Sie so lange bei uns. Wir vereinbaren vorher einen Termin, damit das passende Material bereitliegt.' },
   { q: 'Was kostet die Reparatur einer Seitenwange?',
-    a: `${preisSatz('seitenwange', 'Die Reparatur einer Seitenwange')}Der genaue Preis hängt vom Material, von der Größe des Schadens und vom Polster darunter ab. Schicken Sie uns ein Foto – Sie bekommen einen Festpreis, bevor wir anfangen.` },
+    a: `${preisSatz('seitenwange', 'Die Reparatur einer Seitenwange')}Der genaue Preis hängt vom Material, von der Größe des Schadens und vom Polster darunter ab. Mit einem Foto der Wange nennen wir Ihnen den Festpreis vorab.` },
+  { q: 'Fällt die neue Wange neben dem alten Bezug auf?',
+    a: 'Bei Stoff, Alcantara und neuerem Leder kaum. Bei älterem Leder, das nachgedunkelt oder verblichen ist, kann ein Farbunterschied bleiben. Deshalb zeigen wir Ihnen vorher die Materialprobe, und Sie entscheiden, ob Ihnen das so passt.' },
+  { q: 'Mein Sitz hat eine Sitzheizung – geht das trotzdem?',
+    a: 'Ja. Die Heizmatte bleibt erhalten. Wir lösen den Bezug vorsichtig und ziehen ihn nach der Reparatur wieder darüber.' },
+  { q: 'Hält die neue Wange so lange wie das Original?',
+    a: 'Die Wange besteht aus neuem Material und ist fachgerecht eingenäht. Ist der Schaumstoff darunter eingedrückt, bauen wir ihn mit auf, damit der Bezug nicht gleich wieder stärker arbeitet. Wie lange sie hält, hängt dann wie beim Original vor allem vom Ein- und Aussteigen und von der Pflege ab.' },
+  { q: 'Sollte ich die Wange vor der Leasingrückgabe reparieren lassen?',
+    a: 'Häufig ja. Eine durchgescheuerte oder eingerissene Wange geht über normale Gebrauchsspuren hinaus und wird bei der Rückgabe meist berechnet. Schicken Sie uns rechtzeitig ein Foto, dann können Sie unseren Festpreis vergleichen.' },
   { q: 'Wie beuge ich neuen Schäden an der Wange vor?',
-    a: 'Beim Einsteigen möglichst nicht über die Wange rutschen, Leder regelmäßig reinigen und pflegen, damit es nicht austrocknet, und Nieten oder Werkzeug in Gesäßtaschen vermeiden – sie scheuern die Wange besonders schnell durch.' },
+    a: 'Rutschen Sie beim Einsteigen möglichst nicht über die Wange: erst setzen, dann die Beine ins Auto drehen. Nehmen Sie Werkzeug und Schlüssel aus den Gesäßtaschen. Und pflegen Sie Leder regelmäßig, dann bleibt es länger geschmeidig.' },
 ];
 ---
 <Base {title} {description} {crumbs} {waText}
-  schema={[serviceSchema(url, 'Seitenwange am Autositz reparieren', description, 'Autositz-Reparatur'), faqSchema(faqs, url)]}>
+  schema={[serviceSchema(url, 'Seitenwange am Autositz reparieren', description, 'Autositz-Reparatur', prices.seitenwange), faqSchema(faqs, url)]}>
   <PageHero h1="Seitenwange am Autositz reparieren" {crumbs} {waText}
     photo={{ vorher: fotos['seitenwange-hero-vorher'], nachher: fotos['seitenwange-hero-nachher'], alt: 'Seitenwange am Fahrersitz' }}
     chips={['Leder', 'Kunstleder', 'Stoff', 'Alcantara', priceText('seitenwange')]}>
-    <p>Die äußere Seitenwange des Fahrersitzes bekommt am meisten ab: Bei jedem Ein- und Aussteigen rutscht man darüber. Irgendwann ist sie durchgescheuert, eingerissen oder der Schaumstoff darunter gibt nach.</p>
+    <p>An keiner Stelle wird ein Autositz so stark beansprucht wie an der äußeren Wange des Fahrersitzes. Wer einsteigt, rutscht darüber – jeden Tag, oft mehrmals. Mit der Zeit scheuert sie durch, reißt ein oder verliert ihre Form, weil der Schaumstoff nachgibt.</p>
     <p>Wir ersetzen genau dieses Teil – passend zu Material, Farbe und Naht des restlichen Sitzes. Den kompletten Bezug brauchen Sie dafür nicht.</p>
   </PageHero>
 
-  <section class="section" aria-labelledby="h-schaeden">
+  <Facts title="Seitenwange reparieren auf einen Blick" items={facts} />
+
+  <section class="section soft" aria-labelledby="h-schaeden">
     <div class="wrap">
       <div class="sec-head">
         <h2 id="h-schaeden">Typische Schäden an der Seitenwange</h2>
-        <p class="lead">Fast immer betroffen: die linke Wange der Sitzfläche am Fahrersitz. Bei Sportsitzen mit hohen Wangen geht es oft schneller.</p>
+        <p class="lead">Fast immer trifft es die linke Wange der Sitzfläche am Fahrersitz – bei Sportsitzen mit ihren hohen Wangen meist früher als bei normalen Sitzen.</p>
       </div>
       <div class="grid-cards">
-        <InfoCard icon="seat" photo={fotos['seitenwange-gescheuert']} title="Durchgescheuert" text="Bei Leder verschwindet zuerst die Narbung und die Farbe, dann reißt die Oberfläche. Bei Stoff lösen sich die Fäden, bis das Polster durchschaut." />
-        <InfoCard icon="needle" photo={fotos['seitenwange-riss']} title="Eingerissen oder Naht offen" text="Ausgetrocknetes Leder bricht an Knickstellen, Nähte geben nach. Je länger man wartet, desto weiter läuft der Riss." />
-        <InfoCard icon="shield" photo={fotos['seitenwange-polster']} title="Polster eingedrückt" text="Der Schaumstoff in der Wange zerbröselt. Die Wange verliert ihre Form und gibt in Kurven keinen Halt mehr." />
+        <InfoCard icon="seat" photo={fotos['seitenwange-gescheuert']} title="Durchgescheuert" text="Leder verliert zuerst Narbung und Farbe, bevor die Oberfläche aufreißt. Bei Stoff werden die Fäden dünn und reißen, bis man den Schaumstoff sieht." />
+        <InfoCard icon="needle" photo={fotos['seitenwange-riss']} title="Eingerissen oder Naht offen" text="Trockenes Leder bricht dort, wo es sich ständig knickt, und Nähte lösen sich unter Zug. Ein offener Riss wird mit jeder Fahrt länger." />
+        <InfoCard icon="shield" photo={fotos['seitenwange-polster']} title="Polster eingedrückt" text="Zerbröselt der Schaum unter dem Bezug, sackt die Wange ein. Sie sieht unförmig aus und stützt in Kurven nicht mehr." />
       </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-warum">
+    <div class="wrap prose">
+      <h2 id="h-warum">Warum gerade die Seitenwange verschleißt</h2>
+      <p>Beim Einsteigen setzt man sich selten mittig auf den Sitz. Man stützt sich ab, rutscht mit dem Gesäß über die äußere Wange und dreht sich dann in die Sitzfläche. Diese Bewegung wiederholt sich bei jeder Fahrt, oft mehrmals am Tag. Dazu kommen Nieten an Jeans, Gürtel, Schlüssel und Werkzeug in den Taschen, die wie Schleifpapier wirken.</p>
+      <p>Sportsitze trifft es besonders: Ihre Wangen sind höher und fester gepolstert, damit sie in Kurven Halt geben. Genau deshalb steht die Wange beim Einsteigen im Weg und wird stärker belastet. Bei Leder kommt hinzu, dass es an dieser Stelle ständig geknickt wird. Trocknet es aus, bricht es zuerst in den Knickfalten.</p>
+      <h3>Warum Sie nicht zu lange warten sollten</h3>
+      <p>Ein Riss in der Wange bleibt nicht stehen. Jede Bewegung zieht ihn weiter auf, und durch die offene Stelle reibt der Schaumstoff direkt an der Kleidung. Er bröselt dann aus, und die Wange verliert ihre Form. Kommen Sie früh, reicht oft der Ersatz des Bezugsteils. Später muss meist auch das Polster neu aufgebaut werden.</p>
     </div>
   </section>
 
@@ -67,17 +94,17 @@ const faqs: Faq[] = [
     <div class="wrap two-col">
       <div class="prose">
         <h2 id="h-material">Material und Farbe: passend zum Rest des Sitzes</h2>
-        <p>Für das neue Teil suchen wir ein Material, das in Art, Farbe, Oberfläche und Stärke zum vorhandenen Bezug passt – <strong>Glattleder, Nappa, perforiertes Leder, Kunstleder, Stoff oder Alcantara</strong>. Auch Ziernähte und Steppungen werden nachgearbeitet.</p>
+        <p>Das neue Teil soll aussehen, als wäre es immer da gewesen. Deshalb wählen wir das Material nach Art, Farbton, Oberfläche und Stärke passend zum vorhandenen Bezug aus – ob <strong>Glattleder, Nappa, perforiertes Leder, Kunstleder, Stoff oder Alcantara</strong>. Ziernähte und Steppungen übernehmen wir vom Original.</p>
         <p>Bei älteren Ledersitzen ist das Originalleder oft nachgedunkelt oder verblichen. Wir zeigen Ihnen vorher, wie nah das neue Material herankommt – damit Sie wissen, was Sie bekommen.</p>
         <h2>Was kostet die Reparatur einer Seitenwange?</h2>
-        <p>Den Preis nennen wir Ihnen nach einem Foto als Festpreis. Er hängt vor allem davon ab,</p>
+        <p>{preisSatz('seitenwange', 'Die Reparatur einer Seitenwange')}Nach einem Foto nennen wir Ihnen den Festpreis. In ihn fließen vor allem diese Punkte ein:</p>
         <ul>
-          <li>aus welchem <strong>Material</strong> der Sitz ist (Stoff, Kunstleder, Leder, Alcantara),</li>
-          <li>wie <strong>groß</strong> der Schaden ist – nur die Wange oder auch Teile der Sitzfläche,</li>
-          <li>ob das <strong>Polster</strong> darunter erneuert werden muss,</li>
-          <li>wie der Sitz <strong>aufgebaut</strong> ist (Sportsitz, Sitzheizung, Belüftung, elektrische Verstellung).</li>
+          <li>das <strong>Material</strong> des Sitzes – Stoff, Kunstleder, Leder oder Alcantara,</li>
+          <li>die <strong>Größe</strong> des Schadens, also nur die Wange oder auch angrenzende Teile der Sitzfläche,</li>
+          <li>der Zustand des <strong>Schaumstoffs</strong> in der Wange,</li>
+          <li>der <strong>Aufbau</strong> des Sitzes, etwa bei Sportsitzen, Sitzheizung, Belüftung oder elektrischer Verstellung.</li>
         </ul>
-        <p>Zum Vergleich: Ein kompletter neuer Originalbezug vom Hersteller ist in der Regel deutlich teurer als der Ersatz eines Teilstücks.</p>
+        <p>Ein neuer Originalbezug vom Hersteller für den ganzen Sitz kostet in der Regel deutlich mehr als das einzelne Teilstück.</p>
       </div>
       <aside class="compare" aria-labelledby="h-vergleich">
         <h2 id="h-vergleich" class="compare-h">Reparatur oder neuer Bezug?</h2>
@@ -96,9 +123,32 @@ const faqs: Faq[] = [
             <li><Icon name="check" />Einheitliches, neues Gesamtbild</li>
             <li><Icon name="check" />Wunschfarbe und eigene Naht möglich</li>
           </ul>
-          <a class="more" href="/leistungen#autositze-neu-beziehen">Autositze neu beziehen <Icon name="arrow" /></a>
+          <a class="more" href={svc('neubezug').href}>Autositze neu beziehen <Icon name="arrow" /></a>
         </div>
+        <p class="muted compare-note">Ausführlich abgewogen im Ratgeber: <a href={ratgeberSeitenwange}>Seitenwange eingerissen – reparieren oder neu beziehen?</a></p>
       </aside>
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="h-leasing">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 id="h-leasing">Seitenwange vor der Leasingrückgabe reparieren</h2>
+        <p>Bei der Rückgabe eines Leasingfahrzeugs wird der Zustand meist von einem Gutachter geprüft. Normale Gebrauchsspuren sind in der Regel kein Problem. Risse, Löcher und durchgescheuerte Stellen gelten dagegen häufig als Schaden und werden in Rechnung gestellt. Die Seitenwange am Fahrersitz gehört zu den Stellen, an denen das am häufigsten vorkommt.</p>
+        <p>Ob sich die Reparatur für Sie lohnt, sehen Sie am einfachsten im Vergleich: Schicken Sie uns ein Foto, und Sie bekommen einen Festpreis. Den können Sie neben die mögliche Forderung legen. Am besten melden Sie sich einige Wochen vor dem Rückgabetermin, dann bleibt genug Zeit für den Termin.</p>
+        <p>Ob die reparierte Stelle später auffällt, hängt vor allem vom Zustand des übrigen Bezugs ab. Bei einem gepflegten, nicht allzu alten Sitz ist das neue Teil meist kaum zu erkennen. Das sagen wir Ihnen ehrlich, bevor Sie sich entscheiden. Worauf es bei der Rückgabe sonst noch ankommt, lesen Sie in unserem Ratgeber <a href="/ratgeber/leasingrueckgabe-sitzschaeden-reparieren">Leasingrückgabe: Sitzschäden vorher reparieren lassen?</a></p>
+      </div>
+      <FotoCheck {waText}
+        items={['Ein Foto vom ganzen Fahrersitz', 'Eine Nahaufnahme der Wange bei Tageslicht', 'Fahrzeugmodell und Baujahr', 'Falls bekannt: Material und ob eine Sitzheizung verbaut ist']}
+        note="Über das Formular können Sie bis zu fünf Fotos auf einmal schicken." />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-region">
+    <div class="wrap prose">
+      <h2 id="h-region">Seitenwange reparieren in Kaltenkirchen – für Hamburg und Umgebung</h2>
+      <p>Die Reparatur einer Seitenwange dauert in der Regel rund zwei Stunden. Sie können das Auto also morgens vorbeibringen, bei uns im Warteraum warten und mit repariertem Sitz weiterfahren. Unsere Werkstatt in der {site.street} liegt an der A7, aus Hamburg, Norderstedt, Henstedt-Ulzburg oder Neumünster sind Sie schnell bei uns. Unsere Kunden kommen aus einem Umkreis von etwa 50 Kilometern, mit Fahrzeugen aller Marken – zum Beispiel haben wir Wangen an einer Mercedes E-Klasse und an einem VW Golf 4 erneuert, wie die Vorher-Nachher-Fotos auf dieser Seite zeigen.</p>
+      <p>Ist neben der Wange auch die Sitzfläche gerissen oder das Leder rundherum brüchig, lesen Sie weiter bei <a href={svc('ledersitz').href}>Ledersitz reparieren</a>. Einen Überblick über alle Schäden am Sitz finden Sie unter <a href="/sitzreparatur">Sitzreparatur</a>.</p>
     </div>
   </section>
 
@@ -112,6 +162,8 @@ const faqs: Faq[] = [
   .two-col { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: start; }
   .compare { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 100px; }
   .compare-h { font-size: 28px; }
+  .compare-note { font-size: 15px; }
+  .compare-note a { color: var(--accent); font-weight: 600; }
   .opt { border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px; border-top: 5px solid var(--accent); }
   .opt-rep { border-top-color: var(--wa); }
   .opt h3 { font-size: 22px; }

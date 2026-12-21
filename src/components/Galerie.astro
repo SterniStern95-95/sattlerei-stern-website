@@ -1,0 +1,54 @@
+---
+// Fotos eigener Arbeiten zu einer Leistung, mit Bildunterschrift „Fahrzeug – Arbeit“.
+// Die Einträge stehen in src/data/fotos.ts unter `galerien`. Einleitung als Text (lead) oder mit Links über den Slot „lead“.
+// Auf dem Handy liegen die Fotos nebeneinander und werden gewischt – das spart Scroll-Länge.
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import type { GalerieBild } from '../data/fotos';
+interface Props { title: string; lead?: string; items: GalerieBild[]; soft?: boolean; dark?: boolean; id: string; more?: { href: string; label: string } }
+const { title, lead, items, soft = false, dark = false, id, more } = Astro.props;
+const bilder = items.filter((b) => !!b.foto.src);
+---
+{bilder.length > 0 && (
+  <section class:list={['section', { soft, dark }]} aria-labelledby={`${id}-h`} id={id}>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id={`${id}-h`}>{title}</h2>
+        {Astro.slots.has('lead') ? <p class="lead"><slot name="lead" /></p> : lead && <p class="lead">{lead}</p>}
+      </div>
+      <div class:list={['galerie', { zwei: bilder.length === 4 }]} role="group" aria-label={`${title} – ${bilder.length} Fotos`} tabindex="0">
+        {bilder.map((b) => (
+          <figure>
+            <Photo foto={b.foto} alt={b.foto.alt ?? `${b.fahrzeug}: ${b.titel}`} ratio="4 / 3" sizes="(max-width: 700px) 84vw, (max-width: 1100px) 50vw, 380px" />
+            <figcaption><strong>{b.fahrzeug}</strong> – {b.titel}</figcaption>
+          </figure>
+        ))}
+      </div>
+      {bilder.length > 1 && <p class="swipe-hint" aria-hidden="true">{bilder.length} Fotos – zum Blättern wischen</p>}
+      {more && <p class="gal-more"><a class="more" href={more.href}>{more.label} <Icon name="arrow" /></a></p>}
+    </div>
+  </section>
+)}
+<style>
+  .galerie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .galerie.zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .galerie figure { margin: 0; }
+  .galerie figcaption { margin-top: 10px; font-size: .95rem; line-height: 1.45; }
+  .dark .galerie figcaption { color: var(--on-dark); }
+  .dark .galerie figcaption strong { color: #fff; }
+  .dark :global(.lead) { color: var(--on-dark); }
+  .dark :global(.more) { color: #F0A27A; }
+  .swipe-hint { display: none; }
+  .gal-more { margin-top: 28px; }
+  @media (max-width: 1100px) { .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) {
+    .galerie, .galerie.zwei { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px;
+      margin-inline: -24px; padding-inline: 24px; padding-bottom: 6px; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .galerie::-webkit-scrollbar { display: none; }
+    .galerie figure { flex: 0 0 84%; scroll-snap-align: start; }
+    .galerie figure:only-child { flex-basis: 100%; }
+    .swipe-hint { display: block; margin-top: 10px; font-size: 13px; color: var(--muted); }
+    .dark .swipe-hint { color: var(--on-dark); }
+    .gal-more { margin-top: 18px; }
+  }
+</style>

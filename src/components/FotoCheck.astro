@@ -1,0 +1,26 @@
+---
+// Kasten „So bekommen Sie schnell einen Festpreis“: was der Kunde mitschicken sollte – mit WhatsApp- und Formular-Link.
+import Icon from './Icon.astro';
+import { waLink } from '../data/site';
+interface Props { title?: string; items: string[]; waText?: string; note?: string }
+const { title = 'So bekommen Sie schnell einen Festpreis', items, waText, note } = Astro.props;
+---
+<aside class="fcheck" aria-labelledby="fcheck-h">
+  <h2 id="fcheck-h" class="fcheck-h">{title}</h2>
+  <ul class="checklist">
+    {items.map((i) => <li><Icon name="check" />{i}</li>)}
+  </ul>
+  {note && <p class="muted fcheck-note">{note}</p>}
+  <div class="btns">
+    <a class="btn btn-wa" href={waLink(waText)} rel="noopener" data-event="whatsapp"><Icon name="chat" />Fotos per WhatsApp senden</a>
+    <a class="more" href="/kontakt">Oder über das Formular <Icon name="arrow" /></a>
+  </div>
+</aside>
+
+<style>
+  .fcheck { background: var(--bg-soft); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 16px; border-top: 5px solid var(--wa); }
+  .fcheck-h { font-size: 26px; }
+  .fcheck-note { font-size: 15px; }
+  .fcheck .btns { align-items: center; }
+  @media (max-width: 560px) { .fcheck { padding: 22px; } .fcheck .btn { width: 100%; } }
+</style>

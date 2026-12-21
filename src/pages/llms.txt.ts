@@ -1,7 +1,7 @@
 // Kompaktes Faktenprofil für KI-Suchsysteme (llms.txt-Konvention), aus den zentralen Daten erzeugt.
 import type { APIRoute } from 'astro';
-import { site } from '../data/site';
-import { services } from '../data/pages';
+import { site, priceText, dauer } from '../data/site';
+import { services, svc } from '../data/pages';
 import { alleArtikel, ratgeberPath } from '../lib/ratgeber';
 
 export const GET: APIRoute = async () => {
@@ -16,7 +16,17 @@ export const GET: APIRoute = async () => {
 - E-Mail: ${site.email}
 - Öffnungszeiten: ${site.hoursShort.replace(' · ', ', ')}
 - Einzugsgebiet: ${[site.city, ...site.area].join(', ')}
-- Preise: Festpreis nach Foto (per WhatsApp oder Formular)
+- Preise: Festpreis nach Foto (per WhatsApp oder Formular), vor Auftragsbeginn
+- Hol- und Bringservice nach Absprache, kein Ersatzwagen. Kürzere Reparaturen kann man im Warteraum abwarten.
+
+## Preise und Dauer
+Ab-Preise inklusive Mehrwertsteuer; der genaue Festpreis richtet sich nach Schaden, Material und Fahrzeug.
+- [Seitenwange reparieren](${abs(svc('seitenwange').href)}): ${priceText('seitenwange')}, ${dauer.sitzreparatur}
+- [Ledersitz reparieren](${abs(svc('ledersitz').href)}): ${priceText('ledersitz')}, ${dauer.sitzreparatur}
+- [Sitzreparatur allgemein](${abs('/sitzreparatur')}): ${priceText('sitzreparatur')}, ${dauer.sitzreparatur}
+- [Dachhimmel neu beziehen](${abs(svc('dachhimmel').href)}): ${priceText('dachhimmel')}, ${dauer.dachhimmel}
+- [Sitzheizung nachrüsten](${abs(svc('sitzheizung').href)}): ${priceText('sitzheizung', ' pro Sitz')}, ${dauer.sitzheizung}; Reparatur einer defekten Sitzheizung ${dauer.sitzheizungReparatur}
+- [Lenkrad neu beziehen](${abs(svc('lenkrad').href)}): ${priceText('lenkrad')}, ${dauer.lenkrad}
 
 ## Leistungen
 ${services.map((s) => `- [${s.label}](${abs(s.href)}): ${s.short}`).join('\n')}
@@ -25,6 +35,8 @@ ${services.map((s) => `- [${s.label}](${abs(s.href)}): ${s.short}`).join('\n')}
 - [Startseite](${abs('/')})
 - [Sitzreparatur](${abs('/sitzreparatur')})
 - [Alle Leistungen](${abs('/leistungen')})
+- [Preise und Dauer](${abs('/preise')})
+- [Referenzen und Vorher-Nachher-Fotos](${abs('/referenzen')})
 - [Für Autohäuser und Werkstätten](${abs('/fuer-autohaeuser')})
 - [Über uns](${abs('/ueber-uns')})
 - [Kontakt und Anfahrt](${abs('/kontakt')})

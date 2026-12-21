@@ -3,15 +3,38 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Blocks from '../components/Blocks.astro';
 import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
 import { fotos } from '../data/fotos';
 import { site } from '../data/site';
+import { abs, faqSchema, type Faq } from '../lib/schema';
 
 const path = '/ueber-uns';
 const title = 'Über uns – Autosattlerei in Kaltenkirchen | Sattlerei Stern';
 const description = `Die Sattlerei Stern wurde ${site.founded} von ${site.owner} in Kaltenkirchen gegründet. Ein Team aus ${site.teamSize} Leuten repariert und bezieht Fahrzeuginnenräume.`;
 const crumbs = [{ name: 'Start', path: '/' }, { name: 'Über uns', path }];
+const url = abs(path);
+
+const werte = [
+  { icon: 'check' as const, t: 'Ehrliche Einschätzung', d: 'Wir sagen Ihnen vorher, ob eine Teilreparatur reicht oder ein Neubezug sinnvoller ist – und wenn ein Farbunterschied bleiben kann.' },
+  { icon: 'euro' as const, t: 'Festpreis vor dem Auftrag', d: 'Sie bekommen nach einem Foto einen festen Preis, bevor wir anfangen. Ohne Überraschungen auf der Rechnung.' },
+  { icon: 'needle' as const, t: 'Reparieren vor Tauschen', d: 'Wir ersetzen nur, was wirklich kaputt ist. Das spart Geld und erhält, was am Fahrzeug noch gut ist.' },
+  { icon: 'car' as const, t: 'Alle Marken', d: 'Ob Kleinwagen, Transporter, Camper oder Oldtimer: Wir arbeiten an Fahrzeugen aller Marken, außerdem an Motorradsitzen, Bootspolstern und Möbeln.' },
+];
+
+const faqs: Faq[] = [
+  { q: 'Seit wann gibt es die Sattlerei Stern?',
+    a: `${site.owner} hat die Sattlerei ${site.founded} in ${site.city} gegründet.` },
+  { q: 'Wer arbeitet in der Werkstatt?',
+    a: `Ein Team aus ${site.teamSize} Personen mit ${site.owner} als Inhaber. Bei Fragen sprechen Sie direkt mit uns, nicht mit einer Hotline.` },
+  { q: 'Brauche ich einen Termin?',
+    a: 'Am besten ja. Schicken Sie uns vorher ein Foto per WhatsApp oder über das Formular. Dann können wir Ihnen einen Festpreis nennen und Zeit und Material für Sie bereithalten.' },
+  { q: 'Woran arbeiten Sie?',
+    a: 'An allem, was im Fahrzeug mit Leder, Stoff und Polster zu tun hat: Sitze, Dachhimmel, Lenkräder, Verkleidungen und Teppiche, dazu Sitzheizungen. Außerdem beziehen wir Motorradsitze, Bootspolster und Möbel.' },
+  { q: 'Wo sehe ich Arbeiten von Ihnen?',
+    a: 'Vorher-Nachher-Fotos finden Sie auf unseren Leistungsseiten, aktuelle Arbeiten zeigen wir auf Instagram. Erfahrungen unserer Kunden lesen Sie in den Google-Bewertungen.' },
+];
 ---
-<Base {title} {description} {crumbs} pageType="AboutPage">
+<Base {title} {description} {crumbs} pageType="AboutPage" schema={[faqSchema(faqs, url)]}>
   <PageHero h1="Über die Sattlerei Stern" {crumbs}>
     <p>{site.owner} hat die Sattlerei Stern {site.founded} in Kaltenkirchen gegründet. Heute sind wir ein Team aus {site.teamSize} Leuten – und arbeiten an allem, was im Fahrzeug mit Leder, Stoff und Polster zu tun hat.</p>
   </PageHero>
@@ -42,6 +65,16 @@ const crumbs = [{ name: 'Start', path: '/' }, { name: 'Über uns', path }];
     </div>
   </section>
 
+  <section class="section soft" aria-labelledby="h-werte">
+    <div class="wrap">
+      <h2 id="h-werte" class="sec-head">Was uns wichtig ist</h2>
+      <div class="grid-cards">
+        {werte.map((w) => <div class="card"><span class="card-icon"><Icon name={w.icon} /></span><h3>{w.t}</h3><p>{w.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <Blocks kind="faq" title="Fragen zur Sattlerei Stern" items={faqs} />
   <Blocks kind="related" title="Was wir für Sie tun können" ids={['seitenwange', 'dachhimmel', 'sitzheizung', 'lenkrad']} soft />
   <Blocks kind="cta" title="Lernen Sie uns kennen" text="Schicken Sie uns ein Foto Ihres Projekts oder rufen Sie an – wir beraten Sie gern." />
 </Base>
