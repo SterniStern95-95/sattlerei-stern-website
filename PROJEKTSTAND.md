@@ -25,6 +25,7 @@ Hintergrund: Die Website wurde Anfang Dezember 2026 zusammen mit Claude in einem
 | Schwerpunkte | Sitzreparatur (Seitenwangen, Sitzflächen, Leder, Stoff), durchhängender Dachhimmel |
 | Weitere Leistungen | Sitze und Lenkräder neu beziehen, Sitzheizung nachrüsten, Tür- und Armaturenverkleidungen, Autoteppich, Camper, Oldtimer, Motorradsitze, Bootspolster, Möbel |
 | Nicht im Angebot | **Cabrioverdecke** |
+| Vorerst nicht auf der Website | **Fußmatten und Schaltsack** (seit 01.01.2027 auf Wunsch des Inhabers, nur nach Rücksprache wieder aufnehmen) |
 | Zielgruppen | Privatkunden und Autohäuser (B2B, eigene Seite `/fuer-autohaeuser`) |
 | Gestaltung | bodenständig, reparaturorientiert, keine Hochglanz-Werbesprache |
 
@@ -143,7 +144,13 @@ Reihenfolge nach Wirkung. Jeder Step wird einzeln umgesetzt, als Pull Request vo
    - M6 Galerien, Referenzkarten und die Karten auf `/innenraum-veredeln` auf dem Handy zum Wischen (Scroll-Snap, ohne Skript).
    - M7 Markenelement „Ziernaht“ (orange Doppelnaht über Abschnittstiteln, Rahmen ums Startbild) in `global.css`.
    - Offen aus dem Audit (braucht Angaben oder Entscheidungen des Inhabers): Bewertungslink und Bitte um Bewertungen nach jedem Auftrag, Google-Profil pflegen, Search Console und cookielose Messung, höchstens drei Ortsseiten mit eigenem Inhalt, Projektseiten, Ratgeber ausbauen, eigene Seiten für Nebenleistungen erst mit echten Fotos, Fremdbilder Motorradsitzbank/Bootspolster/Sessel ersetzen.
-11. **Danach:** Ratgeber „Alcantara oder Leder im Innenraum?“, weitere Ratgeber-Themen (Ledersitze pflegen, Camper-Polster vor der Saison).
+11. **01.01.2027 – Fußmatten und Schaltsack vorerst herausgenommen** (auf Wunsch des Inhabers):
+   - Texte, FAQ, Seitenbeschreibung und Bildtexte auf `/innenraum-veredeln`, `/referenzen`, `/leistungen`, der Startseite und im Leistungsregister (`pages.ts`, damit auch Camper-, Oldtimer- und Offroad-Seite) ohne Fußmatten und Schaltsack.
+   - `/innenraum-veredeln`: Karten „Fußmatten“ und „Schaltsack und Handbremse“ entfallen, die Handbremse steht jetzt bei Armlehne und Mittelkonsole (vier Karten). Foto der ausgebauten Teile (Ford Focus ST) entfällt.
+   - Fotos ausgetauscht: Audi S3 (Ausschnitt Handbremse), Ford Focus ST (Ausschnitt Seitenteil), VW Arteon, Audi RS6 und Audi A4 (Lenkrad), VW Golf 7 GTI (Ausschnitt ohne Fußmatte). Auf `/referenzen` steht der RS6 nur noch bei den Lenkrädern.
+   - Die bisherigen Fotos liegen weiter in `src/assets/fotos/`, werden aber nicht veröffentlicht. Zum Zurückholen diesen Pull Request rückgängig machen.
+   - Unverändert im Angebot: Autoteppich, Handbremsgriff und Handbremssack.
+12. **Danach:** Ratgeber „Alcantara oder Leder im Innenraum?“, weitere Ratgeber-Themen (Ledersitze pflegen, Camper-Polster vor der Saison).
 
 ## Offene Punkte
 
