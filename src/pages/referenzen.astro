@@ -21,13 +21,12 @@ const v = (key: keyof typeof fotos, fahrzeug: string, titel: string): GalerieBil
 const veredelung: GalerieBild[] = [
   v('veredelung-hero', 'VW Golf 7 GTI', 'Innenraum in schwarzem Alcantara mit roten Akzenten'),
   v('veredelung-ref-cls', 'Mercedes CLS 500', 'Innenraum in rotem Leder und rotem Alcantara'),
-  v('veredelung-ref-s3', 'Audi S3 8P', 'Mittelkonsole, Schaltsack und Handbremse in Alcantara, gelbe Ziernaht'),
+  v('veredelung-ref-s3', 'Audi S3 8P', 'Handbremsgriff in Alcantara, gelbe Ziernaht'),
   v('veredelung-ref-i30n', 'Hyundai i30 N', 'Lenkrad in Alcantara und gelochtem Leder, hellblaue Markierung'),
-  v('veredelung-ref-arteon', 'VW Arteon', 'Schaltsack in schwarzem Alcantara mit blauer Ziernaht'),
-  v('veredelung-ref-focus', 'Ford Focus ST', 'Mittelkonsole und Armlehne in Alcantara, helle Doppelnaht'),
+  v('veredelung-ref-arteon', 'VW Arteon', 'Lenkrad in Alcantara, blaue Ziernaht und Markierung'),
+  v('veredelung-ref-focus', 'Ford Focus ST', 'Seitenteil der Mittelkonsole in Alcantara, helle Doppelnaht'),
   v('veredelung-ref-mustang', 'Ford Mustang GT', 'Mittelkonsole in schwarzem Alcantara, rote Doppelnaht'),
   v('veredelung-ref-abarth', 'Abarth 595 Competizione', 'Armaturenbrett in grauem Alcantara'),
-  v('veredelung-ref-rs6', 'Audi RS6', 'Schaltsack und Mittelarmlehne in grauem Alcantara'),
 ];
 const sprung = [
   { id: 'vorher-nachher', label: 'Vorher / Nachher' }, { id: 'veredelung', label: 'Veredelung' }, { id: 'lenkrad', label: 'Lenkräder' },
@@ -67,7 +66,7 @@ const sprung = [
   </section>
 
   <Galerie id="veredelung" dark title="Innenraum veredeln mit Leder und Alcantara" items={veredelung}
-    lead="Vom einzelnen Schaltsack bis zum kompletten Innenraum – mit Ziernaht in der Farbe, die zum Fahrzeug passt."
+    lead="Von der einzelnen Armlehne bis zum kompletten Innenraum – mit Ziernaht in der Farbe, die zum Fahrzeug passt."
     more={{ href: '/innenraum-veredeln', label: 'Mehr zur Veredelung' }} />
   <Galerie id="lenkrad" title="Lenkräder neu bezogen" items={galerien.lenkrad}
     lead="In Leder, gelochtem Leder oder Alcantara, von Hand genäht." more={{ href: '/lenkrad-neu-beziehen', label: 'Mehr zum Lenkrad' }} />

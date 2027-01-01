@@ -34,7 +34,7 @@ export const services: Service[] = [
   { id: 'lenkrad', label: 'Lenkrad neu beziehen', href: '/lenkrad-neu-beziehen', group: 'auto', icon: 'wheel', price: 'lenkrad',
     short: 'Abgegriffenes Lenkrad in Leder oder Alcantara, auf Wunsch mit Ziernaht.' },
   { id: 'verkleidung', label: 'Innenraum veredeln', href: '/innenraum-veredeln', group: 'auto', icon: 'needle',
-    short: 'Armlehne, Schaltsack, Türverkleidungen, Armaturenbrett und Dachhimmel in Leder oder Alcantara.' },
+    short: 'Armlehne, Türverkleidungen, Armaturenbrett und Dachhimmel in Leder oder Alcantara.' },
   { id: 'teppich', label: 'Autoteppich erneuern', href: '/leistungen#autoteppich', group: 'auto', icon: 'needle',
     short: 'Neuer Fahrzeugteppich – für Alltagsauto, Camper und Oldtimer.' },
   { id: 'camper', label: 'Camper & Transporter', href: '/camper-sitze', group: 'fahrzeug', icon: 'van',

@@ -20,15 +20,16 @@ import { faqSchema, serviceSchema, abs, type Faq } from '../lib/schema';
 // Am 20.12.2026 bestätigt: Wabensteppung und Fußmatten in Alcantara. Fotos (eigene Arbeiten): VW Golf 7 GTI in Alcantara
 // (Profi-Foto mit Freigabe des Fotografen; das sichtbare Logo darf gezeigt werden, es war kein Auftrag dieser Firma – nicht als
 // Referenz nennen), BMW-Dachhimmel in Alcantara, VW-Crafter-Cockpit in Leder.
+// Am 01.01.2027 auf Wunsch des Inhabers vorerst herausgenommen: Schaltsack und Fußmatten. Nur nach Rücksprache wieder aufnehmen.
 const path = '/innenraum-veredeln';
 const url = abs(path);
 const title = 'Innenraum veredeln mit Leder & Alcantara | Sattlerei Stern';
-const description = 'Armlehne, Schaltsack, Türverkleidung, Armaturenbrett oder Dachhimmel in Leder oder Original-Alcantara. Festpreis nach Foto, Kaltenkirchen bei Hamburg.';
+const description = 'Armlehne, Türverkleidung, Armaturenbrett oder Dachhimmel in Leder oder Original-Alcantara. Festpreis nach Foto, Kaltenkirchen bei Hamburg.';
 const crumbs = [{ name: 'Start', path: '/' }, { name: 'Leistungen', path: '/leistungen' }, { name: 'Innenraum veredeln', path }];
 const waText = 'Hallo Sattlerei Stern, ich möchte Teile im Innenraum mit Leder oder Alcantara beziehen lassen. Fahrzeug: ';
 
 const facts = [
-  { k: 'Bauteile', v: 'Dachhimmel und Säulen, Armlehne und Konsole, Schaltsack, Handbremse, Türen, Armaturenbrett, Fußmatten' },
+  { k: 'Bauteile', v: 'Dachhimmel und Säulen, Armlehne und Konsole, Handbremse, Türen, Armaturenbrett' },
   { k: 'Material', v: 'Echtleder, Kunstleder und ausschließlich Original-Alcantara' },
   { k: 'Auswahl', v: 'Viele Muster für Material und Farbe in unserer Werkstatt' },
   { k: 'Preis', v: 'Festpreis nach Foto, bevor wir anfangen' },
@@ -40,37 +41,33 @@ const facts = [
 const bauteile: { icon: IconName; title: string; text: string; photo: Slot; href?: string; foot?: string }[] = [
   { icon: 'roof', title: 'Dachhimmel, Säulen und Sonnenblenden', photo: fotos['veredelung-dachhimmel'], href: svc('dachhimmel').href, foot: 'Mehr zum Dachhimmel',
     text: 'Statt Standardstoff ein Himmel in Alcantara oder Leder, Säulenverkleidungen und Sonnenblenden passend dazu. Der Himmel wird dafür ausgebaut und komplett neu bezogen.' },
-  { icon: 'seat', title: 'Armlehne und Mittelkonsole', photo: fotos['veredelung-armlehne'],
-    text: 'Auf der Mittelarmlehne liegt der Arm bei jeder Fahrt, an der Konsole lehnt das Knie. Beides ist oft als Erstes abgegriffen. Wir beziehen Armlehne und Seitenteile der Konsole neu, gern passend zu den Sitzen.' },
-  { icon: 'needle', title: 'Schaltsack und Handbremse', photo: fotos['veredelung-schaltsack'],
-    text: 'Ein ausgefranster Schaltsack fällt bei jedem Gangwechsel auf. Wir nähen ihn neu in Leder oder Alcantara, Handbremsgriff und -sack auf Wunsch passend dazu – auch zum Einschicken.' },
+  { icon: 'seat', title: 'Armlehne, Mittelkonsole und Handbremse', photo: fotos['veredelung-armlehne'],
+    text: 'Auf der Mittelarmlehne liegt der Arm bei jeder Fahrt, an der Konsole lehnt das Knie. Beides ist oft als Erstes abgegriffen. Wir beziehen Armlehne und Seitenteile der Konsole neu, auf Wunsch auch Handbremsgriff und Handbremssack – gern passend zu den Sitzen.' },
   { icon: 'car', title: 'Türverkleidungen', photo: fotos['veredelung-tuerverkleidung'],
     text: 'Einleger, Armauflagen und Griffe der Türen in Leder oder Alcantara, auf Wunsch mit Rautensteppung. Vorn und hinten gleich gestaltet, damit der Innenraum zusammenpasst.' },
   { icon: 'shield', title: 'Armaturenbrett', photo: fotos['veredelung-armaturenbrett'],
     text: 'Das größte Teil im Blickfeld, bezogen in Leder oder Alcantara und auf Wunsch mit Ziernaht. Alcantara spiegelt dabei kaum in der Frontscheibe.' },
-  { icon: 'car', title: 'Fußmatten', photo: fotos['veredelung-fussmatten'],
-    text: 'Fußmatten in Alcantara, auf Wunsch mit Steppung und Ziernaht. Passend gemacht, greifen sie Muster und Farben von Sitzen und Türen auf.' },
 ];
 const projektGolf = [fotos['veredelung-projekt-1'], fotos['veredelung-projekt-2'], fotos['veredelung-projekt-3']];
 const referenzen: { title: string; text: string; photo: Slot; href?: string; foot?: string }[] = [
   { title: 'Audi S3 8P', photo: fotos['veredelung-ref-s3'],
-    text: 'Mittelkonsole, Schaltsack und Schaltknauf, Handbremse, Armlehne, Türverkleidungen, Lenkrad und Fußmatten in schwarzem Alcantara – durchgehend mit gelber Ziernaht.' },
+    text: 'Mittelkonsole, Handbremse, Armlehne, Türverkleidungen und Lenkrad in schwarzem Alcantara – durchgehend mit gelber Ziernaht.' },
   { title: 'Hyundai i30 N', photo: fotos['veredelung-ref-i30n'], href: svc('lenkrad').href, foot: 'Mehr zum Lenkrad',
-    text: 'Lenkrad in Alcantara und gelochtem Leder mit hellblauer Markierung, dazu Schaltsack und Armlehne in Alcantara mit hellblauem Akzent und heller Naht.' },
+    text: 'Lenkrad in Alcantara und gelochtem Leder mit hellblauer Markierung, dazu die Armlehne in Alcantara mit hellblauem Akzent und heller Naht.' },
   { title: 'VW Arteon', photo: fotos['veredelung-ref-arteon'],
-    text: 'Lenkrad, Schaltsack und Armlehne in schwarzem Alcantara mit blauer Ziernaht, am Lenkrad oben eine blaue Markierung.' },
+    text: 'Lenkrad und Armlehne in schwarzem Alcantara mit blauer Ziernaht, am Lenkrad oben eine blaue Markierung.' },
   { title: 'Mercedes CLS 500', photo: fotos['veredelung-ref-cls'], href: svc('dachhimmel').href, foot: 'Mehr zum Dachhimmel',
     text: 'Dachhimmel und Säulen in rotem Alcantara, Lenkrad in rotem Alcantara und schwarzem Leder, Mittelkonsole in rotem Leder, Armaturenbrett mit grauem Alcantara. Sitze und Türen in rotem Leder mit Rautensteppung.' },
   { title: 'Ford Focus ST', photo: fotos['veredelung-ref-focus'],
-    text: 'Schaltsack, Mittelarmlehne und die Seitenteile der Mittelkonsole in schwarzem Alcantara mit heller Doppelnaht – dort, wo Hand und Knie täglich anliegen.' },
+    text: 'Mittelarmlehne und die Seitenteile der Mittelkonsole in schwarzem Alcantara mit heller Doppelnaht – dort, wo Arm und Knie täglich anliegen.' },
   { title: 'Ford Mustang GT', photo: fotos['veredelung-ref-mustang'],
-    text: 'Die komplette Mittelkonsole samt Seitenteilen, Schaltsack und Kleinteilen in schwarzem Alcantara mit roter Doppelnaht – ausgebaut und Teil für Teil bezogen.' },
+    text: 'Die komplette Mittelkonsole samt Seitenteilen und Kleinteilen in schwarzem Alcantara mit roter Doppelnaht – ausgebaut und Teil für Teil bezogen.' },
   { title: 'Abarth 595 Competizione', photo: fotos['veredelung-ref-abarth'],
     text: 'Das komplette Armaturenbrett in grauem Alcantara mit heller Doppelnaht – ausgebaut und als Ganzes neu bezogen.' },
   { title: 'Audi RS6', photo: fotos['veredelung-ref-rs6'],
-    text: 'Lenkrad, Schaltknauf, Schaltsack und Mittelarmlehne in grauem Alcantara mit heller Naht.' },
+    text: 'Lenkrad und Mittelarmlehne in grauem Alcantara mit heller Naht.' },
   { title: 'Audi A4', photo: fotos['veredelung-ref-a4'],
-    text: 'Lenkrad in Alcantara und gelochtem Leder mit roter Naht und Markierung, dazu Schaltsack und Armlehne in Alcantara.' },
+    text: 'Lenkrad in Alcantara und gelochtem Leder mit roter Naht und Markierung, dazu die Armlehne in Alcantara.' },
 ];
 const cardPhotos = bauteile.every((b) => !!b.photo.src);
 
@@ -83,7 +80,7 @@ const steps = [
 
 const faqs: Faq[] = [
   { q: 'Welche Teile im Innenraum können Sie mit Leder oder Alcantara beziehen?',
-    a: 'Zum Beispiel Dachhimmel, Säulenverkleidungen und Sonnenblenden, Armlehne und Mittelkonsole, Schaltsack, Handbremshebel, Türverkleidungen, das Armaturenbrett und Fußmatten. Lenkrad und Sitze beziehen wir ebenfalls neu. Fragen Sie gern auch nach anderen Teilen – ein Foto genügt.' },
+    a: 'Zum Beispiel Dachhimmel, Säulenverkleidungen und Sonnenblenden, Armlehne und Mittelkonsole, Handbremshebel, Türverkleidungen und das Armaturenbrett. Lenkrad und Sitze beziehen wir ebenfalls neu. Fragen Sie gern auch nach anderen Teilen – ein Foto genügt.' },
   { q: 'Verwenden Sie echtes Alcantara?',
     a: 'Ja. Wir verarbeiten ausschließlich Original-Alcantara und keine Nachahmungen, die nur ähnlich aussehen.' },
   { q: 'Kann ich Material und Farbe vorher ansehen?',
@@ -91,11 +88,11 @@ const faqs: Faq[] = [
   { q: 'Was kostet es, den Innenraum zu veredeln?',
     a: 'Das hängt davon ab, welche und wie viele Teile es sind, welches Material Sie wählen und wie aufwendig die Gestaltung ist. Nach Fotos nennen wir Ihnen einen Festpreis, bevor wir anfangen.' },
   { q: 'Wie lange dauert das?',
-    a: 'Das ist je nach Bauteil sehr unterschiedlich. Ein einzelner Schaltsack ist schneller fertig als ein komplett bezogenes Armaturenbrett. Wie lange wir brauchen, sagen wir Ihnen zusammen mit dem Festpreis.' },
+    a: 'Das ist je nach Bauteil sehr unterschiedlich. Eine einzelne Armlehne ist schneller fertig als ein komplett bezogenes Armaturenbrett. Wie lange wir brauchen, sagen wir Ihnen zusammen mit dem Festpreis.' },
   { q: 'Kann ich einzelne Teile ausgebaut bringen oder schicken?',
-    a: 'Ja. Teile wie Schaltsack oder Armlehnendeckel können Sie ausgebaut vorbeibringen oder per Post schicken. Schicken Sie uns vorher Fotos, dann bekommen Sie den Festpreis und alles Weitere zum Versand.' },
+    a: 'Ja. Teile wie Armlehnendeckel oder Handbremssack können Sie ausgebaut vorbeibringen oder per Post schicken. Schicken Sie uns vorher Fotos, dann bekommen Sie den Festpreis und alles Weitere zum Versand.' },
   { q: 'Muss ich alles auf einmal machen lassen?',
-    a: 'Nein. Sie können mit einem Teil anfangen, etwa mit Schaltsack und Handbremse, und später Armlehne oder Türverkleidungen ergänzen. Sie entscheiden, was und wann.' },
+    a: 'Nein. Sie können mit einem Teil anfangen, etwa mit der Armlehne, und später Türverkleidungen oder Armaturenbrett ergänzen. Sie entscheiden, was und wann.' },
   { q: 'Ist Alcantara im Alltag empfindlich?',
     a: 'Alcantara ist strapazierfähig, braucht aber etwas Pflege, damit der Flor weich bleibt und nicht speckig wird. Wie Sie es richtig reinigen, steht in unserem Ratgeber zur Alcantara-Pflege.' },
 ];
@@ -105,7 +102,7 @@ const faqs: Faq[] = [
   <PageHero h1="Innenraum veredeln mit Leder und Alcantara" {crumbs} {waText}
     photo={{ single: fotos['veredelung-hero'], alt: 'Cockpit eines VW Golf 7 GTI in schwarzem Alcantara mit roten Akzenten' }}
     chips={['Echtleder', 'Kunstleder', 'Original-Alcantara', 'Alle Marken']}>
-    <p>Armlehne, Schaltsack und Türgriffe fassen Sie bei jeder Fahrt an, Armaturenbrett und Dachhimmel haben Sie ständig vor Augen. Ein neuer Bezug in Leder oder Alcantara fällt dort sofort auf.</p>
+    <p>Armlehne, Lenkrad und Türgriffe fassen Sie bei jeder Fahrt an, Armaturenbrett und Dachhimmel haben Sie ständig vor Augen. Ein neuer Bezug in Leder oder Alcantara fällt dort sofort auf.</p>
     <p>Wir beziehen einzelne Teile oder den ganzen Innenraum neu – passend zu Ihren Sitzen oder bewusst abgesetzt, mit einer Ziernaht in der Farbe Ihrer Wahl.</p>
   </PageHero>
 
@@ -116,9 +113,9 @@ const faqs: Faq[] = [
       <h2 id="h-wann">Wann sich das Veredeln lohnt</h2>
       <p>Typische Gründe für eine Veredelung – oft kommen mehrere zusammen:</p>
       <ul>
-        <li><strong>Teile sind abgegriffen.</strong> Die Armlehne glänzt speckig, der Schaltsack franst aus, die Einleger der Türen sind verkratzt oder eingerissen. Ein neues Teil vom Hersteller kann teuer sein und ist bei älteren Modellen manchmal kaum noch zu bekommen. Ein neuer Bezug ist dann oft eine gute Alternative.</li>
+        <li><strong>Teile sind abgegriffen.</strong> Die Armlehne glänzt speckig, die Einleger der Türen sind verkratzt oder eingerissen. Ein neues Teil vom Hersteller kann teuer sein und ist bei älteren Modellen manchmal kaum noch zu bekommen. Ein neuer Bezug ist dann oft eine gute Alternative.</li>
         <li><strong>Der Innenraum soll hochwertiger wirken.</strong> Viele Fahrzeuge haben ab Werk harten Kunststoff an Türen und Konsole. Mit Leder oder Alcantara an den richtigen Stellen wirkt das Auto wie eine höhere Ausstattung.</li>
-        <li><strong>Es soll zusammenpassen.</strong> Wer seine <a href={svc('neubezug').href}>Autositze neu beziehen</a> lässt oder ein neues <a href={svc('lenkrad').href}>Lenkrad</a> bekommt, möchte oft, dass Armlehne, Türen und Schaltsack dazu passen – gleiches Material, gleiche Nahtfarbe.</li>
+        <li><strong>Es soll zusammenpassen.</strong> Wer seine <a href={svc('neubezug').href}>Autositze neu beziehen</a> lässt oder ein neues <a href={svc('lenkrad').href}>Lenkrad</a> bekommt, möchte oft, dass Armlehne, Türen und Mittelkonsole dazu passen – gleiches Material, gleiche Nahtfarbe.</li>
       </ul>
       <p>Ob Alltagsauto, sportliches Coupé, Transporter oder Oldtimer: Wir arbeiten für alle Marken und sagen Ihnen anhand von Fotos, was bei Ihrem Fahrzeug möglich ist.</p>
     </div>
@@ -128,9 +125,9 @@ const faqs: Faq[] = [
     <div class="wrap">
       <div class="sec-head">
         <h2 id="h-bauteile">Diese Teile beziehen wir neu</h2>
-        <p class="lead">Vom einzelnen Schaltsack bis zum kompletten Cockpit – Sie entscheiden, wie weit Sie gehen möchten.</p>
+        <p class="lead">Von der einzelnen Armlehne bis zum kompletten Cockpit – Sie entscheiden, wie weit Sie gehen möchten.</p>
       </div>
-      <div class="grid-cards swipe-m" role="group" aria-label="Beispiele zum Blättern" tabindex="0">
+      <div class="grid-cards swipe-m vier" role="group" aria-label="Beispiele zum Blättern" tabindex="0">
         {bauteile.map((b) => (
           <InfoCard icon={b.icon} title={b.title} text={b.text} photo={cardPhotos ? b.photo : undefined} href={b.href} foot={b.foot} />
         ))}
@@ -147,14 +144,14 @@ const faqs: Faq[] = [
       </div>
       <div class="projekt-text">
         <h3>VW Golf 7 GTI: der komplette Innenraum</h3>
-        <p>Bei diesem Golf haben wir den Innenraum durchgehend in schwarzem Alcantara gestaltet, mit roten Akzenten und roter Ziernaht: Armaturenbrett, Mittelkonsole, Armlehne, Schaltsack, Türverkleidungen, Sitze und Fußmatten. Türen, Sitze und Fußmatten tragen dieselbe Wabensteppung, so wirkt das Auto wie aus einem Guss. Dafür wurden die Teile ausgebaut, einzeln bezogen und wieder eingebaut – das mittlere Foto zeigt das Armaturenbrett beim Einbau, das rechte die fertige Fahrertür mit rotem Streifen an der Armauflage.</p>
+        <p>Bei diesem Golf haben wir den Innenraum durchgehend in schwarzem Alcantara gestaltet, mit roten Akzenten und roter Ziernaht: Armaturenbrett, Mittelkonsole, Armlehne, Türverkleidungen und Sitze. Türen und Sitze tragen dieselbe Wabensteppung, so wirkt das Auto wie aus einem Guss. Dafür wurden die Teile ausgebaut, einzeln bezogen und wieder eingebaut – das mittlere Foto zeigt das Armaturenbrett beim Einbau, das rechte die fertige Fahrertür mit rotem Streifen an der Armauflage.</p>
       </div>
       <div class="projekt">
         {projektGolf.map((f) => <Photo foto={f} alt={f.alt ?? ''} ratio="3 / 4" sizes="(max-width: 700px) 100vw, 380px" />)}
       </div>
       <div class="projekt-text">
         <h3>Weitere Arbeiten</h3>
-        <p>Es muss nicht immer der ganze Innenraum sein. Oft sind es die Teile, die man bei jeder Fahrt anfasst – Lenkrad, Schaltsack und Armlehne –, die den Unterschied machen.</p>
+        <p>Es muss nicht immer der ganze Innenraum sein. Oft sind es die Teile, die man bei jeder Fahrt anfasst – Lenkrad, Armlehne und Türgriffe –, die den Unterschied machen.</p>
       </div>
       <div class="grid-cards swipe-m" role="group" aria-label="Beispiele zum Blättern" tabindex="0">
         {referenzen.map((r) => <InfoCard icon="car" title={r.title} text={r.text} photo={r.photo} href={r.href} foot={r.foot} />)}
@@ -186,7 +183,7 @@ const faqs: Faq[] = [
       <p>Neben dem Material bestimmen kleine Details, wie das Ergebnis wirkt. Die wichtigsten Möglichkeiten im Überblick:</p>
       <ul>
         <li><strong>Ziernaht:</strong> Ton in Ton wirkt ruhig und elegant, eine Kontrastfarbe setzt Akzente und greift zum Beispiel die Farbe der Sitze oder des Lenkrads auf.</li>
-        <li><strong>Steppung:</strong> Rauten, Waben oder Längsbahnen geben großen Flächen wie Türeinlegern, Sitzflächen oder Fußmatten Struktur.</li>
+        <li><strong>Steppung:</strong> Rauten, Waben oder Längsbahnen geben großen Flächen wie Türeinlegern oder Sitzflächen Struktur.</li>
         <li><strong>Perforation:</strong> Gelochtes Leder lockert Flächen auf und passt gut zu sportlich gestalteten Sitzen.</li>
         <li><strong>Farbe:</strong> passend zum vorhandenen Innenraum oder bewusst abgesetzt, etwa helle Einleger in einem dunklen Auto.</li>
       </ul>
@@ -202,14 +199,13 @@ const faqs: Faq[] = [
         <h2 id="h-preis">Was kostet es, den Innenraum mit Leder oder Alcantara zu beziehen?</h2>
         <p>Jedes Fahrzeug und jeder Wunsch ist anders, deshalb nennen wir den Preis nach Fotos als Festpreis – bevor wir anfangen und ohne Überraschungen auf der Rechnung. Den größten Einfluss haben</p>
         <ul>
-          <li>die <strong>Art und Anzahl</strong> der Teile, vom Schaltsack bis zum Armaturenbrett,</li>
+          <li>die <strong>Art und Anzahl</strong> der Teile, von der Armlehne bis zum Armaturenbrett,</li>
           <li>das <strong>Material</strong>: Echtleder, Kunstleder oder Alcantara,</li>
           <li>die <strong>Gestaltung</strong>, etwa Steppung, Perforation oder Ziernaht,</li>
           <li>der <strong>Aufwand für Aus- und Einbau</strong> bei Ihrem Fahrzeug.</li>
         </ul>
         <h3>Teile ausgebaut bringen oder schicken</h3>
-        <p>Kleinere Teile wie Schaltsack, Handbremssack oder Armlehnendeckel müssen nicht im Auto bleiben. Sie können sie ausgebaut bei uns vorbeibringen oder per Post schicken – praktisch, wenn Sie weiter weg wohnen. Schicken Sie uns zuerst Fotos, dann bekommen Sie den Festpreis und alles Weitere zum Versand.</p>
-        <Photo foto={fotos['veredelung-einzelteile']} alt="Ausgebaute Teile eines Ford Focus ST, neu in Alcantara bezogen" ratio="4 / 3" sizes="(max-width: 900px) 100vw, 560px" caption="Ford Focus ST: Schaltsack, Armlehne und Seitenteile der Konsole, fertig bezogen" />
+        <p>Kleinere Teile wie Armlehnendeckel oder Handbremssack müssen nicht im Auto bleiben. Sie können sie ausgebaut bei uns vorbeibringen oder per Post schicken – praktisch, wenn Sie weiter weg wohnen. Schicken Sie uns zuerst Fotos, dann bekommen Sie den Festpreis und alles Weitere zum Versand.</p>
       </div>
       <FotoCheck {waText}
         items={['Fotos der Teile, die neu bezogen werden sollen', 'Fahrzeug und Baujahr', 'Ihr Wunsch für Material, Farbe und Naht', 'Ob Sie Teile ausgebaut bringen oder schicken möchten']}
@@ -233,6 +229,9 @@ const faqs: Faq[] = [
 <style>
   .two-col { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: start; }
   .two-col > :global(.fcheck) { position: sticky; top: 100px; }
+  /* Vier Karten: 2 × 2 auf dem Tablet, nebeneinander auf dem Desktop (Handy: wischen, siehe global.css) */
+  @media (min-width: 701px) { .vier { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1101px) { .vier { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .more-line { margin-top: 28px; max-width: 80ch; }
   .projekt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .projekt-text { max-width: 80ch; margin: 8px 0 20px; }
